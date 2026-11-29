@@ -1,87 +1,85 @@
 # Orthojets — performance insights
 
 Updated weekly (Sunday) by the "Orthojets weekly report" scheduled task, from Metricool analytics.
-The episode autopilot reads this before choosing topics. **Last update: 2026-11-22 (week 5, Nov 15 – Nov 21).**
+The episode autopilot reads this before choosing topics. **Last update: 2026-11-29 (week 6, Nov 22 – Nov 28).**
 Platforms: TikTok @ortho_jet + Instagram @orthojets only (YouTube dropped 2026-11-01, not analysed).
 
-## Headline of week 5: Instagram is now the growth engine
-- **Weber "fix or cast?" (EP21, Nov 15) is our biggest reel: IG 5,065 views, 4,425 reach, 83 likes, 75 saves, 31 shares,
-  11.3 s avg watch** — a second breakout after Lisfranc. Every other reel this week passed 1,600 (except the 3-day-old one).
-- Instagram followers **129 → 332** (Nov 21). IG account views Nov 15–21 ≈ 11,600, reach ≈ 9,700.
-- TikTok is flat: steady ~360–390 views per episode, followers 46 → 53. No TikTok breakout yet.
+## Headline of week 6: reach dropped on both platforms
+- **TikTok collapsed from ~370 to ~100 views per video from Nov 19 on** (posterior shoulder 90, Neer 104, ABI 93,
+  NF 116, Vancouver 87, NEXUS 104), whatever the topic. Until Nov 18 every episode reached 340–430. All posts show
+  PUBLISHED / PUBLIC_TO_EVERYONE in Metricool and nothing in the pipeline changed on Nov 19 (graphics upgrade was Nov 16
+  and Amsterdam on Nov 18 still did 410). Likely a TikTok distribution / account restriction: **owner asked to check the
+  TikTok app (Account status / notifications, and For You share per video — still empty in Metricool).**
+- Instagram: only **Neer "fix or sling?" (Classified) broke out: 1,855 views, 23 saves, 20 likes, 5 shares.** The other 4
+  stayed at 248–427 (last week every reel passed 1,600). IG account views Nov 22–28 ≈ 3,430 (vs ≈ 11,600 in week 5).
+- Followers still grow: Instagram 332 → **376** (+44), TikTok 53 → **57** (+4).
 
-## Data (all-time, per video; Metricool, 2026-11-22)
+## Data (all-time, per video; Metricool, 2026-11-29)
 | Ep | Topic (series) | Music | TikTok views / likes / shares | IG reel views / reach / likes / saves / shares / avg watch |
 |---|---|---|---|---|
-| 01–08, 14 | weeks 1–2 (see History) | | 117–439 | 34–142, 0–3 saves |
-| 09 | Gartland "cast or pins?" (classified) | calm_tiktok | 178 / 13 / 1 | 176 / 142 / 1 / 3 / 0 / 6.8 s |
-| 10 | MESS 7 (numbers) | calm95 | 121 / 5 / 0 | 145 / 135 / 0 / 1 / 0 / 4.5 s |
-| 12 | Fat embolism, Gurd (rules) | track04 | 130 / 3 / 0 | 241 / 201 / 5 / 2 / 0 / 4.6 s |
-| 13 | Achilles squeeze (dontmiss) | track05 | 141 / 5 / 1 | 176 / 158 / 1 / 2 / 0 / 5.1 s |
-| 16 | Canadian C-spine (rules) | track01 | 150 / 5 / 0 | 186 / 159 / 1 / 1 / 0 / 3.9 s |
-| 18 | Lisfranc "X-ray looks normal" (dontmiss) | track05 | 377 / 8 / 3 | **3,602 / 3,125 / 85 / 85 / 28 / 12.0 s** |
-| 17 | Garden "fix or replace?" (classified) | track04 | 383 / 13 / 1 | 1,155 / 1,024 / 12 / 15 / 0 / 5.5 s |
-| 19 | Mirels 9 (numbers) | calm_tiktok | 343 / 10 / 1 | 229 / 204 / 2 / 1 / 2 / 3.5 s — weakest of week 4 |
-| 22 | Kanavel "wash out tonight?" (dontmiss) | track04 | 396 / 15 / 1 | 750 / 632 / 11 / 9 / 1 / 7.0 s |
-| 20 | Ottawa knee (rules) | calm95 | 386 / 13 / 2 | 388 / 336 / 3 / 5 / 1 / 6.7 s |
-| 21 | **Weber "fix or cast?" (classified)** | track01 | 356 / 8 / 1 | **5,065 / 4,425 / 83 / 75 / 31 / 11.3 s** — best of week 5 |
-| 11 | Klein's line, SCFE "knee X-ray normal" (dontmiss) | track01 | 382 / 8 / 2 | 2,064 / 1,772 / 23 / 34 / 5 / 6.0 s |
-| 15 | Schatzker "fix now or span first?" (classified) | calm95 | 362 / 11 / 0 | 1,925 / 1,682 / 32 / 28 / 3 / 7.0 s |
-| 30 | Amsterdam wrist "X-ray or not?" (rules) | calm95 | **388 / 15** / 1 | 1,655 / 1,483 / 18 / 16 / 4 / 5.5 s |
-| 28 | Posterior shoulder "light bulb" (dontmiss) | track05 | 88 / 5 / 1 (3 days) | 418 / 344 / 5 / 6 / 2 / 6.3 s (3 days) — **weakest of week 5** |
-| 24 | Neer "fix or sling?" (classified) | calm_tiktok | 84 / 6 / 0 (published today) | not synced yet |
+| 01–10, 12–14, 16 | weeks 1–3 (see History) | | 117–440 | 35–241, 0–3 saves |
+| 18 | Lisfranc "X-ray looks normal" (dontmiss) | track05 | 378 / 8 / 3 | **3,609 / 3,133 / 86 / 85 / 32 / 12.0 s** |
+| 17 | Garden "fix or replace?" (classified) | track04 | 389 / 13 / 1 | 1,160 / 1,029 / 13 / 15 / 0 / 5.5 s |
+| 19 | Mirels 9 (numbers) | calm_tiktok | 343 / 10 / 1 | 233 / 207 / 2 / 1 / 2 / 3.6 s |
+| 22 | Kanavel "wash out tonight?" (dontmiss) | track04 | 397 / 15 / 1 | 768 / 645 / 12 / 9 / 1 / 7.3 s |
+| 20 | Ottawa knee (rules) | calm95 | 387 / 13 / 2 | 403 / 346 / 3 / 6 / 1 / 6.7 s |
+| 21 | **Weber "fix or cast?" (classified)** | track01 | 356 / 8 / 1 | **5,105 / 4,451 / 83 / 76 / 31 / 11.4 s** (best ever) |
+| 11 | Klein's line SCFE (dontmiss) | track01 | 428 / 8 / 2 | 2,091 / 1,789 / 25 / 35 / 5 / 6.0 s |
+| 15 | Schatzker "fix now or span first?" (classified) | calm95 | 368 / 12 / 0 | 1,950 / 1,698 / 32 / 30 / 3 / 7.0 s |
+| 30 | Amsterdam wrist (rules) | calm95 | 410 / 15 / 1 | 1,678 / 1,497 / 20 / 16 / 4 / 5.4 s |
+| 28 | Posterior shoulder (dontmiss) | track05 | 90 / 6 / 1 | 446 / 362 / 5 / 6 / 3 / 6.5 s (stalled) |
+| 24 | **Neer "fix or sling?" (classified)** | calm_tiktok | 104 / 7 / 1 | **1,855 / 1,580 / 20 / 23 / 5 / 6.5 s** — best of week 6 |
+| 27 | Knee dislocation ABI 0.9 (numbers) | track04 | 93 / 5 / 1 | 267 / 222 / 1 / 1 / 4 / 5.1 s — **weakest of week 6** |
+| 32 | Necrotising fasciitis LRINEC (dontmiss) | track04 | 116 / 10 / 1 | 427 / 344 / 5 / 5 / 2 / 5.1 s |
+| 33 | Vancouver periprosthetic (classified) | track05 | 87 / 5 / 1 | 378 / 294 / 2 / 4 / 1 / 5.3 s |
+| 26 | NEXUS (rules) | track01 | 104 / 11 / 1 (3 days) | 248 / 210 / 2 / 2 / 0 / 3.1 s (3 days) |
 
-- **Totals all-time:** TikTok **6,191 views (+1,645 this week)**, 208 likes, 27 shares, 0 real comments.
-  Instagram reels **19,099 views (+11,611)**, 293 likes, 299 saves, 79 shares; reel comments are only our own first comment.
-- **Followers:** TikTok 46 → **53** (+7). Instagram 129 → **332** (+203).
-- TikTok full-watch rate, avg watch time, For You and search share still return empty in Metricool.
-- Arabic series (AR01–AR04) and the hand-posted carousels (Nov 1–22) are still not visible in Metricool post data.
+- **Totals all-time:** TikTok **6,703 views (+512 this week, was +1,645)**, 238 likes, 30 shares, 0 real comments.
+  Instagram reels **22,469 views (+3,370, was +11,611)**, 330 likes, 339 saves, 96 shares.
+- TikTok full-watch rate, avg watch time, For You and search share, and TikTok country data still return empty.
+- Hand-posted items (Arabic AR01–AR05, the Sunday carousels, EP31 septic knee Nov 29) are still not visible in Metricool.
 
 ## What works / what doesn't
-- **Best format (2 breakouts now): a common adult injury + a binary management question + a hard cut-off to save.**
-  Weber "fibula broken at the joint line: fix or cast?" (new RCT data, 6 mm / 1 mm cut-offs) and Lisfranc
-  "X-ray looks normal: sprain or Lisfranc?" (2 mm). Both: ~2% save rate, ~30 shares, 11–12 s watch.
-- **Classified is now the strongest series on IG** (last 2 weeks avg ≈ 2,700: Weber 5,065, Schatzker 1,925, Garden 1,155),
-  Don't Miss 2nd (≈ 1,700: Lisfranc, Klein, Kanavel), Clinical Rules ≈ 1,000 (Amsterdam 1,655), Ortho Numbers weakest
-  (Mirels 229; no Numbers episode this week; knee ABI posts Nov 23).
-- "Missed on the X-ray" works in children too: Klein's line (SCFE, "knee X-ray normal") 2,064 / 34 saves.
-- Weakest this week: posterior shoulder (418 IG, 88 TikTok after 3 days — far behind every other episode at the same age).
-  A rarer injury, and the "seizure" opener is less common than a fall. Judge again next week.
-- TikTok does not react to topic: every episode lands at 340–400. Instagram decides which episode breaks out.
-- Likes, saves and shares are the useful signals; A/B comment questions still give 0 real comments.
-- Music: no effect (track01 had Weber and Klein, but also the flat C-spine; track05 had Lisfranc and the weak posterior
-  shoulder). Keep rotation. Visual theme: no visible effect.
+- **Best format (3 hits now): a common adult fracture + a binary management question + a hard cut-off.**
+  Weber "fix or cast?" 5,105, Lisfranc "X-ray looks normal" 3,609, Neer "fix or sling?" 1,855. Saves ≈ 1.2–2% of views.
+- **Classified stays the strongest series on IG** when the injury is common (Weber, Schatzker, Neer, Garden);
+  the niche Classified (Vancouver periprosthetic, 378) did not take off. Don't Miss 2nd. Clinical Rules ≈ 250–1,700.
+- **Ortho Numbers is the weakest series for the 3rd time** (MESS 145, Mirels 233, ABI 267: 1 like, 1 save). Numbers need a
+  common patient + a decision in line 1, not a niche emergency.
+- Niche / subspecialty topics (periprosthetic, knee dislocation, posterior shoulder) underperform common ED injuries.
+- TikTok is now ~100 per video regardless of topic: topic choice cannot fix it; see the headline.
+- Music and visual theme: still no visible effect. Keep rotation.
 
 ## Guidance for the next episodes
-- Line 1 (= first caption line + TikTok title + hook card): common patient in one line + a binary decision,
-  "...: fix or cast?" / "...: X-ray or not?" / "X-ray looks normal: ...?". Name the classification or sign after that.
-- Prefer the most common ED/fracture-clinic injuries and decisions; lead with recent RCT or large-cohort numbers when available.
-- 2–3 hard cut-offs drawn on the image (mm, degrees, %), then "Save it & share it with a colleague".
+- Line 1 (= caption line 1 + TikTok title + hook card): common patient in one line + a binary decision
+  ("...: fix or cast?", "X-ray looks normal: ...?"). Name the classification after that.
+- Prefer the most common ED / fracture-clinic injuries (wrist, ankle, hip, shoulder, foot, scaphoid); lead with RCT /
+  large-cohort numbers. 2–3 hard cut-offs drawn on the image, then "Save it & share it with a colleague".
 - First 1–2 s: movement + the key image, no title card.
-- Ortho Numbers: choose bedside ED numbers tied to a decision (ABI 0.9, synovial WBC, 48 h), not scores from niche fields.
-- **Queue reordered 2026-11-22** (rotation kept, no topic removed), after knee ABI (Nov 23) and necrotising fasciitis (Nov 24):
-  Vancouver "fix or revise?" (classified) → NEXUS (rules) → septic knee WBC (numbers) → DDH (dontmiss) →
-  hip fracture 48 h (numbers) → TLICS (classified) → SINS (rules) → Cobb (numbers).
-- When topping up the queue (fewer than 5 todo), add common "fix or cast?" Classified topics (distal radius, clavicle
-  midshaft, 5th metatarsal base/Jones, olecranon, scaphoid waist, Mason radial head) and "missed on X-ray" Don't Miss topics
-  (occult hip fracture, perilunate dislocation, Maisonneuve, Chance fracture, Monteggia), each in its proper series.
+- Ortho Numbers: tie the number to a common patient and a yes/no decision ("open fracture: antibiotics within 1 h?").
+- **Queue reordered 2026-11-29** (rotation kept, no topic removed; niche spine topics moved back):
+  distal radius over 65 "fix or cast?" (classified) → occult hip fracture (dontmiss) → low-risk ankle rule in children
+  (rules) → open fracture antibiotics 1 h (numbers) → scaphoid waist (classified) → Maisonneuve (dontmiss) → Pittsburgh knee
+  (rules) → Cobb (numbers) → 5th metatarsal (classified) → perilunate (dontmiss) → SINS (rules) → clavicle → TLICS.
+- When topping up (fewer than 5 todo): common "fix or cast?" Classified (olecranon, Mason radial head, tibial shaft,
+  calcaneus) and "missed on X-ray" Don't Miss (Monteggia, Chance fracture, Galeazzi).
 
-## Audience location (Instagram followers, 2026-11-22; TikTok country data still empty)
-- India 21.5%, Indonesia 5.7%, Germany 4.7%, Egypt 4.4%, Mexico 3.7%, Italy / Pakistan / Turkey 3.4% each,
-  Brazil / USA 3.0%; Libya 1.4%. **Libya + North Africa + Middle East ≈ 29%, outside ≈ 71%.**
+## Audience location (Instagram followers, 2026-11-29; TikTok country data still empty)
+- India 21.1%, Egypt 5.3%, Indonesia 5.0%, Germany 4.5%, Pakistan 4.2%, Turkey 4.2%, Italy 3.9%, Mexico 3.9%,
+  Brazil / Saudi Arabia / USA 3.0% each; Libya 1.2%. **Libya + North Africa + Middle East ≈ 28–32% (with Turkey),
+  outside ≈ 68–72%.**
 
 ## Posting time (10:00 Africa/Tripoli)
-- The 40%-outside-MENA condition is met for the 2nd week (71% outside). Still recommended to the owner: **test 18:00 for
-  one Sun–Thu week**, then compare views per video vs the 10:00 weeks (baseline: TikTok ~370; IG median of the last 10
-  reels ≈ 1,400). Best window: Dec 6–10 (Nov 29–30 are hand-posted anyway because of the 20-post cap).
-  18:00 Tripoli = 21:30 India, 17:00 Germany, 13:00 Brazil. Metricool curve: 18:00 = 95% of 10:00 on TikTok, 82% on IG
-  (generic curve, unchanged). **No test has run yet**; everything is still at 10:00. Not changed automatically.
+- Outside-MENA share above 40% for the 3rd week → still recommended to the owner: **test 18:00 for one Sun–Thu week
+  (Dec 6–10)**, then compare views per video with the 10:00 weeks. New baseline (TikTok fell): TikTok ~100 (Nov 22–26),
+  IG median of the last 10 reels ≈ 440. Metricool curve: 18:00 = 95% of 10:00 on TikTok, 82% on IG (generic curve).
+  **No test has run yet**; everything is still at 10:00. Not changed automatically.
+- Caveat: the TikTok drop is a confounder; if TikTok reach has not recovered by Dec 6, judge the test on Instagram.
 
-## Saturday — final answer (5 weeks of data): **NO extra English Saturday post**
+## Saturday — final answer (6 weeks of data): **NO extra English Saturday post**
 - Metricool activity, Saturday vs Sun–Thu average: TikTok 71% (10:00 slot 72%), Instagram 59% (10:00 slot 66%): below
-  the 80% bar again. Account-level audience-activity data is not available in Metricool.
-- Metricool Free plan = 20 posts/month: Nov 1–26 Sun–Thu uses all 20; Nov 29–30 must be posted by hand. December has
-  23 Sun–Thu slots, so 3 of them will also need hand posting. A Saturday slot would only make this worse.
+  the 80% bar. Account-level audience-activity data is not available in Metricool.
+- Metricool Free plan = 20 posts/month: December has 23 Sun–Thu slots, so 3 must be posted by hand already.
 - Friday is the strongest day in the curve (TikTok 113%, IG 118%); Sunday the weakest (67% / 52%).
 
 ## History
@@ -94,3 +92,7 @@ Platforms: TikTok @ortho_jet + Instagram @orthojets only (YouTube dropped 2026-1
 - 2026-11-22: week 5 — TikTok 6,191 (+1,645), IG reels 19,099 (+11,611), followers TK 53 / IG 332. Weber IG breakout
   (5,065 views, 75 saves, 31 shares). Weakest: posterior shoulder. 71% outside MENA → 18:00 test still recommended
   (not run). Saturday NO. Queue: Vancouver moved ahead of NEXUS; hip fracture 48 h ahead of TLICS.
+- 2026-11-29: week 6 — TikTok 6,703 (+512), IG reels 22,469 (+3,370), followers TK 57 / IG 376. TikTok fell to ~100 per
+  video from Nov 19 (all topics) → owner to check TikTok account status. Best: Neer (IG 1,855, 23 saves). Weakest: knee ABI
+  (Numbers, 3rd week weakest series). 68–72% outside MENA → 18:00 test still recommended (not run). Saturday NO.
+  Queue: distal radius, occult hip, paediatric ankle rule, open fracture antibiotics first; spine topics moved back.

@@ -1504,30 +1504,6 @@
    }
   },
   {
-   "n": 29,
-   "slug": "ep29_tlics",
-   "title": "TLICS: thoracolumbar injury classification and severity score, brace or fix",
-   "status": "todo",
-   "source_hint": "Vaccaro AR et al. Spine 2005 (TLICS)",
-   "series": "classified"
-  },
-  {
-   "n": 34,
-   "slug": "ep34_sins",
-   "title": "SINS: spinal instability neoplastic score, when to call the spine surgeon",
-   "status": "todo",
-   "source_hint": "Fisher CG et al. Spine 2010; Fourney DR et al. J Clin Oncol 2011",
-   "series": "rules"
-  },
-  {
-   "n": 23,
-   "slug": "ep23_cobb",
-   "title": "Cobb angle thresholds in adolescent idiopathic scoliosis: brace vs surgery",
-   "status": "todo",
-   "source_hint": "Weinstein SL et al. NEJM 2013 (BrAIST, bracing 20-40 degrees, 18 h/day)",
-   "series": "numbers"
-  },
-  {
    "n": 36,
    "slug": "ep36_distal_radius_elderly",
    "title": "Distal radius fracture over 65: fix or cast? (radial inclination, tilt and the evidence)",
@@ -1544,12 +1520,20 @@
    "series": "dontmiss"
   },
   {
-   "n": 38,
-   "slug": "ep38_pittsburgh_knee",
-   "title": "Pittsburgh knee rules: knee X-ray or not after blunt trauma?",
+   "n": 44,
+   "slug": "ep44_low_risk_ankle_rule",
+   "title": "Low-risk ankle rule in children: X-ray or not?",
    "status": "todo",
-   "source_hint": "Seaberg DC, Jackson R. Am J Emerg Med 1994; Seaberg DC et al. Ann Emerg Med 1998",
+   "source_hint": "Boutis K et al. CMAJ 2001; Boutis K et al. JAMA Pediatr 2016",
    "series": "rules"
+  },
+  {
+   "n": 41,
+   "slug": "ep41_open_fracture_antibiotics",
+   "title": "Open fracture: antibiotics within 1 hour, the infection number",
+   "status": "todo",
+   "source_hint": "Lack WD et al. J Orthop Trauma 2015; Patzakis MJ, Wilkins J. Clin Orthop Relat Res 1989",
+   "series": "numbers"
   },
   {
    "n": 39,
@@ -1568,19 +1552,27 @@
    "series": "dontmiss"
   },
   {
-   "n": 41,
-   "slug": "ep41_open_fracture_antibiotics",
-   "title": "Open fracture: antibiotics within 1 hour, the infection number",
+   "n": 38,
+   "slug": "ep38_pittsburgh_knee",
+   "title": "Pittsburgh knee rules: knee X-ray or not after blunt trauma?",
    "status": "todo",
-   "source_hint": "Lack WD et al. J Orthop Trauma 2015; Patzakis MJ, Wilkins J. Clin Orthop Relat Res 1989",
+   "source_hint": "Seaberg DC, Jackson R. Am J Emerg Med 1994; Seaberg DC et al. Ann Emerg Med 1998",
+   "series": "rules"
+  },
+  {
+   "n": 23,
+   "slug": "ep23_cobb",
+   "title": "Cobb angle thresholds in adolescent idiopathic scoliosis: brace vs surgery",
+   "status": "todo",
+   "source_hint": "Weinstein SL et al. NEJM 2013 (BrAIST, bracing 20-40 degrees, 18 h/day)",
    "series": "numbers"
   },
   {
-   "n": 42,
-   "slug": "ep42_clavicle_midshaft",
-   "title": "Displaced midshaft clavicle fracture: fix or sling? (shortening and nonunion)",
+   "n": 45,
+   "slug": "ep45_fifth_metatarsal",
+   "title": "5th metatarsal base fracture: zone 1, 2 or 3? Jones fracture, boot or screw",
    "status": "todo",
-   "source_hint": "Canadian Orthopaedic Trauma Society. J Bone Joint Surg Am 2007; Robinson CM et al. J Bone Joint Surg Am 2013",
+   "source_hint": "Lawrence SJ, Botte MJ. Foot Ankle 1993; Roche AJ, Calder JD. Bone Joint J 2013",
    "series": "classified"
   },
   {
@@ -1592,19 +1584,27 @@
    "series": "dontmiss"
   },
   {
-   "n": 44,
-   "slug": "ep44_low_risk_ankle_rule",
-   "title": "Low-risk ankle rule in children: X-ray or not?",
+   "n": 34,
+   "slug": "ep34_sins",
+   "title": "SINS: spinal instability neoplastic score, when to call the spine surgeon",
    "status": "todo",
-   "source_hint": "Boutis K et al. CMAJ 2001; Boutis K et al. JAMA Pediatr 2016",
+   "source_hint": "Fisher CG et al. Spine 2010; Fourney DR et al. J Clin Oncol 2011",
    "series": "rules"
   },
   {
-   "n": 45,
-   "slug": "ep45_fifth_metatarsal",
-   "title": "5th metatarsal base fracture: zone 1, 2 or 3? Jones fracture, boot or screw",
+   "n": 42,
+   "slug": "ep42_clavicle_midshaft",
+   "title": "Displaced midshaft clavicle fracture: fix or sling? (shortening and nonunion)",
    "status": "todo",
-   "source_hint": "Lawrence SJ, Botte MJ. Foot Ankle 1993; Roche AJ, Calder JD. Bone Joint J 2013",
+   "source_hint": "Canadian Orthopaedic Trauma Society. J Bone Joint Surg Am 2007; Robinson CM et al. J Bone Joint Surg Am 2013",
+   "series": "classified"
+  },
+  {
+   "n": 29,
+   "slug": "ep29_tlics",
+   "title": "TLICS: thoracolumbar injury classification and severity score, brace or fix",
+   "status": "todo",
+   "source_hint": "Vaccaro AR et al. Spine 2005 (TLICS)",
    "series": "classified"
   }
  ],
