@@ -1446,7 +1446,7 @@
     "10.1016/j.otsr.2023.103796",
     "10.1302/0301-620x.84b1.11418"
    ],
-   "checks": "design review: round 1 6 FAILs (specificity wording, Ortolani arrow path, margins, cover line, leader, bar scale) -> round 2 3 FAILs (head highlight artifact, tip overflow, small text) -> round 3 all PASS; independent fact check 13 claims: 2 FAIL (0.94% of hips not infants; 'alpha 60+ = type I' unsourced) + 2 overstatements fixed, Aydin 2024 added -> re-check all PASS",
+   "checks": "design review: round 1 6 FAILs (specificity wording, Ortolani arrow path, margins, cover line, leader, bar scale) -> round 2 3 FAILs (head highlight artifact, tip overflow, small text) -> round 3 all PASS; independent fact check 13 claims: 2 FAIL (0.94% of hips not infants; 'alpha 60+ = type I' unsourced) + 2 overstatements fixed, Aydin 2024 added -> re-check all PASS; 2026-11-29 owner feedback (hip not recognisable): centrepiece redrawn as infant pelvis + both hips AP view (R/L, labelled), probe intro before Graf; design review round 1 4 FAILs (no femoral neck, long leaders, bare probe, card/angle mismatch) -> round 2 one timing FAIL fixed -> PASS; re-rendered",
    "carousel": {
     "headline": "46%",
     "sub": "Newborn hip exam normal: DDH ruled out?",
@@ -1456,7 +1456,8 @@
      "Breech: ultrasound even with a normal exam"
     ],
     "ref": "Singh et al., JAMA 2024"
-   }
+   },
+   "phone_copy": "10 MB CRF 23 copy sent for manual posting (owner: 77 MB too heavy)"
   },
   {
    "n": 35,

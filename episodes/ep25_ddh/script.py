@@ -27,9 +27,11 @@ Sources (verified on PubMed abstracts / metadata, 2026-11-28; PubMed is the only
     Unilateral limitation of hip abduction: specific (90%) and reasonably sensitive (70%); present in 7 of 8 'late'
     dislocated hips seen after 6 months; in an infant over 3 to 4 months it makes further investigation essential.
   Diagrams (labelled schematics):
-    A) axial view of a right infant hip, supine, hip flexed 90 degrees: anterior = top of screen, lateral = viewer's left.
-       Barlow = adduct + push posteriorly -> the head slips over the POSTERIOR rim. Ortolani = abduct + lift the
-       greater trochanter -> the head reduces back into the acetabulum ('clunk').
+    A) infant pelvis + both hips, AP (front) view; patient's right hip on the viewer's left. Femoral heads cartilaginous.
+       Barlow = adduct + push posteriorly -> the head dislocates (shown superolateral, as on an AP view).
+       Ortolani = abduct + lift the greater trochanter -> the head reduces back into the acetabulum ('clunk').
+       Exam is done with the hip flexed 90 degrees (stated on screen; the AP drawing is a schematic).
+       Ultrasound intro: probe on the lateral side of the right hip (Graf coronal plane).
     B) Graf coronal ultrasound plane, right hip, cranial up, lateral on the viewer's left: straight lateral ilium =
        baseline; bony roof line from the lower limb of the ilium to the bony rim; alpha = angle between baseline and
        bony roof line. Femoral head = hypoechoic cartilage; cartilaginous roof + labrum lateral over the head.
@@ -86,93 +88,109 @@ def curved_arrow(d, pts, col, a, w=8):
                (x1 - math.cos(ang - 0.5) * L, y1 - math.sin(ang - 0.5) * L),
                (x1 - math.cos(ang + 0.5) * L, y1 - math.sin(ang + 0.5) * L)], fill=col + (int(255 * a),))
 
-# ================================================================== A) axial hip, Barlow / Ortolani
-AW, AH = 840, 900
-AC = (500, 470)                 # acetabulum centre (layer coords)
-HR = 96                         # femoral head radius
-_ax_static = None
-def axial_static():
-    """pelvis: acetabulum cup opening laterally (left), anterior + posterior columns going medially (right)"""
-    global _ax_static
-    if _ax_static is not None: return _ax_static
-    cx, cy = AC
-    def pelvis(d, s):
-        # outer pelvic outline
-        pts = [(cx - 70, cy - 150), (cx - 10, cy - 215), (cx + 90, cy - 250), (cx + 200, cy - 300), (AW + 40, cy - 330),
-               (AW + 40, cy + 330), (cx + 210, cy + 300), (cx + 100, cy + 265), (cx - 10, cy + 225), (cx - 66, cy + 150),
-               (cx - 40, cy + 60), (cx - 40, cy - 60)]
-        d.polygon([(x * s, y * s) for x, y in catmull(pts, 12)], fill=255)
-        # socket hollow: circle slightly bigger than the head, opening laterally
-        r = HR + 14
-        d.ellipse(((cx - r) * s, (cy - r) * s, (cx + r) * s, (cy + r) * s), fill=0)
-        d.rectangle(((cx - 400) * s, (cy - 118) * s, (cx - 46) * s, (cy + 114) * s), fill=0)
-    pm = mask_of(AW, AH, pelvis).filter(ImageFilter.GaussianBlur(1.2))
-    xx = np.arange(AW, dtype=np.float32)[None, :]
-    fade = np.clip((AW - 8 - xx) / 140.0, 0, 1) * np.ones((AH, 1), np.float32)
-    pm = Image.fromarray((np.asarray(pm, np.float32) * fade).astype(np.uint8))
-    lay = Image.new('RGBA', (AW, AH))
-    lay.alpha_composite(bone_xray(pm, XRAY, alpha=0.95, seed=21))
-    # labrum / cartilage lining of the socket
-    def lining(d, s):
-        r1, r0 = HR + 14, HR + 2
-        d.ellipse(((cx - r1) * s, (cy - r1) * s, (cx + r1) * s, (cy + r1) * s), fill=255)
-        d.ellipse(((cx - r0) * s, (cy - r0) * s, (cx + r0) * s, (cy + r0) * s), fill=0)
-        d.rectangle(((cx - 400) * s, (cy - 124) * s, (cx - 52) * s, (cy + 120) * s), fill=0)
-    lm = mask_of(AW, AH, lining)
-    lay.alpha_composite(volume(lm, CART, alpha=0.9, r=4))
-    _ax_static = lay
+# ================================================================== A) baby pelvis + both hips, AP (front) view
+# Patient's RIGHT hip is on the viewer's LEFT (radiographic convention). Infant femoral heads are cartilage (drawn soft).
+PW, PH = 900, 980
+SOCK = (235, 480)               # right acetabulum centre (viewer's left)
+HRA = 50                        # femoral head radius
+_HEMI = [(398, 175), (330, 110), (240, 70), (140, 75), (75, 120), (60, 190), (90, 265), (150, 330), (180, 382),
+         (158, 432), (160, 535), (190, 605), (222, 662), (270, 697), (330, 697), (385, 668), (430, 640), (440, 585),
+         (415, 555), (365, 505), (335, 430), (345, 340), (375, 262), (396, 210)]
+_SAC = [(398, 168), (450, 148), (502, 168), (514, 260), (496, 360), (470, 432), (450, 462), (430, 432), (404, 360), (386, 260)]
+def _mir(pts): return [(PW - x, y) for x, y in pts]
+
+_pel = None
+def pelvis_layer():
+    global _pel
+    if _pel is not None: return _pel
+    def hemis(d, s):
+        for pts in (_HEMI, _mir(_HEMI)):
+            d.polygon([(x * s, y * s) for x, y in catmull(pts, 10)], fill=255)
+        for cx in (SOCK[0], PW - SOCK[0]):                                   # acetabular sockets
+            r = HRA + 9; d.ellipse(((cx - r) * s, (SOCK[1] - r) * s, (cx + r) * s, (SOCK[1] + r) * s), fill=0)
+        for cx in (305, PW - 305):                                           # obturator foramina
+            d.ellipse(((cx - 48) * s, (598 - 38) * s, (cx + 48) * s, (598 + 38) * s), fill=0)
+    def sac(d, s):
+        d.polygon([(x * s, y * s) for x, y in catmull(_SAC, 10)], fill=255)
+        for y in (215, 268, 320, 368):                                       # sacral foramina
+            for x in (427, 473):
+                d.ellipse(((x - 9) * s, (y - 8) * s, (x + 9) * s, (y + 8) * s), fill=0)
+    hm = mask_of(PW, PH, hemis); sm = mask_of(PW, PH, sac)
+    lay = Image.new('RGBA', (PW, PH))
+    lay.alpha_composite(bone_xray(sm, XRAY, alpha=0.85, seed=41))
+    lay.alpha_composite(bone_xray(hm, XRAY, alpha=0.96, seed=42))
+    # cartilage lining of each socket (dark ring = joint)
+    def lin(d, s):
+        for cx in (SOCK[0], PW - SOCK[0]):
+            r1, r0 = HRA + 9, HRA + 3
+            d.ellipse(((cx - r1) * s, (SOCK[1] - r1) * s, (cx + r1) * s, (SOCK[1] + r1) * s), fill=255)
+            d.ellipse(((cx - r0) * s, (SOCK[1] - r0) * s, (cx + r0) * s, (SOCK[1] + r0) * s), fill=0)
+    lay.alpha_composite(volume(mask_of(PW, PH, lin), CART, alpha=0.9, r=3))
+    _pel = lay
     return lay
 
-_fem = {}
-def femur_at(hx, hy, key):
-    """cartilaginous head + neck going anterolaterally to the trochanter; shaft points anteriorly (hip flexed 90)"""
-    k = key
-    if k in _fem: return _fem[k]
-    ang = math.radians(-128)    # neck direction: up-left (anterior + lateral)
-    nx, ny = hx + math.cos(ang) * 190, hy + math.sin(ang) * 190
-    def neck(d, s):
-        w = 52; px, py = -math.sin(ang) * w, math.cos(ang) * w
-        d.polygon([((hx + px * .8) * s, (hy + py * .8) * s), ((nx + px * 1.1) * s, (ny + py * 1.1) * s),
-                   ((nx - px * 1.1) * s, (ny - py * 1.1) * s), ((hx - px * .8) * s, (hy - py * .8) * s)], fill=255)
-        d.ellipse(((nx - 70) * s, (ny - 66) * s, (nx + 70) * s, (ny + 66) * s), fill=255)       # trochanteric region
-        d.rounded_rectangle(((nx - 62) * s, 0, (nx + 62) * s, ny * s), 50 * s, fill=255)          # shaft toward anterior
-    fm = mask_of(AW, AH, neck)
-    yy = np.arange(AH, dtype=np.float32)[:, None]
-    fm = Image.fromarray((np.asarray(fm, np.float32) * np.clip((yy - 4) / 150.0, 0, 1)).astype(np.uint8))
-    hm = mask_of(AW, AH, lambda d, s: d.ellipse(((hx - HR) * s, (hy - HR) * s, (hx + HR) * s, (hy + HR) * s), fill=255))
+def _femur_mask(hx, hy):
+    """right femur (viewer's left) with the head centre at (hx, hy), neutral position"""
+    nd = (-0.75, 0.66)                         # neck: inferolateral
+    gx, gy = hx + nd[0] * 105, hy + nd[1] * 105
+    def fem(d, s):
+        w = 30; px, py = -nd[1] * w, nd[0] * w
+        d.polygon([((hx + px) * s, (hy + py) * s), ((gx + px * 1.3) * s, (gy + py * 1.3) * s),
+                   ((gx - px * 1.3) * s, (gy - py * 1.3) * s), ((hx - px) * s, (hy - py) * s)], fill=255)
+        d.ellipse(((gx - 44) * s, (gy - 46) * s, (gx + 40) * s, (gy + 40) * s), fill=255)      # greater trochanter
+        sx0, sx1 = gx + 8, gx + 52
+        d.polygon([((sx0 - 32) * s, gy * s), ((sx0 + 34) * s, gy * s), ((sx1 + 32) * s, (PH + 60) * s),
+                   ((sx1 - 32) * s, (PH + 60) * s)], fill=255)                                  # shaft, slightly medial below
+        d.ellipse(((gx + 34) * s, (gy + 60) * s, (gx + 70) * s, (gy + 96) * s), fill=255)      # lesser trochanter
+    return mask_of(PW, PH, fem)
+
+_fc = {}
+def femur_layer(du, ang, side=0):
+    """du: 0 in socket .. 1 dislocated (superolateral); ang: + adduct, - abduct (degrees)"""
+    k = (round(du * 10), round(ang), side)
+    if k in _fc: return _fc[k]
+    r = k[0] / 10; ang = k[1]
+    hx, hy = SOCK[0] - 92 * r, SOCK[1] - 78 * r
+    fm = _femur_mask(hx, hy).rotate(ang, resample=Image.BICUBIC, center=(hx, hy))
+    yy = np.arange(PH, dtype=np.float32)[:, None]
+    fm = Image.fromarray((np.asarray(fm, np.float32) * np.clip((PH - 6 - yy) / 140.0, 0, 1)).astype(np.uint8))
+    hm = mask_of(PW, PH, lambda d, s: d.ellipse(((hx - HRA) * s, (hy - HRA) * s, (hx + HRA) * s, (hy + HRA) * s), fill=255))
     fm = ImageChops.subtract(fm, hm.filter(ImageFilter.MaxFilter(5)))
-    lay = Image.new('RGBA', (AW, AH))
-    lay.alpha_composite(bone_xray(fm, XRAY, alpha=0.92, seed=23))
-    lay.alpha_composite(volume(hm, (150, 186, 222), alpha=0.97, r=26, relief=0.7))
-    _fem[k] = (lay, (nx, ny))
-    return _fem[k]
+    edge = ImageChops.subtract(ImageChops.lighter(fm, hm).filter(ImageFilter.MaxFilter(7)), ImageChops.lighter(fm, hm)).filter(ImageFilter.GaussianBlur(1.5))
+    lay = Image.new('RGBA', (PW, PH))
+    lay.alpha_composite(volume(edge, (10, 22, 40), alpha=0.75, r=2, relief=0.1))
+    lay.alpha_composite(bone_xray(fm, (196, 226, 250), alpha=0.97, seed=43))
+    hs = hm.filter(ImageFilter.GaussianBlur(3))
+    lay.alpha_composite(volume(hs, (186, 214, 240), alpha=0.9, r=24, relief=0.45))          # cartilaginous head (soft)
+    if side: lay = lay.transpose(Image.FLIP_LEFT_RIGHT)
+    _fc[k] = (lay, (hx, hy))
+    return _fc[k]
 
-def head_path(u):
-    """u = 0 reduced (centre of socket) .. 1 dislocated posterolaterally over the posterior rim"""
-    cx, cy = AC
-    # arc around the posterior rim
-    a0 = math.radians(0); a1 = math.radians(78)
-    r = 245 * eio(u) if u < 1 else 245
-    px = cx - 40 * eio(u) - r * 0.55 * math.sin(a1 * eio(u))
-    py = cy + 230 * eio(u) - 25 * math.sin(math.pi * u)
-    return px, py
-
-def axial(main, glow, ox, oy, a, u, show_lab=1.0):
-    """draw at screen offset (ox, oy) = layer top-left; u = dislocation 0..1"""
-    lay = Image.new('RGBA', (AW, AH))
-    hx, hy = head_path(u)
-    fl, (nx, ny) = femur_at(round(hx / 4) * 4, round(hy / 4) * 4, (round(hx / 4), round(hy / 4)))
+_pc = {}
+def pelvis_full(du, ang):
+    k = (round(du * 10), round(ang))
+    if k in _pc: return _pc[k]
+    lay = Image.new('RGBA', (PW, PH))
+    fl, hc = femur_layer(du, ang)
+    lay.alpha_composite(pelvis_layer())
+    lay.alpha_composite(femur_layer(0, 0, side=1)[0])
     lay.alpha_composite(fl)
-    lay.alpha_composite(axial_static())
-    # head drawn again above the posterior rim when it is out (so it sits outside the socket)
-    if u > 0.35:
-        hm = mask_of(AW, AH, lambda d, s: d.ellipse(((hx - HR) * s, (hy - HR) * s, (hx + HR) * s, (hy + HR) * s), fill=255))
-        lay.alpha_composite(volume(hm, (150, 186, 222), alpha=0.97 * clamp((u - 0.35) / 0.3), r=26, relief=0.7))
     pad = 40
-    big = Image.new('RGBA', (AW + 2 * pad, AH + 2 * pad)); big.alpha_composite(lay, (pad, pad))
+    big = Image.new('RGBA', (PW + 2 * pad, PH + 2 * pad)); big.alpha_composite(lay, (pad, pad))
     big = drop_shadow(big, dx=10, dy=16, blur=14, opacity=0.55)
-    put(main, big, ox + AW / 2, oy + AH / 2, a)
-    return (ox + hx, oy + hy), (ox + nx, oy + ny)
+    _pc[k] = (big, hc)
+    return _pc[k]
+
+_ps = {}
+def pelvis_draw(main, cx, cy, sc, a, du=0.0, ang=0.0):
+    """draw the pelvis centred at (cx, cy) with scale sc; returns P(x, y) mapping layer -> screen and the head centre"""
+    big, hc = pelvis_full(du, ang)
+    k = (round(du * 10), round(ang), round(sc, 3))
+    if k not in _ps:
+        _ps[k] = big.resize((int(big.width * sc), int(big.height * sc)), Image.LANCZOS) if abs(sc - 1) > 1e-3 else big
+    put(main, _ps[k], cx, cy, a)
+    P = lambda x, y: (cx + (x - PW / 2) * sc, cy + (y - PH / 2) * sc)
+    return P, P(*hc)
 
 # ================================================================== B) Graf ultrasound, coronal
 UW, UH = 820, 760
@@ -286,46 +304,59 @@ def s1(t, main, glow, fx):                                     # HOOK / cover
     q = eo(prog(t, 0.6, 1.1))
     put(main, fit('the exam misses over half of dislocated hips', 'MontXB', 40, WHITE, 880), W / 2, 935 + 20 * (1 - q), a * q)
     hq = eo(prog(t, 0.0, 0.35))
-    u = eio(prog(t, 0.3, 1.6))
-    s = 0.62
-    sm = Image.new('RGBA', (W, H));
-    axial(sm, glow, 0, 0, 1.0, u)
-    sm = sm.crop((0, 0, AW + 120, AH + 80)).resize((int((AW + 120) * s), int((AH + 80) * s)), Image.LANCZOS)
-    put(main, sm, W / 2 - 10, 1360 + 20 * (1 - hq), a * hq)
+    u = eio(prog(t, 0.3, 1.4))
+    P, hc = pelvis_draw(main, W / 2, 1345 + 20 * (1 - hq), 0.56, a * hq, u, 8 * u)
+    ra = a * eo(prog(t, 1.2, 1.6))
+    if ra > 0:
+        d = ImageDraw.Draw(main); r = 46
+        d.ellipse((hc[0] - r, hc[1] - r, hc[0] + r, hc[1] + r), outline=WARN + (int(255 * ra),), width=5)
+        pointer(main, ra, (hc[0] - r * 0.7, hc[1] - r * 0.7), 182, hc[1] - 110, 'RIGHT HIP', WARN, 30)
+        label(main, 'DISLOCATED', 182, hc[1] - 68, ra, WARN, 30, 'MontBlack', 2)
 
-def s2(t, main, glow, fx):                                     # centrepiece A: Barlow then Ortolani
+def s2(t, main, glow, fx):                                     # centrepiece A: baby pelvis, Barlow then Ortolani
     a = win(t, 3.3, 12.9, 0.35, 0.45)
     if a <= 0: return
     p = eo(prog(t, 3.4, 3.9))
     put(main, tl('BARLOW & ORTOLANI', 'MontBlack', 62, WHITE, track=2), XC, 262, a * p, 1, 10 * (1 - p))
-    label(main, 'right hip  ·  axial schematic  ·  hip flexed 90°', XC, 335, a * eo(prog(t, 3.6, 4.1)), SKY, 32, 'MontXB', 0)
-    # u: 0 in, 1 out.  Barlow 5.6-7.2 out ; Ortolani 9.4-10.8 back in
-    u = eio(prog(t, 5.6, 7.2)) * (1 - eio(prog(t, 9.6, 10.6)))
-    ox, oy = 100, 470
+    label(main, "baby's pelvis and hips  ·  front view", XC, 335, a * eo(prog(t, 3.6, 4.1)), SKY, 34, 'MontXB', 0)
+    # Barlow: adduct + push -> out (5.6-7.2) ; Ortolani: abduct + lift -> back in (9.6-10.6)
+    out_ = eio(prog(t, 5.6, 7.2)); back = eio(prog(t, 9.6, 10.6))
+    du = out_ * (1 - back)
+    ang = 10 * eio(prog(t, 5.2, 6.0)) * (1 - eio(prog(t, 8.8, 9.6))) - 14 * eio(prog(t, 9.0, 9.8)) * (1 - eio(prog(t, 11.6, 12.3)))
     bp = eo(prog(t, 3.5, 4.3))
-    (hx, hy), (nx, ny) = axial(main, glow, ox, oy + 20 * (1 - bp), a * bp, u)
-    la = a * eo(prog(t, 4.2, 4.6)) * (1 - eo(prog(t, 5.2, 5.6)))
-    pointer(main, la, (ox + AC[0] + 40, oy + AC[1] - 40), 820, 520, 'FEMORAL HEAD', ICE, 30)
-    pointer(main, la, (ox + AC[0] + 105, oy + AC[1] + 40), 860, 1120, 'ACETABULUM', ICE, 30)
-    ra = a * eo(prog(t, 4.2, 4.6))
-    label(main, 'ANTERIOR', 230, 455, ra, SUB, 28, 'MontXB', 3)
-    label(main, 'POSTERIOR', 230, 1400, ra, SUB, 28, 'MontXB', 3)
-    label(main, 'LATERAL', 150, 900, ra * (1 - eo(prog(t, 5.2, 5.6))), SUB, 28, 'MontXB', 3)
-    pr = a * eo(prog(t, 6.4, 6.8)) * (1 - eo(prog(t, 11.2, 11.6)))
-    pointer(main, pr, (ox + AC[0] - 30, oy + AC[1] + 118), 800, 1330, 'POSTERIOR RIM', WARN, 30)
+    cx, cy, sc = XC, 900 + 20 * (1 - bp), 0.86
+    P, hc = pelvis_draw(main, cx, cy, sc, a * bp, du, ang)
+    la = a * eo(prog(t, 4.0, 4.4)) * (1 - eo(prog(t, 5.0, 5.4)))
+    pointer(main, la, P(710, 170), 810, 470, 'PELVIS', ICE, 32)
+    pointer(main, la, P(450, 300), 530, 470, 'SACRUM', ICE, 28)
+    pointer(main, la, P(170, 760), 140, 1300, 'FEMUR', ICE, 32)
+    ha = a * eo(prog(t, 4.3, 4.7)) * (1 - eo(prog(t, 11.9, 12.3)))
+    if ha > 0:
+        d = ImageDraw.Draw(main); r = 70 * sc + 18
+        d.ellipse((P(*SOCK)[0] - r, P(*SOCK)[1] - r, P(*SOCK)[0] + r, P(*SOCK)[1] + r), outline=SKY + (int(230 * ha),), width=5)
+        pointer(main, ha * (1 - eo(prog(t, 5.0, 5.4))), P(SOCK[0] - 40, SOCK[1] - 60), 240, 470, 'RIGHT HIP JOINT', SKY, 30)
+        pointer(main, ha * (1 - eo(prog(t, 5.0, 5.4))), hc, 540, 1170, 'FEMORAL HEAD', ICE, 30)
+    ra = a * eo(prog(t, 4.0, 4.4))
+    label(main, 'R', 95, 520, ra, SUB, 40, 'MontBlack', 0)
+    label(main, 'L', 935, 520, ra, SUB, 40, 'MontBlack', 0)
+    ea = a * eo(prog(t, 6.8, 7.2)) * (1 - eo(prog(t, 9.6, 10.0)))
+    pointer(main, ea, P(*SOCK), 540, 1170, 'EMPTY SOCKET', WARN, 30)
     d = ImageDraw.Draw(main)
     ba = a * eo(prog(t, 5.2, 5.6)) * (1 - eo(prog(t, 8.6, 9.0)))
-    if ba > 0:                                                  # Barlow: adduct + push posteriorly along the femur
-        curved_arrow(d, [(nx - 40, ny - 260), (nx - 40, ny - 150), (nx - 40, ny - 90)], WARN, ba)
+    if ba > 0:                                                   # Barlow: adduct (knee toward midline) + push back
+        x0, y0 = P(215, 900)
+        curved_arrow(d, [(x0 - 10, y0 - 40), (x0 + 40, y0 - 10), (x0 + 90, y0 - 10)], WARN, ba)
+        label(main, 'ADDUCT', x0 + 40, y0 + 45, ba, WARN, 30, 'MontBlack', 2)
     oa = a * eo(prog(t, 9.0, 9.4)) * (1 - eo(prog(t, 11.6, 12.0)))
-    if oa > 0:                                                  # Ortolani: lift the trochanter anteriorly + abduct
-        curved_arrow(d, [(442 + 150 * (1 - math.cos(k_ * math.pi / 2)) , 1170 - 220 * math.sin(k_ * math.pi / 2)) for k_ in [i / 14 for i in range(15)]], GOOD, oa)
+    if oa > 0:                                                   # Ortolani: abduct (knee outward) + lift
+        x0, y0 = P(260, 900)
+        curved_arrow(d, [(x0, y0 - 10), (x0 - 60, y0 - 10), (x0 - 120, y0 - 40)], GOOD, oa)
+        label(main, 'ABDUCT', x0 - 60, y0 + 45, oa, GOOD, 30, 'MontBlack', 2)
         k = eo(prog(t, 10.5, 10.8)) * (1 - eo(prog(t, 11.4, 11.8)))
         if k > 0:
-            ImageDraw.Draw(glow).ellipse((ox + AC[0] - 130, oy + AC[1] - 130, ox + AC[0] + 130, oy + AC[1] + 130),
-                                         fill=GOOD + (int(70 * k * a),))
-            put(main, tl('CLUNK', 'MontBlack', 56, GOOD, track=4), 230, oy + AC[1] + 170, a * k)
-    # step card
+            sx, sy = P(*SOCK)
+            ImageDraw.Draw(glow).ellipse((sx - 80, sy - 80, sx + 80, sy + 80), fill=GOOD + (int(80 * k * a),))
+            put(main, tl('CLUNK', 'MontBlack', 56, GOOD, track=4), XC, 1230, a * k)
     steps = [(5.2, 'BARLOW', 'adduct + push back: the head slips out', WARN),
              (9.0, 'ORTOLANI', 'abduct + lift: the head slides back in', GOOD)]
     cur = None
@@ -333,10 +364,11 @@ def s2(t, main, glow, fx):                                     # centrepiece A: 
         if t >= st[0]: cur = st
     if cur:
         q = eo(prog(t, cur[0], cur[0] + 0.35))
-        y = 1540
+        y = 1555
         put(main, card(880, 190, outline=cur[3] + (170,)), XC, y, a * q)
         label(main, cur[1], XC, y - 40, a * q, cur[3], 50, 'MontBlack', 4)
         put(main, fit(cur[2], 'MontXB', 34, WHITE, 840), XC, y + 40, a * q)
+        label(main, 'schematic  ·  exam is done with the hip flexed 90°', XC, 1680, a * q, SUB, 28, 'MontXB', 0)
 
 def s3(t, main, glow, fx):                                     # the evidence: JAMA 2024
     a = win(t, 12.8, 21.8, 0.4, 0.45)
@@ -373,14 +405,33 @@ def s3(t, main, glow, fx):                                     # the evidence: J
     label(main, 'Singh et al.  ·  JAMA 2024', XC, 1460, a * eo(prog(t, 18.3, 18.8)), SKY, 36, 'MontXB', 0)
     label(main, 'infants 3 months or younger', XC, 1515, a * eo(prog(t, 18.3, 18.8)), SUB, 28, 'MontXB', 0)
 
-GRAF = [(23.0, 66, 0.0, 'ALPHA OVER 60°', 'Graf type I  ·  mature hip', GOOD),
-        (25.0, 54, 0.0, 'ALPHA UNDER 60°', 'abnormal  ·  under 50° = dysplastic', SKY),
-        (27.2, 38, 1.0, 'UNDER 43° + LABRUM DOWN', 'Graf type IV  ·  dislocated', WARN)]
+GRAF = [(24.4, 66, 0.0, 'ALPHA OVER 60°', 'Graf type I  ·  mature hip', GOOD),
+        (26.2, 54, 0.0, 'ALPHA UNDER 60°', 'abnormal  ·  under 50° = dysplastic', SKY),
+        (27.6, 38, 1.0, 'UNDER 43° + LABRUM DOWN', 'Graf type IV  ·  dislocated', WARN)]
 def s4(t, main, glow, fx):                                     # centrepiece B: Graf ultrasound alpha angle
     a = win(t, 21.6, 32.2, 0.4, 0.45)
     if a <= 0: return
     put(main, fit('THE ULTRASOUND ANSWER', 'MontBlack', 58, WHITE, 860, track=2), XC, 262, a * eo(prog(t, 21.7, 22.2)))
-    label(main, 'Graf alpha angle  ·  right hip, coronal', XC, 335, a * eo(prog(t, 21.9, 22.4)), SKY, 34, 'MontXB', 0)
+    label(main, 'hip ultrasound  ·  Graf alpha angle', XC, 335, a * eo(prog(t, 21.9, 22.4)), SKY, 34, 'MontXB', 0)
+    # 1) where the probe goes: on the side of the right hip
+    pa = a * eo(prog(t, 21.7, 22.2)) * (1 - eo(prog(t, 23.2, 23.7)))
+    if pa > 0:
+        P, hc = pelvis_draw(main, XC, 940, 0.8, pa)
+        d = ImageDraw.Draw(main)
+        px_, py_ = P(70, 480)
+        pq = eo(prog(t, 22.1, 22.6))
+        fan = [(px_ + 30, py_ - 40), (px_ + 30, py_ + 40), P(330, 600), P(330, 360)]
+        d.polygon(fan, fill=SKY + (int(70 * pa * pq),))
+        sh = 40 * (1 - pq)
+        d.line([(px_ - 70 - sh, py_ + 10), (px_ - 110 - sh, py_ + 120), (px_ - 100 - sh, py_ + 260)], fill=(200, 214, 232, int(230 * pa)), width=8, joint='curve')
+        d.rounded_rectangle((px_ - 95 - sh, py_ - 30, px_ - 40 - sh, py_ + 30), 14, fill=(150, 170, 196, int(250 * pa)))
+        d.rounded_rectangle((px_ - 50 - sh, py_ - 58, px_ + 30 - sh, py_ + 58), 18,
+                            fill=(225, 235, 248, int(250 * pa)), outline=SKY + (int(255 * pa),), width=4)
+        pointer(main, pa * pq, (px_ - 10 - sh, py_ - 58), 140, py_ - 150, 'PROBE', SKY, 32)
+        label(main, 'R', 95, 560, pa, SUB, 40, 'MontBlack', 0)
+        label(main, 'L', 935, 560, pa, SUB, 40, 'MontBlack', 0)
+        label(main, 'PROBE ON THE SIDE OF THE HIP', XC, 470, pa * pq, WHITE, 36, 'MontBlack', 1)
+        label(main, 'image plane: coronal  ·  right hip', XC, 1430, pa * pq, SUB, 30, 'MontXB', 0)
     # alpha animation
     cur = 0
     for i, g in enumerate(GRAF):
@@ -392,30 +443,36 @@ def s4(t, main, glow, fx):                                     # centrepiece B: 
             pg = GRAF[cur - 1]; r = eio(prog(t, g0[0], g0[0] + 1.0))
             al = lerp(pg[1], g0[1], r); dz = lerp(pg[2], g0[2], r)
     ox, oy = XC - UW / 2 + 10, 400
-    bp = eo(prog(t, 21.8, 22.6))
-    lines = eo(prog(t, 22.4, 23.0))
+    bp = eo(prog(t, 23.3, 24.0))
+    lines = eo(prog(t, 23.8, 24.4))
     col = GRAF[cur][5] if t >= GRAF[0][0] else SKY
+    if cur and t < GRAF[cur][0] + 0.9: col = GRAF[cur - 1][5]
     (lx, ly), tip = us_draw(main, glow, ox, oy + 20 * (1 - bp), a * bp, al, dz, lines, col, show_angle=1.0)
-    la = a * eo(prog(t, 22.6, 23.0)) * (1 - eo(prog(t, 24.6, 25.0)))
+    la = a * eo(prog(t, 24.0, 24.4)) * (1 - eo(prog(t, 25.8, 26.2)))
     pointer(main, la, (ox + BX, oy + 90), 230, 470, 'BASELINE: ILIUM', ICE, 28)
     pointer(main, la, (ox + (BX + lx) / 2 + 6, oy + (RY + ly) / 2 - 8), 800, 470, 'BONY ROOF', ICE, 28)
     us, hc = us_image(al, dz)[0], us_image(al, dz)[2]
-    ca = a * eo(prog(t, 23.4, 23.8)) * (1 - eo(prog(t, 24.6, 25.0)))
+    ca = a * eo(prog(t, 24.4, 24.8)) * (1 - eo(prog(t, 25.8, 26.2)))
     pointer(main, ca, (ox + tip[0] + 30, oy + tip[1] - 40), 240, 900, 'CARTILAGE ROOF', ICE, 28)
     pointer(main, la, (ox + hc[0], oy + hc[1] + 40), 260, 1200, 'FEMORAL HEAD', ICE, 28)
-    ta = a * eo(prog(t, 27.8, 28.2))
+    ta = a * eo(prog(t, 28.6, 29.0))
     if ta > 0:
-        pointer(main, ta, (ox + tip[0], oy + tip[1]), 290, 1195, 'LABRUM PUSHED DOWN', WARN, 28)
+        pointer(main, ta, (ox + tip[0], oy + tip[1]), 290, 1165, 'LABRUM PUSHED DOWN', WARN, 28)
     if t >= GRAF[0][0]:
-        g = GRAF[cur]; q = eo(prog(t, g[0], g[0] + 0.35))
+        g = GRAF[cur]; dl = 1.0 if cur else 0.0; q = eo(prog(t, g[0] + dl, g[0] + dl + 0.35))
+        if cur and q < 1:
+            pg = GRAF[cur - 1]; qo = 1 - eo(prog(t, g[0] + 0.7, g[0] + 1.0))
+            put(main, card(880, 210, outline=pg[5] + (170,)), XC, 1340, a * qo)
+            put(main, fit(pg[3], 'MontBlack', 50, pg[5], 840, track=1), XC, 1298, a * qo)
+            put(main, fit(pg[4], 'MontXB', 34, WHITE, 840), XC, 1382, a * qo)
         y = 1340
         put(main, card(880, 210, outline=g[5] + (170,)), XC, y, a * q)
         put(main, fit(g[3], 'MontBlack', 50, g[5], 840, track=1), XC, y - 42, a * q)
         put(main, fit(g[4], 'MontXB', 34, WHITE, 840), XC, y + 42, a * q)
         val = tl(f'{round(al)}°', 'MontBlack', 54, col)
         put(main, val, ox + UW - 120, oy + UH - 80, a * lines)
-    label(main, 'Aydin 2024  ·  Chen 2024  ·  Novais 2016', XC, 1500, a * eo(prog(t, 23.2, 23.7)), SKY, 30, 'MontXB', 0)
-    label(main, 'schematic', XC, 1550, a * eo(prog(t, 23.2, 23.7)), SUB, 28, 'MontXB', 1)
+    label(main, 'Aydin 2024  ·  Chen 2024  ·  Novais 2016', XC, 1500, a * eo(prog(t, 24.4, 24.9)), SKY, 30, 'MontXB', 0)
+    label(main, 'what the probe sees  ·  schematic', XC, 1550, a * eo(prog(t, 24.4, 24.9)), SUB, 28, 'MontXB', 1)
 
 PAV = [(32.8, 'Ortolani-positive', 27, WARN), (33.5, 'Dysplastic, stable', 8, SKY), (34.2, 'Barlow-positive', 5, (150, 172, 198))]
 def s5(t, main, glow, fx):                                     # why it matters: Pavlik failure
