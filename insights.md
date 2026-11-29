@@ -72,7 +72,7 @@ Platforms: TikTok @ortho_jet + Instagram @orthojets only (YouTube dropped 2026-1
 ## Posting time (10:00 Africa/Tripoli)
 - Outside-MENA share above 40% for the 3rd week → still recommended to the owner: **test 18:00 for one Sun–Thu week
   (Dec 6–10)**, then compare views per video with the 10:00 weeks. New baseline (TikTok fell): TikTok ~100 (Nov 22–26),
-  IG median of the last 10 reels ≈ 440. Metricool curve: 18:00 = 95% of 10:00 on TikTok, 82% on IG (generic curve).
+  IG median of the last 10 reels ≈ 1,060 (this week's 5: 378). Metricool curve: 18:00 = 95% of 10:00 on TikTok, 82% on IG (generic curve).
   **No test has run yet**; everything is still at 10:00. Not changed automatically.
 - Caveat: the TikTok drop is a confounder; if TikTok reach has not recovered by Dec 6, judge the test on Instagram.
 
