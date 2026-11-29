@@ -1463,9 +1463,45 @@
    "n": 35,
    "slug": "ep35_hip_fracture_48h",
    "title": "Hip fracture surgery within 48 hours: the mortality number",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Klestil T et al. Sci Rep 2018; HIP ATTACK Lancet 2020",
-   "series": "numbers"
+   "series": "numbers",
+   "part": "8",
+   "source": "Klestil T et al. Sci Rep 2018;8(1):13933; Pincus D et al. JAMA 2017;318(20):1994-2003; HIP ATTACK Investigators. Lancet 2020;395(10225):698-708",
+   "published": "scheduled 2026-12-01 10:00 Africa/Tripoli (Tuesday; TikTok + Instagram; Nov 30 taken by EP25)",
+   "release": "media branch: ep35_hip_fracture_48h.mp4",
+   "music": "user_track_calm95_loop.mp3 (from music/vault; private repo not reachable)",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "cover_ms": "2400",
+   "metricool": {
+    "id": 446626261,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=-8075341793466890365"
+   },
+   "metricool_month_count": "1 of 20 (December 2026)",
+   "pmids": [
+    "30224765",
+    "29183076",
+    "32050090"
+   ],
+   "dois": [
+    "10.1038/s41598-018-32098-7",
+    "10.1001/jama.2017.17606",
+    "10.1016/S0140-6736(20)30058-1"
+   ],
+   "checks": "design review: round 1 6 FAILs (pill/labels past x 960, Pincus title width, lesser trochanter not distinct, 'major' complication wording, coral NSD pill) fixed -> round 2 all PASS; independent fact check: 2 FAIL (8% vs 17% complications is one study with a 72 h cut-off, not a 48 h result) -> removed, replaced by 'observational data: association, not proof'; association wording, HIP ATTACK 'from diagnosis' and 'aged 45+' added; re-check 1 minor FAIL ('no gain' -> 'no significant gain') fixed before final render",
+   "carousel": {
+    "headline": "48 H",
+    "sub": "Hip fracture 60+: operate today or wait?",
+    "points": [
+     "Within 48 h: linked to 20% lower 1-year mortality (RR 0.80)",
+     "Complications rise after a 24 h wait: 30-day mortality 5.8% vs 6.5%",
+     "HIP ATTACK: 6 h goal, 90-day deaths 9% vs 10%, not significant"
+    ],
+    "ref": "Klestil et al., Sci Rep 2018"
+   }
   },
   {
    "n": 29,
@@ -1490,6 +1526,86 @@
    "status": "todo",
    "source_hint": "Weinstein SL et al. NEJM 2013 (BrAIST, bracing 20-40 degrees, 18 h/day)",
    "series": "numbers"
+  },
+  {
+   "n": 36,
+   "slug": "ep36_distal_radius_elderly",
+   "title": "Distal radius fracture over 65: fix or cast? (radial inclination, tilt and the evidence)",
+   "status": "todo",
+   "source_hint": "Arora R et al. J Bone Joint Surg Am 2011; Lawson A et al. JAMA Surg 2021 (CROSSFIRE)",
+   "series": "classified"
+  },
+  {
+   "n": 37,
+   "slug": "ep37_occult_hip",
+   "title": "X-ray normal, cannot weight-bear: occult hip fracture and the MRI",
+   "status": "todo",
+   "source_hint": "Haubro M et al. Acta Orthop 2015; Kirby MW, Spritzer C. AJR Am J Roentgenol 2010",
+   "series": "dontmiss"
+  },
+  {
+   "n": 38,
+   "slug": "ep38_pittsburgh_knee",
+   "title": "Pittsburgh knee rules: knee X-ray or not after blunt trauma?",
+   "status": "todo",
+   "source_hint": "Seaberg DC, Jackson R. Am J Emerg Med 1994; Seaberg DC et al. Ann Emerg Med 1998",
+   "series": "rules"
+  },
+  {
+   "n": 39,
+   "slug": "ep39_scaphoid_waist",
+   "title": "Scaphoid waist fracture: cast or fix? (displacement 2 mm and SWIFFT)",
+   "status": "todo",
+   "source_hint": "Dias JJ et al. Lancet 2020 (SWIFFT); Herbert TJ, Fisher WE. J Bone Joint Surg Br 1984",
+   "series": "classified"
+  },
+  {
+   "n": 40,
+   "slug": "ep40_maisonneuve",
+   "title": "Isolated medial ankle pain: Maisonneuve fracture, squeeze the proximal fibula",
+   "status": "todo",
+   "source_hint": "Pankovich AM. J Bone Joint Surg Am 1976; Sproule JA et al. Br J Sports Med 2004",
+   "series": "dontmiss"
+  },
+  {
+   "n": 41,
+   "slug": "ep41_open_fracture_antibiotics",
+   "title": "Open fracture: antibiotics within 1 hour, the infection number",
+   "status": "todo",
+   "source_hint": "Lack WD et al. J Orthop Trauma 2015; Patzakis MJ, Wilkins J. Clin Orthop Relat Res 1989",
+   "series": "numbers"
+  },
+  {
+   "n": 42,
+   "slug": "ep42_clavicle_midshaft",
+   "title": "Displaced midshaft clavicle fracture: fix or sling? (shortening and nonunion)",
+   "status": "todo",
+   "source_hint": "Canadian Orthopaedic Trauma Society. J Bone Joint Surg Am 2007; Robinson CM et al. J Bone Joint Surg Am 2013",
+   "series": "classified"
+  },
+  {
+   "n": 43,
+   "slug": "ep43_perilunate",
+   "title": "Wrist X-ray looks almost normal: perilunate dislocation and the lateral view",
+   "status": "todo",
+   "source_hint": "Herzberg G et al. J Hand Surg Am 1993; Mayfield JK et al. J Hand Surg Am 1980",
+   "series": "dontmiss"
+  },
+  {
+   "n": 44,
+   "slug": "ep44_low_risk_ankle_rule",
+   "title": "Low-risk ankle rule in children: X-ray or not?",
+   "status": "todo",
+   "source_hint": "Boutis K et al. CMAJ 2001; Boutis K et al. JAMA Pediatr 2016",
+   "series": "rules"
+  },
+  {
+   "n": 45,
+   "slug": "ep45_fifth_metatarsal",
+   "title": "5th metatarsal base fracture: zone 1, 2 or 3? Jones fracture, boot or screw",
+   "status": "todo",
+   "source_hint": "Lawrence SJ, Botte MJ. Foot Ankle 1993; Roche AJ, Calder JD. Bone Joint J 2013",
+   "series": "classified"
   }
  ],
  "youtube_note": "2026-10-20: YouTube Content ID blocked EP01/EP02 (Pixabay tracks). YouTube always gets a separate copy with an ORIGINAL multi-instrument Orthojets theme (music repo youtube_safe/, made by tools/compose_ensemble.py) + logo chime only. These themes are YouTube-only: never on TikTok/Instagram (owner).",
