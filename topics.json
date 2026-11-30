@@ -1508,9 +1508,47 @@
    "n": 36,
    "slug": "ep36_distal_radius_elderly",
    "title": "Distal radius fracture over 65: fix or cast? (radial inclination, tilt and the evidence)",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Arora R et al. J Bone Joint Surg Am 2011; Lawson A et al. JAMA Surg 2021 (CROSSFIRE)",
-   "series": "classified"
+   "series": "classified",
+   "part": "9",
+   "source": "Arora R et al. J Bone Joint Surg Am 2011;93(23):2146-53; CROSSFIRE (Lawson A et al.) JAMA Surg 2021;156(3):229-37 and JAMA Surg 2022;157(7):563-71; Perugia D et al. Injury 2014;45 Suppl 6:S21-6",
+   "published": "scheduled 2026-12-02 10:00 Africa/Tripoli (Wednesday; TikTok + Instagram; Dec 1 taken by EP35)",
+   "release": "media branch: ep36_distal_radius_elderly.mp4",
+   "music": "track01_the-mountain-study-music.mp3 (from music/vault; private repo not reachable)",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "cover_ms": "2400",
+   "metricool": {
+    "id": 448143383,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=5391877794807303428"
+   },
+   "metricool_month_count": "2 of 20 (December 2026)",
+   "pmids": [
+    "22159849",
+    "33439250",
+    "35476128",
+    "25457314"
+   ],
+   "dois": [
+    "10.2106/JBJS.J.01597",
+    "10.1001/jamasurg.2020.5672",
+    "10.1001/jamasurg.2022.0809",
+    "10.1016/j.injury.2014.10.018"
+   ],
+   "checks": "design review: round 1 4 FAILs (horizontal seam in the fractured lateral on cover + scene 3, right-edge text past x 960 twice) fixed -> round 2 1 FAIL (tip 3 line overflowing the card) fixed and checked on a still; independent fact check 16/16 PASS with wording fixes (same -> similar, 12-month label on treatment success, balanced complications Arora vs CROSSFIRE, author surname Perugia not Dario) -> re-check 8/8 PASS",
+   "carousel": {
+    "headline": "FIX OR CAST?",
+    "sub": "Distal radius fracture, age 60+",
+    "points": [
+     "Normal: inclination 21-25°, height 10-13 mm, volar tilt 7-15°",
+     "2 RCTs: similar wrist function at 12 months, cast vs plate",
+     "Plate: better grip and alignment; complications 13 vs 5 (Arora)"
+    ],
+    "ref": "Arora et al., JBJS Am 2011; CROSSFIRE, JAMA Surg 2021"
+   }
   },
   {
    "n": 37,
