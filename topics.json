@@ -1554,9 +1554,43 @@
    "n": 37,
    "slug": "ep37_occult_hip",
    "title": "X-ray normal, cannot weight-bear: occult hip fracture and the MRI",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Haubro M et al. Acta Orthop 2015; Kirby MW, Spritzer C. AJR Am J Roentgenol 2010",
-   "series": "dontmiss"
+   "series": "dontmiss",
+   "part": "10",
+   "source": "Haubro M et al. Injury 2015;46(8):1557-61; Kirby MW, Spritzer C. AJR Am J Roentgenol 2010;194(4):1054-60",
+   "published": "scheduled 2026-12-03 10:00 Africa/Tripoli (Thursday; TikTok + Instagram; Dec 2 taken by EP36)",
+   "release": "media branch: ep37_occult_hip.mp4",
+   "music": "track04_sigmamusicart-emotional-piano.mp3 (from music/vault; private repo not reachable)",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "cover_ms": "2400",
+   "metricool": {
+    "id": 449780436,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=-8987722591216385473"
+   },
+   "metricool_month_count": "3 of 20 (December 2026)",
+   "pmids": [
+    "26015154",
+    "20308510"
+   ],
+   "dois": [
+    "10.1016/j.injury.2015.05.006",
+    "10.2214/AJR.09.3295"
+   ],
+   "checks": "design review: round 1 FAILs (MRI head fused to pelvis, no lesser troch clarity, labels past x 960 / on panel border, cover pill + MRI panel past x 960, Kirby card wording) fixed -> round 2 all PASS; independent fact check round 1: 3 FAIL (CT is not enough, pain source certainty, get the MRI directive) + caveats -> reworded (CT can miss it, possible pain source, consider MRI, 15 fractures in 67, 95% CI, illustrative case) -> round 2: 2 FAIL (87% vs MRI, obvious on MRI) fixed (CT caught 13 of 15, MRI = reference; seen on MRI; schematic label) before the final render",
+   "carousel": {
+    "headline": "X-RAY NORMAL?",
+    "sub": "Fall, can't stand: consider MRI",
+    "points": [
+     "MRI: 15 hip fractures in 67 patients with a normal X-ray (22%)",
+     "CT caught 13 of 15 (MRI as the reference)",
+     "Normal X-ray, 13 patients: MRI found 6 hip + 17 pelvic fractures"
+    ],
+    "ref": "Haubro et al., Injury 2015; Kirby, AJR 2010"
+   }
   },
   {
    "n": 44,
