@@ -1596,9 +1596,49 @@
    "n": 44,
    "slug": "ep44_low_risk_ankle_rule",
    "title": "Low-risk ankle rule in children: X-ray or not?",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Boutis K et al. CMAJ 2001; Boutis K et al. JAMA Pediatr 2016",
-   "series": "rules"
+   "series": "rules",
+   "part": "8",
+   "source": "Boutis K et al. Lancet 2001;358(9299):2118-21; Boutis K et al. CMAJ 2013;185(15):E731-8; Boutis K et al. Ann Emerg Med 2015;66(5):455-63; Gravel J et al. Ann Emerg Med 2009;54(4):534-40; Boutis K et al. Pediatrics 2007;119(6):e1256-63",
+   "published": "scheduled 2026-12-06 10:00 Africa/Tripoli (Sunday; TikTok + Instagram; Dec 3 taken by EP37, Fri/Sat off)",
+   "release": "media branch: ep44_low_risk_ankle_rule.mp4",
+   "music": "user_track2_calm_tiktok.mp3 (from music/vault; private repo not reachable)",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "cover_ms": "2400",
+   "metricool": {
+    "id": 451339543,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=207282606414908660"
+   },
+   "metricool_month_count": "4 of 20 (December 2026)",
+   "pmids": [
+    "11784626",
+    "23939215",
+    "26187612",
+    "19647341",
+    "17545357"
+   ],
+   "dois": [
+    "10.1016/S0140-6736(01)07218-X",
+    "10.1503/cmaj.122050",
+    "10.1016/j.annemergmed.2015.05.027",
+    "10.1016/j.annemergmed.2009.06.507",
+    "10.1542/peds.2006-2958"
+   ],
+   "checks": "design review: round 1 FAILs (unverified '3 Canadian EDs' caption, tip lines crowding card edge) + polish (cover diagram size, buckle size, fibular physis label, ref colours) fixed -> round 2: 1 FAIL (fibular physis leader crossing the malleolus) fixed with a horizontal leader, rechecked; independent fact check: 14/15 PASS, takeaway FAIL (flat sensitivity 100%, 21.9% context, 'can wait') reworded before render",
+   "carousel": {
+    "headline": "DISTAL FIBULA?",
+    "sub": "Child ankle: signs only there = low risk",
+    "points": [
+     "0 of 381 low-risk exams had a high-risk fracture (sens 100%)",
+     "Ankle X-rays down 21.9 points vs control EDs (6 EDs)",
+     "Another centre: sensitivity 87%, 6 important fractures missed"
+    ],
+    "ref": "Boutis et al., Lancet 2001; CMAJ 2013"
+   }
   },
   {
    "n": 41,
