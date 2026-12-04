@@ -118,8 +118,26 @@
       "n": 6,
       "slug": "ar06_cast_care",
       "title_ar": "الجبيرة: افعل ولا تفعل",
-      "status": "todo",
-      "source_hint": "cast care, warning signs (pain out of proportion, numbness, colour change), compartment syndrome awareness"
+      "status": "published",
+      "source_hint": "cast care, warning signs (pain out of proportion, numbness, colour change), compartment syndrome awareness",
+      "manual": true,
+      "publish": "manual post by owner 2026-12-05 10:00 Africa/Tripoli (TikTok + Instagram Reel)",
+      "series_name": "عظامك ببساطة",
+      "dois": [
+        "10.1016/j.jemermed.2018.12.021",
+        "10.1097/BPO.0000000000000713",
+        "10.1097/MS9.0000000000004942",
+        "10.1097/BPB.0000000000000609",
+        "10.1016/j.jposna.2025.100244",
+        "10.1016/j.jos.2018.11.009",
+        "10.1097/BPB.0000000000001337",
+        "10.1016/j.csm.2023.02.013",
+        "10.5435/00124635-200801000-00005"
+      ],
+      "pmids_extra": [
+        "7204445"
+      ],
+      "review": "design review PASS + PubMed fact-check PASS (2nd round: animal-study caveat added) 2026-12-04"
     },
     {
       "n": 7,
