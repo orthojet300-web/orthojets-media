@@ -1643,10 +1643,50 @@
   {
    "n": 41,
    "slug": "ep41_open_fracture_antibiotics",
-   "title": "Open fracture: antibiotics within 1 hour, the infection number",
-   "status": "todo",
+   "title": "Open fracture: antibiotics within 1 hour? The 66-minute number",
+   "status": "published",
    "source_hint": "Lack WD et al. J Orthop Trauma 2015; Patzakis MJ, Wilkins J. Clin Orthop Relat Res 1989",
-   "series": "numbers"
+   "series": "numbers",
+   "part": "9",
+   "source": "Lack WD et al. J Orthop Trauma 2015;29(1):1-6; Gosselin RA et al. Cochrane Database Syst Rev 2004;(1):CD003764; Weber D et al. J Orthop Trauma 2014;28(11):613-9; Okhuereigbe D et al. J Orthop Trauma 2025; Siebler J et al. J Am Acad Orthop Surg 2020;28(1):e34-e40",
+   "published": "scheduled 2026-12-07 10:00 Africa/Tripoli (Monday; TikTok + Instagram; Sun Dec 6 taken by EP44, Fri/Sat off)",
+   "release": "media branch: ep41_open_fracture_antibiotics.mp4",
+   "music": "track01_the-mountain-study-music.mp3 (from music/vault; private repo not reachable)",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "cover_ms": "2400",
+   "metricool": {
+    "id": 455603467,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=6266487293666806052"
+   },
+   "metricool_month_count": "5 of 20 (December 2026)",
+   "pmids": [
+    "25526095",
+    "14974035",
+    "25050748",
+    "40237478",
+    "30998566"
+   ],
+   "dois": [
+    "10.1097/BOT.0000000000000262",
+    "10.1002/14651858.CD003764.pub2",
+    "10.1097/BOT.0000000000000197",
+    "10.1097/BOT.0000000000002996",
+    "10.5435/JAAOS-D-18-00528"
+   ],
+   "checks": "design review round 1: fibula fracture not reading as a break, wound below spike exit, cramped 5-days chip ('> 5 DAYS'), 2 lines past x 960, '736 open fractures' -> fixed; round 2: all 11 stills PASS. Independent fact check: 15/16 PASS, Weber '736 open fractures' FAIL -> '736 patients' fixed before render. Body music -33 LUFS (10-40 s), 62.7 s.",
+   "carousel": {
+    "headline": "66 MIN",
+    "sub": "Open fracture: antibiotics on arrival",
+    "points": [
+     "Type III open tibia: antibiotics after 66 min, odds ratio 3.78",
+     "Deep infection 2.8% both on time vs 40.5% both delayed",
+     "Antibiotics vs none: early infection RR 0.41, NNT 13"
+    ],
+    "ref": "Lack et al., JOT 2015; Gosselin, Cochrane 2004"
+   }
   },
   {
    "n": 39,
