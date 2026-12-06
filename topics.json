@@ -1692,9 +1692,45 @@
    "n": 39,
    "slug": "ep39_scaphoid_waist",
    "title": "Scaphoid waist fracture: cast or fix? (displacement 2 mm and SWIFFT)",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Dias JJ et al. Lancet 2020 (SWIFFT); Herbert TJ, Fisher WE. J Bone Joint Surg Br 1984",
-   "series": "classified"
+   "series": "classified",
+   "part": "10",
+   "source": "Dias JJ et al. Lancet 2020;396(10248):390-401 (SWIFFT); Hinde S et al. Bone Joint J 2021;103-B(7):1277-1283; Singh HP et al. Injury 2012;43(6):933-9",
+   "published": "scheduled 2026-12-08 10:00 Africa/Tripoli (Tuesday; TikTok + Instagram; Mon Dec 7 taken by EP41)",
+   "release": "media branch: ep39_scaphoid_waist.mp4",
+   "music": "user_track2_calm_tiktok.mp3 (from music/vault; private repo not reachable)",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "cover_ms": "2400",
+   "metricool": {
+    "id": 456630829,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=-7581186889974333179"
+   },
+   "metricool_month_count": "6 of 20 (December 2026)",
+   "pmids": [
+    "32771106",
+    "34192942",
+    "22424701"
+   ],
+   "dois": [
+    "10.1016/S0140-6736(20)30931-4",
+    "10.1302/0301-620X.103B7.BJJ-2020-2322.R2",
+    "10.1016/j.injury.2012.02.012"
+   ],
+   "checks": "Herbert types not in the PubMed abstract, so classified by displacement (0 / 1-2 / over 2 mm, SWIFFT strata). Design review round 1: 3 FAIL (title past x 960, 'potentially serious' wording, Singh card read as contradicting 1-2 mm band) -> fixed; round 2: all 9 stills PASS. Independent fact check: 13/13 PASS; 'same 1-year wrist score' reworded to 'no significant PRWE difference', 'screw' -> 'surgical fixation', cost labelled mean NHS cost, before render. Body music -32.5 LUFS (10-40 s), 61.9 s.",
+   "carousel": {
+    "headline": "2 MM",
+    "sub": "Scaphoid waist: cast or screw?",
+    "points": [
+     "SWIFFT, 439 adults: no significant PRWE difference at 1 year",
+     "Surgery: potentially serious complications 14% vs 1%",
+     "Displaced over 1 mm in a cast: 18% nonunion, RR 4.4"
+    ],
+    "ref": "Dias et al., Lancet 2020; Singh et al., Injury 2012"
+   }
   },
   {
    "n": 40,
