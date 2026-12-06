@@ -1773,20 +1773,20 @@
    "series": "dontmiss"
   },
   {
-   "n": 34,
-   "slug": "ep34_sins",
-   "title": "SINS: spinal instability neoplastic score, when to call the spine surgeon",
-   "status": "todo",
-   "source_hint": "Fisher CG et al. Spine 2010; Fourney DR et al. J Clin Oncol 2011",
-   "series": "rules"
-  },
-  {
    "n": 42,
    "slug": "ep42_clavicle_midshaft",
    "title": "Displaced midshaft clavicle fracture: fix or sling? (shortening and nonunion)",
    "status": "todo",
    "source_hint": "Canadian Orthopaedic Trauma Society. J Bone Joint Surg Am 2007; Robinson CM et al. J Bone Joint Surg Am 2013",
    "series": "classified"
+  },
+  {
+   "n": 34,
+   "slug": "ep34_sins",
+   "title": "SINS: spinal instability neoplastic score, when to call the spine surgeon",
+   "status": "todo",
+   "source_hint": "Fisher CG et al. Spine 2010; Fourney DR et al. J Clin Oncol 2011",
+   "series": "rules"
   },
   {
    "n": 29,
