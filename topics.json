@@ -1735,10 +1735,53 @@
   {
    "n": 40,
    "slug": "ep40_maisonneuve",
-   "title": "Isolated medial ankle pain: Maisonneuve fracture, squeeze the proximal fibula",
-   "status": "todo",
+   "title": "Ankle X-ray, no fibula fracture: just a sprain? Maisonneuve fracture",
+   "status": "published",
    "source_hint": "Pankovich AM. J Bone Joint Surg Am 1976; Sproule JA et al. Br J Sports Med 2004",
-   "series": "dontmiss"
+   "series": "dontmiss",
+   "part": "11",
+   "source": "Pankovich AM. J Bone Joint Surg Am 1976;58(3):337-42; Kasper S et al. Rozhl Chir 2020;99(2):77-85; Tucek M et al. Eur J Trauma Emerg Surg 2024;50(3):1007-14; Bartonicek J et al. Rozhl Chir 2023;102(2):48-59; Stufkens SA et al. J Foot Ankle Surg 2011;50(1):62-7; Fruhauf J et al. Eur J Trauma Emerg Surg 2026; Wang C et al. Medicine 2024;103(19):e38105",
+   "published": "scheduled 2026-12-09 10:00 Africa/Tripoli (Wednesday; TikTok + Instagram; Dec 8 taken by EP39)",
+   "release": "media branch: ep40_maisonneuve.mp4",
+   "music": "user_track_calm95_loop.mp3 (from music/vault; private repo not reachable)",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "cover_ms": "2400",
+   "metricool": {
+    "id": 458117886,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=-2771292915374734598"
+   },
+   "metricool_month_count": "7 of 20 (December 2026)",
+   "pmids": [
+    "816799",
+    "32349489",
+    "38041703",
+    "37185026",
+    "21172642",
+    "42257851",
+    "38728515"
+   ],
+   "dois": [
+    "10.33699/PIS.2020.99.2.77-85",
+    "10.1007/s00068-023-02394-7",
+    "10.33699/PIS.2023.102.2.48-59",
+    "10.1053/j.jfas.2010.08.017",
+    "10.1007/s00068-026-03229-x",
+    "10.1097/MD.0000000000038105"
+   ],
+   "checks": "Sproule 2004 (source_hint) is an unrelated thigh compartment case on PubMed, so Kasper 2020 / Bartonicek / Tucek used instead. Design review round 1: FAILs (diastasis arrows pointing medially, rotation arc showing internal rotation, label past x 960, stats title too wide, leader clutter, tofu on S/c carons) -> fixed; round 2: all 11 stills PASS. Independent fact check: 18/18 PASS; wording tightened (CT in 59 of 70, lower-leg X-ray, OPEN reduction preferred). Body music -32.0 LUFS (10-40 s), 61.1 s.",
+   "carousel": {
+    "headline": "CHECK THE KNEE",
+    "sub": "Ankle injury: palpate the proximal fibula",
+    "points": [
+     "Maisonneuve: proximal-quarter fibula fracture + torn syndesmosis",
+     "24% of fibula fractures seen only on the lateral lower-leg X-ray",
+     "Posterior malleolus fracture in 77% (70 pts): CT the ankle"
+    ],
+    "ref": "Kasper et al., Rozhl Chir 2020; Bartonicek 2023"
+   }
   },
   {
    "n": 38,
