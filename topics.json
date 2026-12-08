@@ -1787,9 +1787,49 @@
    "n": 38,
    "slug": "ep38_pittsburgh_knee",
    "title": "Pittsburgh knee rules: knee X-ray or not after blunt trauma?",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Seaberg DC, Jackson R. Am J Emerg Med 1994; Seaberg DC et al. Ann Emerg Med 1998",
-   "series": "rules"
+   "series": "rules",
+   "part": "9",
+   "source": "Seaberg DC, Jackson R. Am J Emerg Med 1994;12(5):541-3; Seaberg DC et al. Ann Emerg Med 1998;32(1):8-13; Cheung TC et al. Am J Emerg Med 2013;31(4):641-5; El Ashry SR et al. Ortop Traumatol Rehabil 2016;18(5):470-5; Kiel CM et al. BMC Musculoskelet Disord 2018;19:244",
+   "published": "scheduled 2026-12-10 10:00 Africa/Tripoli (Thursday; TikTok + Instagram; Dec 9 taken by EP40)",
+   "release": "media branch: ep38_pittsburgh_knee.mp4",
+   "music": "track05_leberch-inspirational-calm-piano.mp3 (from music/vault; private repo not reachable)",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "cover_ms": "2400",
+   "metricool": {
+    "id": 459643485,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=6352991898768197521"
+   },
+   "metricool_month_count": "8 of 20 (December 2026)",
+   "pmids": [
+    "8060409",
+    "9656942",
+    "23399332",
+    "28102159",
+    "30031386"
+   ],
+   "dois": [
+    "10.1016/0735-6757(94)90274-7",
+    "10.1016/s0196-0644(98)70092-7",
+    "10.1016/j.ajem.2012.11.003",
+    "10.5604/15093492.1226277",
+    "10.1186/s12891-018-2170-z"
+   ],
+   "checks": "Design review round 1: FAILs (hook headline past x 960, 1994 footer out of bounds, AND/OR grouping ambiguous) -> fixed ('AND ONE OF:' pill); round 2: all PASS. Independent fact check: 14/15 PASS, 'visible in hindsight' -> 'visible or suspected later'; hook '2 questions' -> '2 steps'. Body music -33.2 LUFS (10-40 s), 61.3 s.",
+   "carousel": {
+    "headline": "KNEE X-RAY?",
+    "sub": "Fall + age under 12/over 50 or can't walk",
+    "points": [
+     "Pittsburgh rule: sensitivity 99% vs 97% for Ottawa (934 patients)",
+     "Specificity 60% vs 27%: fewer needless knee X-rays",
+     "50 of 79 overlooked plateau fractures with no X-ray met the rule"
+    ],
+    "ref": "Seaberg et al., Ann Emerg Med 1998; Kiel 2018"
+   }
   },
   {
    "n": 23,
