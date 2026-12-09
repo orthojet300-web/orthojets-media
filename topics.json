@@ -1835,9 +1835,42 @@
    "n": 23,
    "slug": "ep23_cobb",
    "title": "Cobb angle thresholds in adolescent idiopathic scoliosis: brace vs surgery",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Weinstein SL et al. NEJM 2013 (BrAIST, bracing 20-40 degrees, 18 h/day)",
-   "series": "numbers"
+   "series": "numbers",
+   "part": "10",
+   "source": "Weinstein SL et al. N Engl J Med 2013;369(16):1512-21 (BrAIST); Weinstein SL, Ponseti IV. J Bone Joint Surg Am 1983;65(4):447-55",
+   "published": "scheduled 2026-12-13 10:00 Africa/Tripoli (Sunday; TikTok + Instagram; Dec 10 taken by EP38, Fri/Sat off)",
+   "release": "media branch: ep23_cobb.mp4",
+   "music": "track05_leberch-inspirational-calm-piano.mp3 (from music/vault; private repo not reachable)",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "cover_ms": "2400",
+   "metricool": {
+    "id": 461204096,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=4762876131954212867"
+   },
+   "metricool_month_count": "9 of 20 (December 2026)",
+   "pmids": [
+    "24047455",
+    "6833318"
+   ],
+   "dois": [
+    "10.1056/NEJMoa1307337"
+   ],
+   "checks": "Design review round 1: FAILs (THE NUMBERS source line and HOURS MATTER subtitle outside x 60-960) -> fixed; round 2: all PASS. Independent fact check: 16/17 PASS; 'aim for / wear 13 h+ a day' read as a target below the prescribed 18 h -> changed to 'wear it as prescribed' (18 h+ prescribed, 12.9+ h/day linked to 90-93%), 12.1 h labelled first 6 months, follow-up 'mean 40.5 years'. Body music -33.2 LUFS (10-40 s), 62.5 s.",
+   "carousel": {
+    "headline": "COBB 20–40°",
+    "sub": "Immature spine: brace it, NNT 3",
+    "points": [
+     "BrAIST: 72% braced vs 48% observed stayed under 50° at maturity",
+     "12.9+ h/day brace wear: 90–93% success vs 41% at 0–6 h",
+     "Curves of 50–75° at maturity progressed the most"
+    ],
+    "ref": "Weinstein et al., NEJM 2013; Weinstein & Ponseti 1983"
+   }
   },
   {
    "n": 45,
