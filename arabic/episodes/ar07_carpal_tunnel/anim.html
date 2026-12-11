@@ -1,0 +1,382 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;src:url(../../fonts/Cairo.ttf);font-weight:200 1000;}
+@font-face{font-family:Mont;src:url(../../fonts/Montserrat.ttf);font-weight:100 900;}
+html,body{margin:0;padding:0;background:#E3F0F8;}
+svg{display:block}
+</style></head>
+<body>
+<svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const NAVY="#223F61", SKY="#78AFD8", SKYD="#4E8BBF", SKYL="#CFE5F5", WHITE="#FFFFFF",
+ BONE="#F4EAD3", BONED="#E2CFA6", CANAL="#EFDDB8", CORAL="#EC7068", GREEN="#5FBF94", SKIN="#F3D2B8", PHY="#8FC0E6";
+let TL=null;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const eout=x=>{x=clamp(x);return 1-Math.pow(1-x,3);};
+const P=(t,a,b)=>ease((t-a)/(b-a));
+const lerp=(a,b,p)=>a+(b-a)*p;
+let ctx2=document.createElement('canvas').getContext('2d');
+function tw(s,size,w=700,fam='Mont'){ctx2.font=`${w} ${size}px ${fam}`;return ctx2.measureText(s).width;}
+
+// ---------- shared UI ----------
+function pill(x,y,text,o,{bg=NAVY,fg=WHITE,size=32,w=700,anchor='middle'}={}){
+  if(o<=0)return '';
+  const W=tw(text,size,w)+44,H=size+26;
+  let x0=anchor==='middle'?x-W/2:anchor==='start'?x:x-W;
+  const s=lerp(.85,1,eout(o));
+  return `<g opacity="${clamp(o)}" transform="translate(${x0+W/2},${y}) scale(${s}) translate(${-W/2},${-H/2})">
+   <rect width="${W}" height="${H}" rx="${H/2}" fill="${bg}"/>
+   <text x="${W/2}" y="${H/2+size*0.36}" text-anchor="middle" font-family="Mont" font-weight="${w}" font-size="${size}" fill="${fg}">${text}</text></g>`;
+}
+function callout(tx,ty,lx,ly,text,o,opt={}){
+  if(o<=0)return '';
+  const p=eout(o*1.4);
+  const ex=lerp(tx,lx,p),ey=lerp(ty,ly,p);
+  return `<g opacity="${clamp(o*2)}"><line x1="${tx}" y1="${ty}" x2="${ex}" y2="${ey}" stroke="${opt.bg||NAVY}" stroke-width="4"/>
+   <circle cx="${tx}" cy="${ty}" r="10" fill="${WHITE}" stroke="${opt.bg||NAVY}" stroke-width="5"/></g>`+pill(lx,ly,text,clamp((o-0.25)*1.6),opt);
+}
+function refText(s,o){ if(o<=0)return '';
+  return `<text x="540" y="1735" text-anchor="middle" font-family="Mont" font-weight="600" font-size="28" fill="${NAVY}" opacity="${0.75*clamp(o)}">${s}</text>`;}
+function bg(){
+  return `<defs><linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9E2F2"/><stop offset="1" stop-color="#F3F8FC"/></linearGradient>
+  <pattern id="dots" width="34" height="30" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="4" fill="${BONED}"/><circle cx="25" cy="22" r="3" fill="${BONED}"/></pattern>
+  <pattern id="cols" width="22" height="20" patternUnits="userSpaceOnUse"><ellipse cx="11" cy="10" rx="8" ry="3.2" fill="${SKYD}" opacity=".55"/></pattern>
+  <radialGradient id="glow"><stop offset="0" stop-color="${SKY}" stop-opacity=".55"/><stop offset="1" stop-color="${SKY}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cglow"><stop offset="0" stop-color="${CORAL}" stop-opacity=".55"/><stop offset="1" stop-color="${CORAL}" stop-opacity="0"/></radialGradient>
+  </defs><rect width="1080" height="1920" fill="url(#bgg)"/>
+  <circle cx="900" cy="300" r="380" fill="url(#glow)" opacity=".5"/><circle cx="120" cy="1500" r="420" fill="url(#glow)" opacity=".35"/>`;
+}
+function watermark(){
+  return `<text x="540" y="1850" text-anchor="middle" font-family="Mont" font-weight="800" font-size="36" letter-spacing="1"><tspan fill="${NAVY}">ortho</tspan><tspan fill="${SKYD}">jets</tspan></text>`;
+}
+
+
+// ================= ar07: carpal tunnel syndrome (general public) =================
+let ST=[];
+const NERVE="#F3C24F", NERVED="#C9962A", MUS="#EDB0A4", MUSD="#B8675C", TEND="#FBF7EE", TENDS="#B9A98A", NIGHT="#2B4770", SPL="#DCEBF7", SPLB="#9CC4E4";
+const CL=i=>TL.segs[i].clauses.map(c=>c.start);
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+function mix(a,b,p){p=clamp(p);const A=hex(a),B=hex(b);return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],p)).toString(16).padStart(2,'0')).join('');}
+
+// ---- RIGHT hand + forearm, PALM view, fingers up: thumb on the viewer's LEFT, little finger on the RIGHT ----
+// local coords: fingertips ~y 600, wrist crease y ~1000
+const FING=[[478,800,168,46],[532,790,188,47],[586,796,172,45],[636,812,132,40]]; // index, middle, ring, little
+function finger(x,y,L,w,col,sw){return `<rect x="${x-w/2}" y="${y-L}" width="${w}" height="${L+30}" rx="${w/2}" fill="${col}" stroke="${NAVY}" stroke-width="${sw}"/>
+  <path d="M${x-w*0.3} ${y-L*0.36} h${w*0.6} M${x-w*0.3} ${y-L*0.68} h${w*0.6}" stroke="${NAVY}" stroke-width="3" opacity=".35"/>`;}
+function hand({med=0,thenar=1,then=0,tunnel=0,t=0,spark=0,elec=0}={}){
+  let o='';
+  const hi=mix(SKIN,NERVE,0.75*med);
+  // thumb (rotated out to the left)
+  o+=`<g transform="translate(462,948) rotate(-38)"><rect x="-25" y="-170" width="50" height="190" rx="25" fill="${hi}" stroke="${NAVY}" stroke-width="7"/>
+     <path d="M-15 -110 h30" stroke="${NAVY}" stroke-width="3" opacity=".35"/></g>`;
+  FING.forEach(([x,y,L,w],i)=>{o+=finger(x,y,L,w,i<2?hi:SKIN,7);
+    if(i===2&&med>0) o+=`<rect x="${x-w/2+4}" y="${y-L+4}" width="${w/2-4}" height="${L+26}" rx="${w/4}" fill="${NERVE}" opacity="${0.75*med}"/><line x1="${x}" y1="${y-L+6}" x2="${x}" y2="${y+20}" stroke="${NAVY}" stroke-width="3" stroke-dasharray="8 7" opacity="${0.6*med}"/>`;});
+  const skin=`M396 2300 C420 1400 448 1150 458 1000 C445 930 440 860 446 808 L658 808 C664 870 650 940 626 1000 C640 1150 662 1400 688 2300 Z`;
+  o+=`<path d="${skin}" fill="${SKIN}" stroke="${NAVY}" stroke-width="8" stroke-linejoin="round"/>`;
+  // median-nerve skin area of the palm (thumb side), shown with the fingers
+  if(med>0) o+=`<path d="M452 990 C446 930 444 870 450 812 L600 812 L606 990 Z" fill="${NERVE}" opacity="${0.35*med}"/>`;
+  // thenar eminence (thumb muscles), shrinks with "then" (wasting)
+  const th=lerp(1,0.35,then);
+  o+=`<path d="M462 990 C${462-0*th} 960 ${470-24*th} 900 ${492} 860 C${500+30*th} 900 ${520+18*th} 950 520 992" fill="${mix(SKIN,MUS,0.5*thenar)}" stroke="${NAVY}" stroke-width="3" opacity="${0.75}"/>`;
+  o+=`<path d="M470 830 Q552 850 640 826" stroke="${NAVY}" stroke-width="3" fill="none" opacity=".3"/>`;
+  o+=`<path d="M458 1000 Q542 1014 626 1000" stroke="${NAVY}" stroke-width="3" fill="none" opacity=".35"/>`;
+  // see-through wrist: tunnel highlight
+  if(tunnel>0) o+=`<g opacity="${tunnel}"><rect x="462" y="960" width="160" height="120" rx="40" fill="none" stroke="${SKYD}" stroke-width="8" stroke-dasharray="20 12"/>
+     <path d="M520 1400 C524 1200 528 1080 534 960 C536 900 536 860 530 820" stroke="${NERVED}" stroke-width="22" fill="none" stroke-linecap="round"/>
+     <path d="M520 1400 C524 1200 528 1080 534 960 C536 900 536 860 530 820" stroke="${NERVE}" stroke-width="13" fill="none" stroke-linecap="round"/></g>`;
+  if(spark>0){const pts=[[400,760],[452,620],[520,590],[580,610],[430,690],[505,650]];
+    pts.forEach(([X,Y],i)=>{const ph=(t*2.6+i*0.37)%1; o+=`<path d="M${X-14} ${Y} l10 -16 l8 14 l10 -16" stroke="${NERVED}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${spark*(1-ph)}" transform="translate(0,${-24*ph})"/>`;});}
+  if(elec>0){o+=`<g opacity="${elec}"><circle cx="532" cy="1250" r="26" fill="${NAVY}"/><circle cx="532" cy="1250" r="12" fill="${SKY}"/>
+     <circle cx="500" cy="700" r="22" fill="${NAVY}"/><circle cx="500" cy="700" r="10" fill="${SKY}"/></g>`;}
+  return o;
+}
+const CAM0={z:.9,fx:552,fy:1030,cx:540,cy:1150};
+function camWrap(c,inner){return `<defs><linearGradient id="fdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".07" stop-color="#fff" stop-opacity="1"/><stop offset=".93" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <mask id="cw" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect x="0" y="560" width="1080" height="1150" fill="url(#fdg)"/></mask></defs><g mask="url(#cw)"><g transform="translate(${c.cx},${c.cy}) scale(${c.z}) translate(${-c.fx},${-c.fy})">${inner}</g></g>`;}
+const Mp=(c,p)=>[c.cx+(p[0]-c.fx)*c.z, c.cy+(p[1]-c.fy)*c.z];
+function viewTag(a,txt='Right hand · palm view · thumb on the left'){return pill(540,1665,txt,a,{bg:WHITE,fg:NAVY,size:24,w:700});}
+function badge(x,y,kind,a,r=58){ if(a<=0)return ''; const col=kind==='x'?CORAL:GREEN, s=lerp(.6,1,eout(a));
+  const ic=kind==='x'?`<path d="M-22 -22 L22 22 M22 -22 L-22 22" stroke="${WHITE}" stroke-width="13" stroke-linecap="round"/>`:`<path d="M-28 0 L-9 20 L28 -18" stroke="${WHITE}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<g opacity="${clamp(a)}" transform="translate(${x},${y}) scale(${s*r/58})"><circle r="58" fill="${col}" stroke="${WHITE}" stroke-width="8"/>${ic}</g>`;}
+function moon(x,y,a,r=70){ if(a<=0)return ''; return `<g opacity="${a}" transform="translate(${x},${y})"><circle r="${r}" fill="${NIGHT}"/><circle cx="${r*0.32}" cy="${-r*0.18}" r="${r*0.82}" fill="${SKYL}"/>
+  <circle cx="${-r*1.3}" cy="${-r*0.7}" r="6" fill="${NIGHT}"/><circle cx="${r*1.2}" cy="${r*0.9}" r="5" fill="${NIGHT}"/></g>`;}
+
+// ---- cross-section of the RIGHT carpal tunnel (palm side up, thumb side on the left) ----
+// distal carpal row: trapezium, trapezoid, capitate, hamate (with its hook); transverse carpal ligament from trapezium to hook of hamate
+function xsec({a=1,bones=1,lig=1,tend=0,nerve=0,swell=0,t=0}={}){
+  if(a<=0) return '';
+  let o=`<g opacity="${a}"><rect x="110" y="820" width="860" height="640" rx="50" fill="${WHITE}" stroke="${SKYL}" stroke-width="6"/>`;
+  o+=`<text x="170" y="1430" font-family="Mont" font-weight="700" font-size="24" fill="${NAVY}" opacity=".7">Thumb side</text>
+      <text x="910" y="1430" text-anchor="end" font-family="Mont" font-weight="700" font-size="24" fill="${NAVY}" opacity=".7">Little-finger side</text>
+      <text x="540" y="872" text-anchor="middle" font-family="Mont" font-weight="700" font-size="24" fill="${NAVY}" opacity=".7">PALM SIDE</text><path d="M620 872 l12 -18 l12 18 M632 856 v22" stroke="${NAVY}" stroke-width="4" fill="none" opacity=".7"/>`;
+  if(bones>0){ o+=`<g opacity="${bones}">
+    <path d="M200 1150 C190 1100 230 1060 280 1064 C330 1070 350 1120 340 1170 C330 1240 280 1270 240 1250 C210 1236 205 1200 200 1150 Z" fill="${BONE}" stroke="${NAVY}" stroke-width="6"/>
+    <path d="M330 1250 C330 1210 370 1190 410 1196 C450 1204 462 1240 456 1280 C448 1320 400 1336 366 1322 C338 1310 330 1280 330 1250 Z" fill="${BONE}" stroke="${NAVY}" stroke-width="6"/>
+    <path d="M452 1290 C450 1250 490 1232 540 1232 C600 1232 628 1256 626 1300 C624 1350 590 1372 540 1372 C486 1372 454 1340 452 1290 Z" fill="${BONE}" stroke="${NAVY}" stroke-width="6"/>
+    <path d="M622 1270 C630 1230 670 1214 712 1218 C740 1190 770 1120 790 1080 C810 1060 846 1070 844 1100 C840 1150 800 1210 790 1250 C786 1300 750 1330 700 1328 C650 1324 616 1306 622 1270 Z" fill="${BONE}" stroke="${NAVY}" stroke-width="6"/></g>`;}
+  // tendons: flexor pollicis longus (thumb side), 4 superficial + 4 deep finger flexors
+  if(tend>0){ const s=1+0.38*swell;
+    const T=[[385,1150,24],[545,1108,25],[608,1116,25],[500,1150,24],[662,1150,23],[438,1190,22],[498,1200,24],[558,1198,24],[618,1192,24]];
+    T.forEach(([x,y,r],i)=>{const ap=clamp(tend*1.4-i*0.05);
+      if(swell>0) o+=`<circle cx="${x}" cy="${y}" r="${r*s+8}" fill="${CORAL}" opacity="${0.25*swell*ap}"/>`;
+      o+=`<circle cx="${x}" cy="${y}" r="${r*s}" fill="${TEND}" stroke="${TENDS}" stroke-width="5" opacity="${ap}"/><circle cx="${x-r*0.25}" cy="${y-r*0.25}" r="${r*0.25}" fill="${WHITE}" opacity="${0.8*ap}"/>`;});}
+  // median nerve: most superficial, right under the ligament, a little to the thumb side of centre
+  if(nerve>0){ const rx=lerp(46,66,swell), ry=lerp(32,14,swell), cy=lerp(1066,1062,swell), col=mix(NERVE,CORAL,swell*0.8);
+    o+=`<g opacity="${nerve}"><ellipse cx="448" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}" stroke="${NERVED}" stroke-width="6"/>
+      ${[-20,0,20].map((d,i)=>`<circle cx="${448+d*rx/46}" cy="${cy+(i===1?-6:5)*ry/32}" r="${7*ry/32+2}" fill="${WHITE}" opacity=".7"/>`).join('')}</g>`;}
+  // transverse carpal ligament (roof)
+  if(lig>0) o+=`<path d="M266 1066 C360 1016 520 1004 820 1074" stroke="${SKYD}" stroke-width="${30}" fill="none" stroke-linecap="round" opacity="${lig}"/>
+     <path d="M266 1066 C360 1016 520 1004 820 1074" stroke="${SKYL}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="26 18" opacity="${lig}"/>`;
+  return o+'</g>';
+}
+function sideArm({ang=0,splint=0,a=1}={}){ // side view, palm facing down, forearm to the left; wrist pivot at (600,1180); flexion bends the hand down
+  if(a<=0) return '';
+  let o=`<g opacity="${a}"><path d="M120 1120 L600 1130 Q622 1180 600 1236 L120 1250 Z" fill="${SKIN}" stroke="${NAVY}" stroke-width="7" stroke-linejoin="round"/>`;
+  o+=`<g transform="rotate(${ang} 600 1180)"><path d="M592 1130 C680 1120 760 1124 840 1140 L930 1150 C960 1154 966 1196 930 1200 L860 1208 C780 1224 690 1236 596 1236 Z" fill="${SKIN}" stroke="${NAVY}" stroke-width="7" stroke-linejoin="round"/>
+     <path d="M760 1150 C800 1146 820 1170 800 1196" stroke="${NAVY}" stroke-width="3" fill="none" opacity=".35"/></g>`;
+  if(splint>0) o+=`<g opacity="${splint}"><path d="M330 1236 L800 1236 L800 1270 L330 1270 Z" fill="${SPL}" stroke="${SKYD}" stroke-width="6"/>
+     ${[400,520,700].map(x=>`<rect x="${x}" y="1110" width="44" height="170" rx="10" fill="${SPLB}" opacity=".85"/>`).join('')}</g>`;
+  return o+'</g>';
+}
+function gauge(x,y,v,a,label){ if(a<=0)return ''; const ang=lerp(-150,-30,clamp(v)), r=110;
+  const p=d=>[x+r*Math.cos(d*Math.PI/180), y+r*Math.sin(d*Math.PI/180)];
+  const [x0,y0]=p(-150),[x1,y1]=p(-90),[x2,y2]=p(-30);
+  return `<g opacity="${a}"><rect x="${x-150}" y="${y-150}" width="300" height="230" rx="30" fill="${WHITE}" stroke="${NAVY}" stroke-width="5"/>
+   <path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}" stroke="${GREEN}" stroke-width="22" fill="none"/><path d="M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}" stroke="${CORAL}" stroke-width="22" fill="none"/>
+   <line x1="${x}" y1="${y}" x2="${x+(r-18)*Math.cos(ang*Math.PI/180)}" y2="${y+(r-18)*Math.sin(ang*Math.PI/180)}" stroke="${NAVY}" stroke-width="10" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="14" fill="${NAVY}"/>
+   <text x="${x}" y="${y+52}" text-anchor="middle" font-family="Mont" font-weight="800" font-size="26" fill="${NAVY}">${label}</text></g>`;}
+
+// ---------- scenes ----------
+function sceneHook(t){
+  let o=bg(); const c=CL(0);
+  o+=pill(540,600,'NUMB HAND AT NIGHT?',P(t,0.2,0.7),{bg:NAVY,size:42,w:900});
+  o+=moon(850,780,P(t,0.3,0.9));
+  o+=camWrap(CAM0,hand({med:P(t,c[1],c[1]+0.8),spark:P(t,c[1],c[1]+0.6),t,tunnel:P(t,c[2],c[2]+0.6)}));
+  o+=pill(540,1600,'Maybe a squeezed nerve in the wrist',P(t,c[2]+0.2,c[2]+0.7),{bg:CORAL,size:34,w:900});
+  return o;
+}
+function sceneTunnel(t){
+  let o=bg(); const s=ST[1], c=CL(1);
+  const xa=P(t,c[1]-0.3,c[1]+0.5);
+  o+=pill(540,600,'CARPAL TUNNEL',P(t,s,s+0.5),{bg:NAVY,size:42,w:900});
+  const C={z:lerp(.9,1.6,P(t,s,c[1])),fx:542,fy:lerp(1030,1020,P(t,s,c[1])),cx:540,cy:1150};
+  if(xa<1) o+=`<g opacity="${1-xa}">`+camWrap(C,hand({tunnel:P(t,s+0.2,s+0.8),t}))+'</g>';
+  o+=xsec({a:xa,bones:P(t,c[2]-0.2,c[2]+0.4),lig:P(t,c[3]-0.2,c[3]+0.4)});
+  o+=callout(400,1300,400,1540,'Carpal bones',P(t,c[2],c[2]+0.6),{bg:NAVY,size:30,w:800});
+  o+=callout(660,1040,770,760,'Transverse carpal ligament',P(t,c[3],c[3]+0.6),{bg:SKYD,size:26,w:800});
+  o+=viewTag(xa,'Right wrist · cross-section');
+  o+=refText('Rotman & Donovan, Hand Clin 2002',P(t,c[2],c[2]+0.5));
+  return o;
+}
+function sceneContents(t){
+  let o=bg(); const s=ST[2], c=CL(2);
+  o+=pill(540,600,"WHAT'S INSIDE",P(t,s-0.3,s+0.3),{bg:NAVY,size:42,w:900});
+  o+=xsec({tend:P(t,s,s+1.0),nerve:P(t,c[1],c[1]+0.5)});
+  o+=callout(662,1150,700,1540,'Finger tendons',P(t,s+0.4,s+1.0),{bg:NAVY,size:30,w:800});
+  o+=callout(448,1066,280,760,'Median nerve',P(t,c[2],c[2]+0.6),{bg:NERVED,size:32,w:900});
+  o+=viewTag(1,'Right wrist · cross-section');
+  o+=refText('Rotman & Donovan, Hand Clin 2002',1);
+  return o;
+}
+function sceneSqueeze(t){
+  let o=bg(); const s=ST[3], c=CL(3);
+  const sw=P(t,c[1],c[2]+0.6);
+  o+=pill(540,600,'LESS ROOM = SQUEEZED NERVE',P(t,s-0.3,s+0.3),{bg:CORAL,size:36,w:900});
+  o+=xsec({tend:1,nerve:1,swell:sw,t});
+  const pa=P(t,c[2],c[2]+0.5);
+  if(pa>0){[[448,960,1],[448,1180,-1]].forEach(([X,Y,d])=>{const L=46*eout(pa);
+     o+=`<g opacity="${pa}"><line x1="${X}" y1="${Y}" x2="${X}" y2="${Y+d*L}" stroke="${CORAL}" stroke-width="10" stroke-linecap="round"/><path d="M${X} ${Y+d*(L+20)} l-16 ${-d*24} h32 Z" fill="${CORAL}"/></g>`;});}
+  o+=pill(540,1540,'thickened tissue around the tendons',P(t,c[1]+0.3,c[1]+0.8),{bg:NAVY,size:30,w:800});
+  o+=callout(420,1062,280,760,'nerve pressed flat',pa,{bg:CORAL,size:28,w:800});
+  o+=viewTag(1,'Right wrist · cross-section');
+  o+=refText('Bland, Curr Opin Neurol 2005 · Padua et al., Lancet Neurol 2016',P(t,s,s+0.5));
+  return o;
+}
+function sceneFingers(t){
+  let o=bg(); const s=ST[4], c=CL(4);
+  const m=P(t,s,s+0.8);
+  o+=pill(540,600,'NUMBNESS & TINGLING',P(t,s-0.3,s+0.3),{bg:NAVY,size:40,w:900});
+  o+=camWrap(CAM0,hand({med:m,spark:P(t,s+0.3,s+0.9),t}));
+  const T=Mp(CAM0,[372,800]), I=Mp(CAM0,[478,640]), M=Mp(CAM0,[532,610]), L=Mp(CAM0,[636,690]);
+  o+=callout(T[0],T[1],170,960,'Thumb',P(t,c[1],c[1]+0.5),{bg:NERVED,size:30,w:800});
+  o+=callout(I[0],I[1],200,700,'Index',P(t,c[1]+0.4,c[1]+0.9),{bg:NERVED,size:30,w:800});
+  o+=callout(M[0],M[1],560,700,'Middle',P(t,c[1]+0.8,c[1]+1.3),{bg:NERVED,size:30,w:800});
+  o+=callout(L[0],L[1],880,800,'Little finger',P(t,c[2],c[2]+0.5),{bg:GREEN,size:28,w:800});
+  o+=pill(880,900,'usually spared',P(t,c[2]+0.3,c[2]+0.8),{bg:WHITE,fg:NAVY,size:24,w:700});
+  o+=viewTag(P(t,s,s+0.5));
+  o+=refText('Karjalainen et al., Cochrane 2023',m);
+  return o;
+}
+function sceneNight(t){
+  let o=bg(); const s=ST[5], c=CL(5);
+  o+=`<rect width="1080" height="1920" fill="${NIGHT}" opacity="${0.22*P(t,s,s+0.6)}"/>`;
+  o+=pill(540,600,'OFTEN WORSE AT NIGHT',P(t,s-0.3,s+0.3),{bg:NAVY,size:40,w:900});
+  o+=moon(850,780,P(t,s,s+0.6));
+  const sh=P(t,c[1],c[1]+0.4); const rot=sh*14*Math.sin(t*16);
+  o+=`<g transform="rotate(${rot} 540 1500)">`+camWrap(CAM0,hand({med:1,spark:1-sh*0.8,t}))+'</g>';
+  if(sh>0){[[300,1000],[780,1000]].forEach(([x,y],i)=>{o+=`<path d="M${x} ${y-60} q${i?30:-30} 60 0 120" stroke="${NAVY}" stroke-width="8" fill="none" stroke-linecap="round" opacity="${sh*0.7}"/>`;});}
+  o+=pill(540,1560,'shaking the hand brings relief',P(t,c[1]+0.3,c[1]+0.8),{bg:GREEN,size:30,w:800});
+  o+=refText(t<c[1]?'Milano et al., Obstet Gynecol 2025':'Krendel et al., J Neurol Neurosurg Psychiatry 1986',P(t,s,s+0.5));
+  return o;
+}
+function sceneFlex(t){
+  let o=bg(); const s=ST[6], c=CL(6);
+  const fl=P(t,s+0.4,c[1]+0.4);
+  o+=pill(540,600,'BENDING THE WRIST',P(t,s-0.3,s+0.3),{bg:NAVY,size:40,w:900});
+  o+=sideArm({ang:lerp(0,60,fl)});
+  o+=pill(330,1060,fl<0.5?'straight wrist':'bent wrist',1,{bg:fl<0.5?GREEN:CORAL,size:28,w:800});
+  const g=P(t,c[1],c[2]);
+  o+=gauge(800,860,lerp(0.18,0.95,g),P(t,c[1]-0.3,c[1]+0.2),`${Math.round(lerp(32,94,g))} mmHg`);
+  o+=pill(800,1000,'pressure in the tunnel',P(t,c[1],c[1]+0.4),{bg:WHITE,fg:NAVY,size:22,w:700});
+  o+=pill(540,1560,'≈ 3 times higher',P(t,c[2],c[2]+0.5),{bg:CORAL,size:40,w:900});
+  o+=pill(540,1645,'measured in people with carpal tunnel syndrome',P(t,c[2]+0.3,c[2]+0.8),{bg:WHITE,fg:NAVY,size:22,w:700});
+  o+=refText('Gelberman et al., J Bone Joint Surg Am 1981',P(t,s,s+0.5));
+  o+=pill(330,985,'Side view · palm facing down',P(t,s,s+0.5),{bg:WHITE,fg:NAVY,size:22,w:700});
+  return o;
+}
+function sceneCommon(t){
+  let o=bg(); const s=ST[7], c=CL(7), a=P(t,s-0.3,s+0.3);
+  o+=pill(540,600,'COMMON',a,{bg:NAVY,size:42,w:900});
+  o+=`<g opacity="${a}"><rect x="90" y="690" width="900" height="840" rx="44" fill="${WHITE}"/></g>`;
+  const hit=new Set([23,47,68,86]);
+  for(let k=0;k<100;k++){const r=Math.floor(k/10), q=k%10, x=225+q*70, y=760+r*70, ap=P(t,s+0.05+k*0.01,s+0.3+k*0.01);
+    const h=hit.has(k)&&t>c[1]; const col=h?CORAL:SKYL;
+    o+=`<g opacity="${ap}" transform="translate(${x},${y})"><circle cy="-14" r="11" fill="${col}"/><path d="M-17 22 C-17 0 -9 -2 0 -2 C9 -2 17 0 17 22 Z" fill="${col}"/></g>`;}
+  o+=pill(540,1600,'about 4 in every 100 adults',P(t,c[1],c[1]+0.5),{bg:CORAL,size:36,w:900});
+  o+=refText('Atroshi et al., JAMA 1999',a);
+  return o;
+}
+function row(y,txt,ap,icon,col,h=160,size=42){ if(ap<=0)return ''; const s=lerp(.9,1,eout(ap));
+  const ic=icon==='x'?`<path d="M-18 -18 L18 18 M18 -18 L-18 18" stroke="${WHITE}" stroke-width="11" stroke-linecap="round"/>`:
+          icon==='ok'?`<path d="M-24 0 L-8 18 L24 -16" stroke="${WHITE}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:
+          icon==='dot'?`<circle r="16" fill="${WHITE}"/>`:icon==='warn'?`<path d="M0 -26 V6" stroke="${WHITE}" stroke-width="11" stroke-linecap="round"/><circle cy="22" r="7" fill="${WHITE}"/>`:`<path d="M-8 -24 H8 V-8 H24 V8 H8 V24 H-8 V8 H-24 V-8 H-8 Z" fill="${WHITE}"/>`;
+  const lines=Array.isArray(txt)?txt:[txt];
+  const tl=lines.map((l,i)=>`<text x="270" y="${y+size*0.36+(i-(lines.length-1)/2)*size*1.15}" font-family="Mont" font-weight="800" font-size="${size}" fill="${NAVY}">${l}</text>`).join('');
+  return `<g opacity="${clamp(ap)}" transform="translate(540,${y}) scale(${s}) translate(-540,${-y})"><rect x="90" y="${y-h/2}" width="900" height="${h}" rx="34" fill="${WHITE}"/>
+   <g transform="translate(185,${y})"><circle r="50" fill="${col}"/>${ic}</g>${tl}</g>`;}
+function sceneRisk(t){
+  let o=bg(); const s=ST[8], c=CL(8);
+  o+=pill(540,600,'MORE COMMON WITH',P(t,s-0.3,s+0.3),{bg:NAVY,size:42,w:900});
+  o+=row(790,'Women',P(t,c[0]+0.2,c[0]+0.6),'dot',SKYD,150,46);
+  o+=row(970,'Pregnancy',P(t,c[1],c[1]+0.4),'dot',SKYD,150,46);
+  o+=row(1150,'Diabetes',P(t,c[2],c[2]+0.4),'dot',SKYD,150,46);
+  o+=row(1330,'Overweight',P(t,c[3],c[3]+0.4),'dot',SKYD,150,46);
+  o+=refText(t<c[1]+0.2||t>c[2]?'Spahn et al., Z Orthop Unfall 2012':'Padua et al., Muscle Nerve 2010',P(t,s,s+0.5));
+  return o;
+}
+function sceneSplint(t){
+  let o=bg(); const s=ST[9], c=CL(9);
+  o+=pill(540,600,'NIGHT SPLINT',P(t,s-0.3,s+0.3),{bg:GREEN,size:42,w:900});
+  o+=moon(850,780,P(t,s,s+0.6));
+  o+=sideArm({ang:0,splint:P(t,s+0.6,s+1.4)});
+  o+=pill(540,1400,'keeps the wrist straight',P(t,c[1],c[1]+0.5),{bg:NAVY,size:34,w:800});
+  o+=badge(540,1000,'ok',P(t,c[1]+0.3,c[1]+0.8),48);
+  o+=pill(540,1520,'may help · low-certainty evidence',P(t,c[1]+0.6,c[1]+1.1),{bg:WHITE,fg:NAVY,size:26,w:700});
+  o+=pill(540,1610,'ask your doctor',P(t,s+0.8,s+1.3),{bg:SKYD,size:28,w:800});
+  o+=pill(540,1668,'Side view · palm facing down',P(t,s,s+0.5),{bg:WHITE,fg:NAVY,size:22,w:700});
+  o+=refText('Karjalainen et al., Cochrane 2023',P(t,s,s+0.5));
+  return o;
+}
+function sceneTest(t){
+  let o=bg(); const s=ST[10], c=CL(10);
+  o+=pill(540,600,'CONFIRMING IT',P(t,s-0.3,s+0.3),{bg:NAVY,size:42,w:900});
+  const C={z:.8,fx:552,fy:1030,cx:330,cy:1150};
+  o+=camWrap(C,hand({elec:P(t,c[1],c[1]+0.5),tunnel:P(t,c[1],c[1]+0.5)*0.0,t}));
+  o+=pill(780,960,'Doctor examination',P(t,s+0.3,s+0.8),{bg:SKYD,size:30,w:800});
+  const w=P(t,c[1]+0.2,c[1]+1.2);
+  if(w>0){let d='M600 1250'; for(let i=0;i<=60;i++){const x=600+i*6, y=1250-(i>20&&i<30?Math.sin((i-20)/10*Math.PI)*90:0); d+=` L${x} ${y}`;}
+    o+=`<g opacity="${w}"><rect x="580" y="1110" width="400" height="220" rx="30" fill="${WHITE}" stroke="${NAVY}" stroke-width="5"/><path d="${d}" stroke="${SKYD}" stroke-width="7" fill="none" stroke-linejoin="round"/></g>`;}
+  o+=pill(780,1400,'Nerve conduction test',P(t,c[1]+0.3,c[1]+0.8),{bg:NAVY,size:28,w:800});
+  o+=pill(780,1480,'(sometimes)',P(t,c[1]+0.6,c[1]+1.1),{bg:WHITE,fg:NAVY,size:24,w:700});
+  o+=refText('Gay et al., Cureus 2025 · Chammas, Chir Main 2014',P(t,s,s+0.5));
+  return o;
+}
+function warnPill(y,txt,ap){return pill(800,y,txt,ap,{bg:CORAL,size:30,w:800});}
+function sceneWarn(t){
+  let o=bg(); const s=ST[11], c=CL(11);
+  o+=pill(540,600,"DON'T WAIT IF",P(t,s-0.3,s+0.3),{bg:CORAL,size:42,w:900});
+  const C={z:.82,fx:552,fy:1030,cx:360,cy:1180};
+  const then=P(t,c[3]+0.3,c[3]+1.8);
+  o+=camWrap(C,hand({med:1,spark:P(t,s,s+0.5)*(0.6+0.4*Math.sin(t*5)),then,t}));
+  o+=warnPill(800,'Numbness all the time',P(t,s+0.3,s+0.8));
+  o+=warnPill(900,'Weak grip',P(t,c[1],c[1]+0.5));
+  const TH=Mp(C,[490,930]);
+  o+=callout(TH[0],TH[1],780,1300,'Thumb muscles',P(t,c[3],c[3]+0.5),{bg:CORAL,size:28,w:800});
+  o+=pill(780,1390,'may weaken & shrink',P(t,c[3]+0.4,c[3]+0.9),{bg:WHITE,fg:NAVY,size:24,w:700});
+  o+=refText(t<c[3]?'Karjalainen et al., Cochrane 2023':'Chammas, Chir Main 2014',P(t,s,s+0.5));
+  return o;
+}
+function sceneLesson(t){
+  let o=bg(); const s=ST[12], c=CL(12), a=P(t,s-0.3,s+0.3);
+  o+=pill(540,640,'THE LESSON',a,{bg:NAVY,size:42,w:900});
+  o+=row(850,['Tingling hand','night after night?'],P(t,s,s+0.4),'warn',CORAL,180,40);
+  o+=`<path d="M540 960 L540 1040 M512 1014 L540 1044 L568 1014" stroke="${NAVY}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${P(t,c[1]-0.3,c[1])}"/>`;
+  o+=row(1140,'See a doctor early',P(t,c[1],c[1]+0.4),'plus',GREEN,160,44);
+  o+=row(1340,'before the nerve is harmed',P(t,c[2],c[2]+0.4),'ok',SKYD,160,40);
+  o+=refText('Chammas, Chir Main 2014',a);
+  return o;
+}
+function heart(c){return `<path d="M0 30 C-60 -10 -45 -60 -12 -50 C-4 -47 0 -40 0 -36 C0 -40 4 -47 12 -50 C45 -60 60 -10 0 30 Z" fill="${c}" transform="translate(0,6) scale(1.15)"/>`;}
+function person(c){return `<circle cx="-8" cy="-22" r="20" fill="${c}"/><path d="M-44 34 C-44 4 -26 -4 -8 -4 C10 -4 28 4 28 34 Z" fill="${c}"/><path d="M38 -16 V16 M22 0 H54" stroke="${c}" stroke-width="10" stroke-linecap="round"/>`;}
+function share(c){return `<path d="M-40 34 C-40 -6 -6 -18 18 -18 L18 -42 L56 -4 L18 34 L18 10 C-6 10 -26 16 -40 34 Z" fill="${c}" transform="translate(-6,4)"/>`;}
+function sceneCTA(t){
+  const s0=ST[13], cl=TL.segs[13].clauses.map(c=>c.start);
+  let o=bg();
+  const a=P(t,s0-0.2,s0+0.4);
+  o+=`<g opacity="${a}"><text x="540" y="760" text-anchor="middle" font-family="Mont" font-weight="800" font-size="110" letter-spacing="2"><tspan fill="${NAVY}">ortho</tspan><tspan fill="${SKYD}">jets</tspan></text>
+     <text x="540" y="830" text-anchor="middle" font-family="Mont" font-weight="600" font-size="38" fill="${NAVY}" opacity=".8">Ortho pearls at jet speed</text></g>`;
+  const items=[[heart,'LIKE',CORAL,cl[1]],[person,'FOLLOW',SKYD,cl[2]],[share,'SHARE',NAVY,cl[3]]];
+  items.forEach(([f,lab,col,ts],i)=>{const p=P(t,ts,ts+0.45); if(p<=0)return; const x=220+i*320,y=1150;
+    const bump=1+0.12*Math.sin(clamp((t-ts)/0.6)*Math.PI);
+    o+=`<g opacity="${p}" transform="translate(${x},${y}) scale(${lerp(.6,1,eout(p))*bump})"><circle r="110" fill="${WHITE}"/><circle r="110" fill="none" stroke="${col}" stroke-width="8"/>${f(col)}</g>`;
+    o+=pill(x,y+175,lab,p,{bg:col,size:34,w:800});});
+  return o;
+}
+// ---------- captions ----------
+let WORDS=null;
+function buildWords(){
+  WORDS=[];
+  for(const s of TL.segs) for(const c of s.clauses){
+    const clean=c.text.replace(/[ً-ْٰـ]/g,'').replace(/[؟?.!:،,]/g,'').trim();
+    const ws=clean.split(/\s+/).filter(Boolean).reduce((r,w)=>{if(r.length&&r[r.length-1]==='لا')r[r.length-1]+=' '+w;else r.push(w);return r;},[]);
+    const wt=ws.map(w=>w.length+1.6), tot=wt.reduce((a,b)=>a+b,0);
+    let t0=c.start+0.05; const dur=c.end-c.start-0.05;
+    ws.forEach((w,i)=>{const d=dur*wt[i]/tot; WORDS.push({w,a:t0,b:t0+d}); t0+=d;});
+  }
+}
+function caption(t){
+  if(!WORDS)buildWords();
+  let cur=null; for(const w of WORDS){ if(t>=w.a && t<w.b+0.25){cur=w;} }
+  if(!cur) return '';
+  const p=eout((t-cur.a)/0.12), s=lerp(0.8,1,p);
+  return `<g transform="translate(540,445) scale(${s})" opacity="${clamp(p*1.5)}"><text x="0" y="0" text-anchor="middle" direction="rtl" font-family="Cairo" font-weight="900" font-size="104"
+     fill="${WHITE}" stroke="${NAVY}" stroke-width="14" stroke-linejoin="round" paint-order="stroke">${cur.w}</text></g>`;
+}
+
+// ---------- master ----------
+let SC=[], OB=[];
+function buildSC(){
+  ST=TL.segs.map(s=>s.start);
+  OB=ST.concat([TL.segs[TL.segs.length-1].end,TL.total]);
+  SC=[[0,ST[1],sceneHook],[ST[1],ST[2],sceneTunnel],[ST[2],ST[3],sceneContents],[ST[3],ST[4],sceneSqueeze],[ST[4],ST[5],sceneFingers],[ST[5],ST[6],sceneNight],[ST[6],ST[7],sceneFlex],[ST[7],ST[8],sceneCommon],[ST[8],ST[9],sceneRisk],[ST[9],ST[10],sceneSplint],[ST[10],ST[11],sceneTest],[ST[11],ST[12],sceneWarn],[ST[12],ST[13],sceneLesson],[ST[13],999,sceneCTA]];
+}
+function render(tr){
+  const t=warp(tr);
+  const F=0.35;
+  let idx=0; for(let i=0;i<SC.length;i++){ if(t>=SC[i][0]-F) idx=i; }
+  const cur=SC[idx], prev=idx>0?SC[idx-1]:null;
+  let out='';
+  const fa=clamp((t-(cur[0]-F))/(2*F));
+  if(prev && fa<1){ out+=prev[2](t)+`<g opacity="${fa}">${cur[2](t)}</g>`; } else out+=cur[2](t);
+  out+=watermark()+caption(tr);
+  document.getElementById('v').innerHTML=out;
+}
+function warp(t){ if(!TL)return t; const NB=TL.segs.map(s=>s.start).concat([TL.segs[TL.segs.length-1].end,TL.total]);
+  if(t<=NB[0]) return t*OB[0]/NB[0];
+  for(let i=0;i<NB.length-1;i++){ if(t<NB[i+1]) return OB[i]+(t-NB[i])*(OB[i+1]-OB[i])/(NB[i+1]-NB[i]); }
+  return OB[OB.length-1]+(t-NB[NB.length-1]); }
+window.render=render;
+window.setTL=x=>{TL=x;WORDS=null;buildSC();};
+</script></body></html>

@@ -143,8 +143,28 @@
       "n": 7,
       "slug": "ar07_carpal_tunnel",
       "title_ar": "تنميل اليد ليلاً: النفق الرسغي",
-      "status": "todo",
-      "source_hint": "carpal tunnel syndrome symptoms, median nerve, night splint evidence"
+      "status": "published",
+      "source_hint": "carpal tunnel syndrome symptoms, median nerve, night splint evidence",
+      "manual": true,
+      "publish": "manual post by owner 2026-12-12 10:00 Africa/Tripoli (TikTok + Instagram Reel)",
+      "series_name": "عظامك ببساطة",
+      "dois": [
+        "10.1001/jama.282.2.153",
+        "10.1016/S1474-4422(16)30231-9",
+        "10.1002/14651858.CD010003.pub2",
+        "10.1016/j.main.2013.11.010",
+        "10.1097/01.wco.0000173142.58068.5a",
+        "10.1136/jnnp.49.2.220-a",
+        "10.1055/s-0032-1315345",
+        "10.1002/mus.21910",
+        "10.1097/AOG.0000000000005845",
+        "10.7759/cureus.92577",
+        "10.1016/s0749-0712(01)00003-8"
+      ],
+      "pmids_extra": [
+        "7204435"
+      ],
+      "review": "design review PASS (2nd round) + PubMed fact-check PASS (2nd round) 2026-12-11"
     },
     {
       "n": 8,
