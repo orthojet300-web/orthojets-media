@@ -1926,9 +1926,53 @@
    "n": 43,
    "slug": "ep43_perilunate",
    "title": "Wrist X-ray looks almost normal: perilunate dislocation and the lateral view",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Herzberg G et al. J Hand Surg Am 1993; Mayfield JK et al. J Hand Surg Am 1980",
-   "series": "dontmiss"
+   "series": "dontmiss",
+   "part": "12",
+   "source": "Herzberg G et al. J Hand Surg Am 1993;18(5):768-79; Mayfield JK et al. J Hand Surg Am 1980;5(3):226-41; Szabo RM. J Hand Surg Am 2008;33(9):1645-54; Gilula LA. AJR Am J Roentgenol 1979;133(3):503-17; van der Oest MJW et al. J Wrist Surg 2022;11(2):164-76; Frane N et al. J Orthop Case Rep 2021;11(6):63-67; Ramponi DR, Good AE. Adv Emerg Nurs J 2023;45(2):119-22",
+   "published": "scheduled 2026-12-15 10:00 Africa/Tripoli (Tuesday; TikTok + Instagram; Dec 14 taken by EP45)",
+   "release": "media branch: ep43_perilunate.mp4",
+   "music": "track05_leberch-inspirational-calm-piano.mp3 (from music/vault; private repo not reachable)",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "cover_ms": "2400",
+   "metricool": {
+    "id": 466480808,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=7861250790300469794"
+   },
+   "metricool_month_count": "11 of 20 (December 2026)",
+   "pmids": [
+    "8228045",
+    "7400560",
+    "18984352",
+    "111512",
+    "35478950",
+    "35437506",
+    "37106495"
+   ],
+   "dois": [
+    "10.1016/0363-5023(93)90041-Z",
+    "10.1016/s0363-5023(80)80007-4",
+    "10.1016/j.jhsa.2008.08.016",
+    "10.2214/ajr.133.3.503",
+    "10.1055/s-0041-1735841",
+    "10.13107/jocr.2021.v11.i06.2260",
+    "10.1097/TME.0000000000000453"
+   ],
+   "checks": "design review: round 1 FAILs (perilunate label leader through text + x 58, PA arc pills on bones / unclear mapping + lunate leader through pill, Mayfield label past x 960 + hard-cropped diagram) fixed -> round 2 Mayfield crop edges still hard -> round 3 all PASS; independent PubMed fact check: 15/15 PASS (wording nuances: 'often' into carpal tunnel, 'seem' worst outcomes at 6+ weeks - caption uses 'often'); body ebur128 10-40 s -33.2 LUFS (music at the -32 LUFS spec)",
+   "carousel": {
+    "headline": "READ THE LATERAL",
+    "sub": "Perilunate: 1 in 4 missed at first",
+    "points": [
+     "Capitate dorsal to the radius axis, lunate stays: perilunate",
+     "41 of 166 missed at first (25%); dorsal in 97%",
+     "PA: triangular lunate, foreshortened carpus = warning sign"
+    ],
+    "ref": "Herzberg et al., J Hand Surg Am 1993; Szabo, J Hand Surg Am 2008"
+   }
   },
   {
    "n": 42,
@@ -1952,6 +1996,86 @@
    "title": "TLICS: thoracolumbar injury classification and severity score, brace or fix",
    "status": "todo",
    "source_hint": "Vaccaro AR et al. Spine 2005 (TLICS)",
+   "series": "classified"
+  },
+  {
+   "n": 46,
+   "slug": "ep46_hip_fracture_transfusion",
+   "title": "Hip fracture, Hb 9: transfuse or wait? The FOCUS threshold",
+   "status": "todo",
+   "source_hint": "Carson JL et al. N Engl J Med 2011 (FOCUS: liberal 10 g/dL vs restrictive symptoms or under 8 g/dL)",
+   "series": "numbers"
+  },
+  {
+   "n": 47,
+   "slug": "ep47_monteggia",
+   "title": "Ulna fracture in a child: check the radial head (Monteggia and the radiocapitellar line)",
+   "status": "todo",
+   "source_hint": "Bado JL. Clin Orthop 1967; Ring D et al. J Bone Joint Surg Am 1998 (Monteggia fractures)",
+   "series": "dontmiss"
+  },
+  {
+   "n": 48,
+   "slug": "ep48_radial_head_mason",
+   "title": "Radial head fracture: sling or fix? Mason types I-III",
+   "status": "todo",
+   "source_hint": "Mason ML. Br J Surg 1954; Akesson T et al. J Bone Joint Surg Am 2006 (non-operative Mason II, long-term)",
+   "series": "classified"
+  },
+  {
+   "n": 49,
+   "slug": "ep49_nottingham_hip_score",
+   "title": "Nottingham Hip Fracture Score: 30-day mortality before theatre",
+   "status": "todo",
+   "source_hint": "Maxwell MJ et al. Br J Anaesth 2008 (NHFS derivation and validation)",
+   "series": "rules"
+  },
+  {
+   "n": 50,
+   "slug": "ep50_olecranon_elderly",
+   "title": "Displaced olecranon fracture, age 75+: fix or sling?",
+   "status": "todo",
+   "source_hint": "Duckworth AD et al. Bone Joint J 2017 (RCT, tension band vs non-operative in older patients)",
+   "series": "classified"
+  },
+  {
+   "n": 51,
+   "slug": "ep51_galeazzi",
+   "title": "Distal radius shaft fracture: is the DRUJ out? Galeazzi",
+   "status": "todo",
+   "source_hint": "Rettig ME, Raskin KB. J Hand Surg Am 2001 (Galeazzi, fracture within 7.5 cm of the joint and DRUJ instability)",
+   "series": "dontmiss"
+  },
+  {
+   "n": 52,
+   "slug": "ep52_tourniquet_time",
+   "title": "Tourniquet time: how long is safe?",
+   "status": "todo",
+   "source_hint": "Odinsson A, Finsen V. J Bone Joint Surg Br 2006 (tourniquet complications in Norway)",
+   "series": "numbers"
+  },
+  {
+   "n": 53,
+   "slug": "ep53_humeral_shaft",
+   "title": "Humeral shaft fracture: brace or fix? FISH trial",
+   "status": "todo",
+   "source_hint": "Ramo L et al. JAMA 2020 (FISH RCT, surgery vs functional bracing); Sarmiento A et al. J Bone Joint Surg Am 2000",
+   "series": "classified"
+  },
+  {
+   "n": 54,
+   "slug": "ep54_chance_fracture",
+   "title": "Seatbelt sign after a crash: Chance fracture and the bowel",
+   "status": "todo",
+   "source_hint": "Anderson PA et al. J Orthop Trauma 1991 (flexion-distraction injuries, intra-abdominal injury)",
+   "series": "dontmiss"
+  },
+  {
+   "n": 55,
+   "slug": "ep55_calcaneus_sanders",
+   "title": "Displaced intra-articular calcaneus fracture: fix or not? Sanders types",
+   "status": "todo",
+   "source_hint": "Sanders R et al. Clin Orthop 1993; Buckley R et al. J Bone Joint Surg Am 2002 (RCT operative vs non-operative)",
    "series": "classified"
   }
  ],
