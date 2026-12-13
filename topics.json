@@ -1975,28 +1975,12 @@
    }
   },
   {
-   "n": 42,
-   "slug": "ep42_clavicle_midshaft",
-   "title": "Displaced midshaft clavicle fracture: fix or sling? (shortening and nonunion)",
+   "n": 49,
+   "slug": "ep49_nottingham_hip_score",
+   "title": "Nottingham Hip Fracture Score: 30-day mortality before theatre",
    "status": "todo",
-   "source_hint": "Canadian Orthopaedic Trauma Society. J Bone Joint Surg Am 2007; Robinson CM et al. J Bone Joint Surg Am 2013",
-   "series": "classified"
-  },
-  {
-   "n": 34,
-   "slug": "ep34_sins",
-   "title": "SINS: spinal instability neoplastic score, when to call the spine surgeon",
-   "status": "todo",
-   "source_hint": "Fisher CG et al. Spine 2010; Fourney DR et al. J Clin Oncol 2011",
+   "source_hint": "Maxwell MJ et al. Br J Anaesth 2008 (NHFS derivation and validation)",
    "series": "rules"
-  },
-  {
-   "n": 29,
-   "slug": "ep29_tlics",
-   "title": "TLICS: thoracolumbar injury classification and severity score, brace or fix",
-   "status": "todo",
-   "source_hint": "Vaccaro AR et al. Spine 2005 (TLICS)",
-   "series": "classified"
   },
   {
    "n": 46,
@@ -2007,35 +1991,11 @@
    "series": "numbers"
   },
   {
-   "n": 47,
-   "slug": "ep47_monteggia",
-   "title": "Ulna fracture in a child: check the radial head (Monteggia and the radiocapitellar line)",
+   "n": 42,
+   "slug": "ep42_clavicle_midshaft",
+   "title": "Displaced midshaft clavicle fracture: fix or sling? (shortening and nonunion)",
    "status": "todo",
-   "source_hint": "Bado JL. Clin Orthop 1967; Ring D et al. J Bone Joint Surg Am 1998 (Monteggia fractures)",
-   "series": "dontmiss"
-  },
-  {
-   "n": 48,
-   "slug": "ep48_radial_head_mason",
-   "title": "Radial head fracture: sling or fix? Mason types I-III",
-   "status": "todo",
-   "source_hint": "Mason ML. Br J Surg 1954; Akesson T et al. J Bone Joint Surg Am 2006 (non-operative Mason II, long-term)",
-   "series": "classified"
-  },
-  {
-   "n": 49,
-   "slug": "ep49_nottingham_hip_score",
-   "title": "Nottingham Hip Fracture Score: 30-day mortality before theatre",
-   "status": "todo",
-   "source_hint": "Maxwell MJ et al. Br J Anaesth 2008 (NHFS derivation and validation)",
-   "series": "rules"
-  },
-  {
-   "n": 50,
-   "slug": "ep50_olecranon_elderly",
-   "title": "Displaced olecranon fracture, age 75+: fix or sling?",
-   "status": "todo",
-   "source_hint": "Duckworth AD et al. Bone Joint J 2017 (RCT, tension band vs non-operative in older patients)",
+   "source_hint": "Canadian Orthopaedic Trauma Society. J Bone Joint Surg Am 2007; Robinson CM et al. J Bone Joint Surg Am 2013",
    "series": "classified"
   },
   {
@@ -2047,6 +2007,14 @@
    "series": "dontmiss"
   },
   {
+   "n": 34,
+   "slug": "ep34_sins",
+   "title": "SINS: spinal instability neoplastic score, when to call the spine surgeon",
+   "status": "todo",
+   "source_hint": "Fisher CG et al. Spine 2010; Fourney DR et al. J Clin Oncol 2011",
+   "series": "rules"
+  },
+  {
    "n": 52,
    "slug": "ep52_tourniquet_time",
    "title": "Tourniquet time: how long is safe?",
@@ -2055,11 +2023,11 @@
    "series": "numbers"
   },
   {
-   "n": 53,
-   "slug": "ep53_humeral_shaft",
-   "title": "Humeral shaft fracture: brace or fix? FISH trial",
+   "n": 48,
+   "slug": "ep48_radial_head_mason",
+   "title": "Radial head fracture: sling or fix? Mason types I-III",
    "status": "todo",
-   "source_hint": "Ramo L et al. JAMA 2020 (FISH RCT, surgery vs functional bracing); Sarmiento A et al. J Bone Joint Surg Am 2000",
+   "source_hint": "Mason ML. Br J Surg 1954; Akesson T et al. J Bone Joint Surg Am 2006 (non-operative Mason II, long-term)",
    "series": "classified"
   },
   {
@@ -2071,11 +2039,43 @@
    "series": "dontmiss"
   },
   {
+   "n": 50,
+   "slug": "ep50_olecranon_elderly",
+   "title": "Displaced olecranon fracture, age 75+: fix or sling?",
+   "status": "todo",
+   "source_hint": "Duckworth AD et al. Bone Joint J 2017 (RCT, tension band vs non-operative in older patients)",
+   "series": "classified"
+  },
+  {
+   "n": 47,
+   "slug": "ep47_monteggia",
+   "title": "Ulna fracture in a child: check the radial head (Monteggia and the radiocapitellar line)",
+   "status": "todo",
+   "source_hint": "Bado JL. Clin Orthop 1967; Ring D et al. J Bone Joint Surg Am 1998 (Monteggia fractures)",
+   "series": "dontmiss"
+  },
+  {
+   "n": 53,
+   "slug": "ep53_humeral_shaft",
+   "title": "Humeral shaft fracture: brace or fix? FISH trial",
+   "status": "todo",
+   "source_hint": "Ramo L et al. JAMA 2020 (FISH RCT, surgery vs functional bracing); Sarmiento A et al. J Bone Joint Surg Am 2000",
+   "series": "classified"
+  },
+  {
    "n": 55,
    "slug": "ep55_calcaneus_sanders",
    "title": "Displaced intra-articular calcaneus fracture: fix or not? Sanders types",
    "status": "todo",
    "source_hint": "Sanders R et al. Clin Orthop 1993; Buckley R et al. J Bone Joint Surg Am 2002 (RCT operative vs non-operative)",
+   "series": "classified"
+  },
+  {
+   "n": 29,
+   "slug": "ep29_tlics",
+   "title": "TLICS: thoracolumbar injury classification and severity score, brace or fix",
+   "status": "todo",
+   "source_hint": "Vaccaro AR et al. Spine 2005 (TLICS)",
    "series": "classified"
   }
  ],
