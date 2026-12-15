@@ -2030,9 +2030,47 @@
    "n": 46,
    "slug": "ep46_hip_fracture_transfusion",
    "title": "Hip fracture, Hb 9: transfuse or wait? The FOCUS threshold",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Carson JL et al. N Engl J Med 2011 (FOCUS: liberal 10 g/dL vs restrictive symptoms or under 8 g/dL)",
-   "series": "numbers"
+   "series": "numbers",
+   "part": "11",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "published": "scheduled 2026-12-17 10:00 Africa/Tripoli (Thursday; TikTok + Instagram; Dec 16 taken by EP49)",
+   "release": "media branch: ep46_hip_fracture_transfusion.mp4",
+   "metricool": {
+    "id": 469836956,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=-7385763194342061039"
+   },
+   "metricool_month_count": "13 of 20 (December 2026)",
+   "cover_ms": "2400",
+   "music": "track01_the-mountain-study-music.mp3 (from music/vault; private repo not reachable)",
+   "source": "Carson JL et al. (FOCUS) N Engl J Med 2011;365(26):2453-62; Carson JL et al. Lancet 2015;385(9974):1183-9; Carson JL et al. (AABB) JAMA 2023;330(19):1892-1902; Zhang J et al. BMC Cardiovasc Disord 2024;24(1):498",
+   "pmids": [
+    "22168590",
+    "25499165",
+    "37824153",
+    "39294606"
+   ],
+   "dois": [
+    "10.1056/NEJMoa1012452",
+    "10.1016/S0140-6736(14)62286-8",
+    "10.1001/jama.2023.12914",
+    "10.1186/s12872-024-04151-z"
+   ],
+   "checks": "design review: round 1 FAILs (2 titles past x 960, tiny text on the small blood bags) fixed -> round 2 all 8 stills PASS; independent PubMed fact check: 16/16 PASS, wording hedged (post hoc MI signal, median 3.1 years); body ebur128 10-40 s -33.1 LUFS",
+   "carousel": {
+    "headline": "Hb 8 g/dL",
+    "sub": "Hip fracture: transfuse or wait?",
+    "points": [
+     "Keep Hb 10+ vs symptoms or Hb under 8: similar 60-day outcomes",
+     "Dead or unable to walk at 60 days: 35.2% vs 34.7% (2,016 patients)",
+     "Transfuse for cardiac chest pain, heart failure, fast pulse or low BP"
+    ],
+    "ref": "Carson et al., N Engl J Med 2011"
+   }
   },
   {
    "n": 42,
