@@ -2076,9 +2076,57 @@
    "n": 42,
    "slug": "ep42_clavicle_midshaft",
    "title": "Displaced midshaft clavicle fracture: fix or sling? (shortening and nonunion)",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Canadian Orthopaedic Trauma Society. J Bone Joint Surg Am 2007; Robinson CM et al. J Bone Joint Surg Am 2013",
-   "series": "classified"
+   "series": "classified",
+   "part": "12",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "published": "scheduled 2026-12-20 10:00 Africa/Tripoli (Sunday; TikTok + Instagram; Dec 17 taken by EP46, Fri/Sat off)",
+   "release": "media branch: ep42_clavicle_midshaft.mp4",
+   "metricool": {
+    "id": 471539943,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=7109303917336545665"
+   },
+   "metricool_month_count": "14 of 20 (December 2026)",
+   "cover_ms": "2400",
+   "music": "track04_sigmamusicart-emotional-piano.mp3 (from music/vault; private repo not reachable)",
+   "source": "Robinson CM et al. JBJS Am 2013;95(17):1576-84; Robinson CM. JBJS Br 1998;80(3):476-84; Murray IR et al. JBJS Am 2013;95(13):1153-8; Ahrens PM et al. JBJS Am 2017;99(16):1345-54; Ban I et al. Bone Joint J 2021;103-B(4):762-8; Malik SS et al. JSES 2019;28(8):1626-38; Hill JM et al. JBJS Br 1997;79(4):537-9; Hillen RJ et al. Acta Orthop 2010;81(3):273-9; Ropars M et al. OTSR 2017;103(1S):S53-9",
+   "pmids": [
+    "24005198",
+    "9619941",
+    "23824382",
+    "28816894",
+    "33789482",
+    "30929954",
+    "9250733",
+    "20367423",
+    "28043849"
+   ],
+   "dois": [
+    "10.2106/JBJS.L.00307",
+    "10.1302/0301-620x.80b3.8079",
+    "10.2106/JBJS.K.01275",
+    "10.2106/JBJS.16.01112",
+    "10.1302/0301-620X.103B4.BJJ-2020-1636.R1",
+    "10.1016/j.jse.2018.12.017",
+    "10.1302/0301-620x.79b4.7529",
+    "10.3109/17453674.2010.480939",
+    "10.1016/j.otsr.2016.11.007"
+   ],
+   "checks": "design review: round 1 one FAIL (informal '2B+' chip) -> relabelled, round 2 all 10 stills PASS; independent PubMed fact check: 12/12 PASS, wording tightened (arms named on cover, shortening 'debated', 'mostly' on reoperation causes, no bar for displacement OR because the unit is not in the abstract); body ebur128 10-40 s -33.1 LUFS, 62.2 s",
+   "carousel": {
+    "headline": "FIX OR SLING?",
+    "sub": "Displaced midshaft clavicle fracture",
+    "points": [
+     "RCT, 200 patients: 16 nonunions non-op vs 1 with a plate",
+     "Nonunions excluded: no significant difference in function",
+     "Estimated plates to prevent 1 nonunion: 7.5 all vs 1.7 high-risk only"
+    ],
+    "ref": "Robinson et al., JBJS Am 2013; Murray 2013"
+   }
   },
   {
    "n": 51,
