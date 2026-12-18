@@ -170,8 +170,26 @@
       "n": 8,
       "slug": "ar08_bone_healing",
       "title_ar": "كيف يلتئم الكسر؟ رحلة العظم من الكسر إلى الشفاء",
-      "status": "todo",
-      "source_hint": "fracture healing stages: haematoma, soft callus, hard callus, remodelling; smoking delays union"
+      "status": "published",
+      "source_hint": "fracture healing stages: haematoma, soft callus, hard callus, remodelling; smoking delays union",
+      "manual": true,
+      "publish": "manual post by owner 2026-12-19 10:00 Africa/Tripoli (TikTok + Instagram Reel)",
+      "series_name": "عظامك ببساطة",
+      "dois": [
+        "10.1089/ten.TEB.2014.0677",
+        "10.1016/s0020-1383(08)70003-2",
+        "10.1016/j.injury.2011.03.031",
+        "10.3389/fbioe.2020.00641",
+        "10.1038/nrrheum.2012.1",
+        "10.1038/nrrheum.2014.164",
+        "10.1136/bmjopen-2015-010303",
+        "10.1302/2058-5241.6.210058",
+        "10.1186/s13018-020-01904-2"
+      ],
+      "pmids_extra": [
+        "19398828"
+      ],
+      "review": "design review PASS (2nd round) + PubMed fact-check PASS (2nd round) 2026-12-18"
     },
     {
       "n": 9,

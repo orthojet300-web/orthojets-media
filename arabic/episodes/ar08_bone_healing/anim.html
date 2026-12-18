@@ -1,0 +1,364 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;src:url(../../fonts/Cairo.ttf);font-weight:200 1000;}
+@font-face{font-family:Mont;src:url(../../fonts/Montserrat.ttf);font-weight:100 900;}
+html,body{margin:0;padding:0;background:#E3F0F8;}
+svg{display:block}
+</style></head>
+<body>
+<svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const NAVY="#223F61", SKY="#78AFD8", SKYD="#4E8BBF", SKYL="#CFE5F5", WHITE="#FFFFFF",
+ BONE="#F4EAD3", BONED="#E2CFA6", CANAL="#EFDDB8", CORAL="#EC7068", GREEN="#5FBF94", SKIN="#F3D2B8", PHY="#8FC0E6";
+let TL=null;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const eout=x=>{x=clamp(x);return 1-Math.pow(1-x,3);};
+const P=(t,a,b)=>ease((t-a)/(b-a));
+const lerp=(a,b,p)=>a+(b-a)*p;
+let ctx2=document.createElement('canvas').getContext('2d');
+function tw(s,size,w=700,fam='Mont'){ctx2.font=`${w} ${size}px ${fam}`;return ctx2.measureText(s).width;}
+
+// ---------- shared UI ----------
+function pill(x,y,text,o,{bg=NAVY,fg=WHITE,size=32,w=700,anchor='middle'}={}){
+  if(o<=0)return '';
+  const W=tw(text,size,w)+44,H=size+26;
+  let x0=anchor==='middle'?x-W/2:anchor==='start'?x:x-W;
+  const s=lerp(.85,1,eout(o));
+  return `<g opacity="${clamp(o)}" transform="translate(${x0+W/2},${y}) scale(${s}) translate(${-W/2},${-H/2})">
+   <rect width="${W}" height="${H}" rx="${H/2}" fill="${bg}"/>
+   <text x="${W/2}" y="${H/2+size*0.36}" text-anchor="middle" font-family="Mont" font-weight="${w}" font-size="${size}" fill="${fg}">${text}</text></g>`;
+}
+function callout(tx,ty,lx,ly,text,o,opt={}){
+  if(o<=0)return '';
+  const p=eout(o*1.4);
+  const ex=lerp(tx,lx,p),ey=lerp(ty,ly,p);
+  return `<g opacity="${clamp(o*2)}"><line x1="${tx}" y1="${ty}" x2="${ex}" y2="${ey}" stroke="${opt.bg||NAVY}" stroke-width="4"/>
+   <circle cx="${tx}" cy="${ty}" r="10" fill="${WHITE}" stroke="${opt.bg||NAVY}" stroke-width="5"/></g>`+pill(lx,ly,text,clamp((o-0.25)*1.6),opt);
+}
+function refText(s,o){ if(o<=0)return '';
+  return `<text x="540" y="1735" text-anchor="middle" font-family="Mont" font-weight="600" font-size="28" fill="${NAVY}" opacity="${0.75*clamp(o)}">${s}</text>`;}
+function bg(){
+  return `<defs><linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9E2F2"/><stop offset="1" stop-color="#F3F8FC"/></linearGradient>
+  <pattern id="dots" width="34" height="30" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="4" fill="${BONED}"/><circle cx="25" cy="22" r="3" fill="${BONED}"/></pattern>
+  <pattern id="cols" width="22" height="20" patternUnits="userSpaceOnUse"><ellipse cx="11" cy="10" rx="8" ry="3.2" fill="${SKYD}" opacity=".55"/></pattern>
+  <radialGradient id="glow"><stop offset="0" stop-color="${SKY}" stop-opacity=".55"/><stop offset="1" stop-color="${SKY}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cglow"><stop offset="0" stop-color="${CORAL}" stop-opacity=".55"/><stop offset="1" stop-color="${CORAL}" stop-opacity="0"/></radialGradient>
+  </defs><rect width="1080" height="1920" fill="url(#bgg)"/>
+  <circle cx="900" cy="300" r="380" fill="url(#glow)" opacity=".5"/><circle cx="120" cy="1500" r="420" fill="url(#glow)" opacity=".35"/>`;
+}
+function watermark(){
+  return `<text x="540" y="1850" text-anchor="middle" font-family="Mont" font-weight="800" font-size="36" letter-spacing="1"><tspan fill="${NAVY}">ortho</tspan><tspan fill="${SKYD}">jets</tspan></text>`;
+}
+
+
+// ================= ar08: how a fracture heals (general public) =================
+let ST=[];
+const CLOT="#C8474F", CART="#BCDDF2", CARTD="#5F9FCC", PLATE="#8A9BB0", CIG="#F7F3EA", FILT="#E7A65A";
+const CL=i=>TL.segs[i].clauses.map(c=>c.start);
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+function mix(a,b,p){p=clamp(p);const A=hex(a),B=hex(b);return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],p)).toString(16).padStart(2,'0')).join('');}
+
+// ---- long bone (shin-bone-like), cut-open view: cortex + marrow canal, spongy ends; fracture in mid-shaft ----
+// local coords: proximal end y~610, distal end y~1610, shaft x 450..630, fracture around y 1100
+const ZX=[450,470,495,520,545,570,595,615,630], ZO=[0,6,-7,8,-6,7,-8,5,0];
+const FY=x=>1100+(x-540)/6;
+function zigPts(dy=0){return ZX.map((x,i)=>[x,FY(x)+ZO[i]+dy]);}
+function zigStr(dy=0){return zigPts(dy).map(p=>p.join(',')).join(' ');}
+function boneBase(){
+  return `<path d="M400 650 C400 600 680 600 680 650 C690 720 640 780 630 840 L630 1380 C640 1440 690 1500 680 1570 C680 1620 400 1620 400 1570 C390 1500 440 1440 450 1380 L450 840 C440 780 390 720 400 650 Z" fill="${BONE}" stroke="${NAVY}" stroke-width="7" stroke-linejoin="round"/>
+   <ellipse cx="540" cy="700" rx="120" ry="70" fill="url(#dots)" opacity=".8"/><ellipse cx="540" cy="1520" rx="120" ry="70" fill="url(#dots)" opacity=".8"/>
+   <rect x="492" y="800" width="96" height="620" rx="44" fill="${CANAL}"/>
+   <path d="M492 840 V1380 M588 840 V1380" stroke="${BONED}" stroke-width="4" opacity=".8"/>`;
+}
+function bone({gap=22,crack=1,hema=0,cells=0,soft=0,hard=0,rem=0,vessels=0,wob=0,t=0,cast=0,plate=0}={}){
+  const P0=[[-200,FY(-200)],...zigPts(),[1300,FY(1300)]];
+  const s=P0.map(p=>p.join(',')).join(' ');
+  const yc=FY(540)+gap/2;
+  const rot=wob*4*Math.sin(t*13);
+  let o=`<defs><clipPath id="cU"><polygon points="${s} 1300,-500 -200,-500"/></clipPath><clipPath id="cL"><polygon points="${s} 1300,3000 -200,3000"/></clipPath></defs>`;
+  // vessels (outside the bone, along the periosteum)
+  if(vessels>0){const ph=(t*60)%40;
+    [[420,-1],[660,1]].forEach(([x,d])=>{o+=`<path d="M${x} 700 C${x+d*30} 850 ${x-d*10} 1000 ${x+d*20} ${yc} C${x+d*40} 1200 ${x-d*5} 1350 ${x+d*15} 1500" stroke="${CORAL}" stroke-width="10" fill="none" stroke-linecap="round" opacity="${vessels}"/>
+      <path d="M${x} 700 C${x+d*30} 850 ${x-d*10} 1000 ${x+d*20} ${yc} C${x+d*40} 1200 ${x-d*5} 1350 ${x+d*15} 1500" stroke="${WHITE}" stroke-width="4" fill="none" stroke-dasharray="10 30" stroke-dashoffset="${-ph}" opacity="${0.8*vessels}"/>`;});}
+  // haematoma blob (behind the fragments)
+  const hA=hema*(1-Math.max(soft,hard));
+  if(hA>0) o+=`<path d="M${540-150} ${yc} C${540-160} ${yc-70} ${540-60} ${yc-95} 540 ${yc-80} C${540+80} ${yc-100} ${540+165} ${yc-60} ${540+155} ${yc+5} C${540+150} ${yc+80} ${540+50} ${yc+95} ${540-10} ${yc+85} C${540-90} ${yc+100} ${540-145} ${yc+60} ${540-150} ${yc} Z" fill="${CLOT}" opacity="${0.85*hA}"/>`;
+  // external callus (behind the fragments): cartilage -> woven bone -> shrinks with remodelling
+  const cA=Math.max(soft,hard), B=cA*(1-0.9*rem);
+  if(cA>0){const col=mix(CART,BONE,hard), sc=mix(CARTD,BONED,hard);
+    const d=`M452 ${yc-175} C${452-120*B} ${yc-95} ${452-120*B} ${yc+95} 452 ${yc+175} L628 ${yc+175} C${628+120*B} ${yc+95} ${628+120*B} ${yc-95} 628 ${yc-175} Z`;
+    o+=`<g opacity="${clamp(cA*1.2)}"><path d="${d}" fill="${col}" stroke="${sc}" stroke-width="6"/><path d="${d}" fill="url(#dots)" opacity="${0.9*hard*(1-rem)}"/></g>`;}
+  // fragments
+  o+=`<g clip-path="url(#cU)">${boneBase()}</g>`;
+  o+=`<g transform="rotate(${rot} 540 ${FY(540)+gap})"><g transform="translate(0,${gap})"><g clip-path="url(#cL)">${boneBase()}</g></g></g>`;
+  // gap filler: clot -> cartilage -> new bone, marrow canal re-forms with remodelling
+  const gA=Math.max(hema,soft,hard);
+  if(gA>0&&gap>0){const gc=mix(mix(CLOT,CART,soft),BONE,hard);
+    const poly=zigPts().map(p=>p.join(',')).join(' ')+' '+zigPts(gap).reverse().map(p=>p.join(',')).join(' ');
+    o+=`<polygon points="${poly}" fill="${gc}" opacity="${gA}"/>`;
+    if(hard>0) o+=`<polygon points="${poly}" fill="url(#dots)" opacity="${0.8*hard*(1-rem)}"/>`;
+    if(rem>0) o+=`<rect x="492" y="${FY(492)-12}" width="96" height="${gap+40}" fill="${CANAL}" opacity="${rem}"/>
+       <path d="M450 ${FY(450)-2} V${FY(450)+gap+2} M630 ${FY(630)-2} V${FY(630)+gap+2}" stroke="${NAVY}" stroke-width="7" opacity="${rem}"/>`;}
+  // fracture edges
+  const eA=crack*(1-rem);
+  if(eA>0){o+=`<polyline points="${zigStr()}" fill="none" stroke="${NAVY}" stroke-width="5" stroke-linejoin="round" opacity="${eA}"/>`;
+    if(gap>0) o+=`<g transform="rotate(${rot} 540 ${FY(540)+gap})"><polyline points="${zigStr(gap)}" fill="none" stroke="${NAVY}" stroke-width="5" stroke-linejoin="round" opacity="${eA}"/></g>`;}
+  // repair cells arriving + inflammation glow
+  if(cells>0){o+=`<circle cx="540" cy="${yc}" r="260" fill="url(#cglow)" opacity="${0.9*cells*(1-soft)}"/>`;
+    for(let k=0;k<14;k++){const side=k%2?1:-1, ang=k*2.399, sx=540+side*(260+60*Math.sin(ang)), sy=yc+300*Math.cos(ang);
+      const p=eout(clamp(cells*1.6-k*0.04)); const tx=540+side*(110+40*Math.sin(k)), ty=yc+90*Math.cos(k*1.7);
+      const x=lerp(sx,tx,p)+4*Math.sin(t*5+k), y=lerp(sy,ty,p)+4*Math.cos(t*4+k);
+      o+=`<g opacity="${clamp(cells*2)*(1-0.8*soft)}"><circle cx="${x}" cy="${y}" r="17" fill="${WHITE}" stroke="${SKYD}" stroke-width="4"/><circle cx="${x+3}" cy="${y-2}" r="7" fill="${SKYD}"/></g>`;}}
+  // cast / plate
+  if(cast>0) o+=`<g opacity="${cast}"><rect x="350" y="760" width="380" height="700" rx="60" fill="${WHITE}" opacity=".82" stroke="${SKYD}" stroke-width="8"/>
+     ${[820,900,980,1060,1140,1220,1300,1380].map(y=>`<path d="M356 ${y} L724 ${y+46}" stroke="${SKYL}" stroke-width="10" opacity=".9"/>`).join('')}</g>`;
+  if(plate>0) o+=`<g opacity="${plate}"><rect x="630" y="900" width="34" height="${420+gap}" rx="14" fill="${PLATE}" stroke="${NAVY}" stroke-width="5"/>
+     ${[960,1030,1190+gap,1260+gap].map(y=>`<path d="M664 ${y} H470" stroke="${NAVY}" stroke-width="12" stroke-linecap="round"/><circle cx="647" cy="${y}" r="12" fill="${WHITE}" stroke="${NAVY}" stroke-width="4"/>`).join('')}</g>`;
+  return o;
+}
+const CAMF={z:.9,fx:540,fy:1110,cx:540,cy:1140}, CAMS={z:1.5,fx:540,fy:1110,cx:540,cy:1120};
+function camWrap(c,inner){return `<defs><linearGradient id="fdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".07" stop-color="#fff" stop-opacity="1"/><stop offset=".93" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <mask id="cw" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect x="0" y="645" width="1080" height="1065" fill="url(#fdg)"/></mask></defs><g mask="url(#cw)"><g transform="translate(${c.cx},${c.cy}) scale(${c.z}) translate(${-c.fx},${-c.fy})">${inner}</g></g>`;}
+const Mp=(c,p)=>[c.cx+(p[0]-c.fx)*c.z, c.cy+(p[1]-c.fy)*c.z];
+const camL=(a,b,p)=>({z:lerp(a.z,b.z,p),fx:lerp(a.fx,b.fx,p),fy:lerp(a.fy,b.fy,p),cx:lerp(a.cx,b.cx,p),cy:lerp(a.cy,b.cy,p)});
+function viewTag(a,txt='Long bone · cut-open view'){return pill(540,1665,txt,a,{bg:WHITE,fg:NAVY,size:24,w:700});}
+function badge(x,y,kind,a,r=58){ if(a<=0)return ''; const col=kind==='x'?CORAL:GREEN, s=lerp(.6,1,eout(a));
+  const ic=kind==='x'?`<path d="M-22 -22 L22 22 M22 -22 L-22 22" stroke="${WHITE}" stroke-width="13" stroke-linecap="round"/>`:`<path d="M-28 0 L-9 20 L28 -18" stroke="${WHITE}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<g opacity="${clamp(a)}" transform="translate(${x},${y}) scale(${s*r/58})"><circle r="58" fill="${col}" stroke="${WHITE}" stroke-width="8"/>${ic}</g>`;}
+// 4-step healing strip
+function steps(active,a){ if(a<=0)return ''; const L=['Clot','Soft callus','Hard callus','Remodelling'];
+  let o=`<g opacity="${a}"><rect x="60" y="1540" width="960" height="84" rx="42" fill="${WHITE}" opacity=".95"/>`;
+  L.forEach((s,i)=>{const x0=80+i*232, on=i===active, done=i<active, col=on?NAVY:done?SKYD:SKYL;
+    o+=`<circle cx="${x0+28}" cy="1582" r="22" fill="${col}"/><text x="${x0+28}" y="1591" text-anchor="middle" font-family="Mont" font-weight="900" font-size="24" fill="${WHITE}">${i+1}</text>
+     <text x="${x0+58}" y="1590" font-family="Mont" font-weight="${on?900:700}" font-size="${on?23:21}" fill="${on?NAVY:'#6C84A0'}">${s}</text>`;});
+  return o+'</g>';}
+// ---------- scenes ----------
+function sceneHook(t){
+  let o=bg(); const c=CL(0);
+  o+=pill(540,600,'HOW DOES A BONE HEAL?',P(t,0.2,0.7),{bg:NAVY,size:42,w:900});
+  const br=P(t,0.5,0.9), heal=P(t,c[1],c[2]+0.6);
+  o+=camWrap(CAMF,bone({gap:lerp(0,22,br),crack:P(t,0.4,0.6),soft:P(t,c[1],c[1]+0.4),hard:P(t,c[1]+0.4,c[1]+0.9),rem:P(t,c[2]-0.2,c[2]+0.7),t}));
+  if(br>0&&br<1) o+=`<circle cx="540" cy="1130" r="${lerp(40,260,br)}" fill="none" stroke="${CORAL}" stroke-width="10" opacity="${1-br}"/>`;
+  o+=pill(800,1130,'Fracture',P(t,0.6,1.0)*(1-heal),{bg:CORAL,size:32,w:900});
+  o+=badge(800,1130,'ok',P(t,c[2]+0.2,c[2]+0.7),52);
+  o+=pill(540,1600,'NO SCAR · NEW BONE',P(t,c[2]+0.2,c[2]+0.7),{bg:GREEN,size:36,w:900});
+  return o;
+}
+function sceneRegen(t){
+  let o=bg(); const s=ST[1], c=CL(1);
+  o+=pill(540,600,'BONE REGENERATES',P(t,s-0.3,s+0.3),{bg:NAVY,size:42,w:900});
+  const r=P(t,s+0.2,c[1]+1.2);
+  o+=camWrap(CAMF,bone({gap:22,hard:1,soft:1,rem:r,t}));
+  o+=pill(540,1520,'heals with the same tissue: bone',P(t,c[1],c[1]+0.5),{bg:GREEN,size:32,w:800});
+  o+=pill(540,1600,'not scar tissue',P(t,c[1]+0.4,c[1]+0.9),{bg:WHITE,fg:NAVY,size:28,w:800});
+  o+=viewTag(P(t,s,s+0.5));
+  o+=refText('Schmidt-Bleek et al., Tissue Eng Part B 2015',P(t,s,s+0.5));
+  return o;
+}
+function stageCam(t,s){return camL(CAMF,CAMS,P(t,s-0.2,s+0.8));}
+function sceneClot(t){
+  let o=bg(); const s=ST[2], c=CL(2), C=stageCam(t,s);
+  o+=pill(540,600,'STEP 1 · BLOOD CLOT',P(t,s-0.3,s+0.3),{bg:CLOT,size:40,w:900});
+  o+=camWrap(C,bone({gap:22,hema:P(t,c[1]-0.2,c[1]+0.8),t}));
+  const H=Mp(C,[690,1100]);
+  o+=callout(H[0]-40,H[1],820,860,'Haematoma',P(t,c[1]+0.3,c[1]+0.9),{bg:CLOT,size:30,w:900});
+  const F=Mp(C,[460,1080]);
+  o+=callout(F[0],F[1],240,860,'Fracture',P(t,s+0.2,s+0.8),{bg:NAVY,size:30,w:800});
+  o+=steps(0,P(t,s,s+0.5));
+  o+=viewTag(P(t,s,s+0.5));
+  o+=refText('Marsell & Einhorn, Injury 2011',P(t,s,s+0.5));
+  return o;
+}
+function sceneInflam(t){
+  let o=bg(); const s=ST[3], c=CL(3), C=CAMS;
+  o+=pill(540,600,'INFLAMMATION',P(t,s-0.3,s+0.3),{bg:CORAL,size:42,w:900});
+  o+=camWrap(C,bone({gap:22,hema:1,cells:P(t,s+0.2,c[1]+1.4),t}));
+  o+=pill(800,860,'an alarm signal',P(t,s+0.3,s+0.8),{bg:CORAL,size:28,w:800});
+  const R=Mp(C,[420,1050]);
+  o+=callout(R[0],R[1],250,860,'Repair cells',P(t,c[1],c[1]+0.6),{bg:SKYD,size:30,w:900});
+  o+=steps(0,1);
+  o+=viewTag(1);
+  o+=refText('Claes et al., Nat Rev Rheumatol 2012',P(t,s,s+0.5));
+  return o;
+}
+function sceneSoft(t){
+  let o=bg(); const s=ST[4], c=CL(4), C=CAMS;
+  o+=pill(540,600,'STEP 2 · SOFT CALLUS',P(t,s-0.3,s+0.3),{bg:CARTD,size:40,w:900});
+  o+=camWrap(C,bone({gap:22,hema:1,cells:1,soft:P(t,s+0.3,c[1]+0.8),t}));
+  const S=Mp(C,[360,1110]);
+  o+=callout(S[0],S[1],250,860,'Cartilage bridge',P(t,c[0]+1.0,c[0]+1.6),{bg:CARTD,size:30,w:900});
+  o+=steps(1,1);
+  o+=viewTag(1);
+  o+=refText('Marsell & Einhorn, Injury 2011',P(t,s,s+0.5));
+  return o;
+}
+function sceneHard(t){
+  let o=bg(); const s=ST[5], c=CL(5), C=CAMS;
+  o+=pill(540,600,'STEP 3 · HARD CALLUS',P(t,s-0.3,s+0.3),{bg:NAVY,size:40,w:900});
+  o+=camWrap(C,bone({gap:22,soft:1,hema:1,hard:P(t,s+0.2,c[1]+0.9),t}));
+  const S=Mp(C,[720,1120]);
+  o+=callout(S[0],S[1],800,860,'New bone',P(t,c[1],c[1]+0.6),{bg:NAVY,size:30,w:900});
+  o+=steps(2,1);
+  o+=viewTag(1);
+  o+=refText('Marsell & Einhorn, Injury 2011',P(t,s,s+0.5));
+  return o;
+}
+function sceneRemodel(t){
+  let o=bg(); const s=ST[6], c=CL(6), C=camL(CAMS,CAMF,P(t,c[1],c[2]+1.0));
+  o+=pill(540,600,'STEP 4 · REMODELLING',P(t,s-0.3,s+0.3),{bg:GREEN,size:40,w:900});
+  o+=camWrap(C,bone({gap:22,soft:1,hema:1,hard:1,rem:P(t,c[1],c[2]+1.4),t}));
+  o+=pill(800,860,'a slow process',P(t,c[1]+0.3,c[1]+0.8),{bg:WHITE,fg:NAVY,size:26,w:800});
+  o+=pill(540,1460,'close to its original shape',P(t,c[2],c[2]+0.5),{bg:GREEN,size:30,w:800});
+  o+=steps(3,1);
+  o+=viewTag(1);
+  o+=refText('Claes et al., Nat Rev Rheumatol 2012 · Einhorn & Gerstenfeld 2015',P(t,s,s+0.5));
+  return o;
+}
+function sceneCast(t){
+  let o=bg(); const s=ST[7], c=CL(7), C=CAMF;
+  o+=pill(540,600,'BONE NEEDS',P(t,s-0.3,s+0.3),{bg:NAVY,size:42,w:900});
+  const castA=P(t,c[2]+0.3,c[2]+0.8)*(1-P(t,c[4],c[4]+0.4)), plA=P(t,c[4],c[4]+0.5);
+  const wob=P(t,s+0.2,s+0.5)*(1-P(t,c[2],c[2]+0.4));
+  o+=camWrap(C,bone({gap:22,vessels:P(t,c[1],c[1]+0.5),wob,cast:castA,plate:plA,t}));
+  o+=pill(230,800,'1 · Stability',P(t,s+0.2,s+0.7),{bg:NAVY,size:30,w:900});
+  o+=badge(230,900,'x',wob,40);
+  o+=pill(850,800,'2 · Blood supply',P(t,c[1],c[1]+0.5),{bg:CORAL,size:30,w:900});
+  o+=pill(230,1300,'Cast',castA,{bg:SKYD,size:32,w:900});
+  o+=pill(860,1300,'or surgery',plA,{bg:NAVY,size:32,w:900});
+  o+=badge(230,1400,'ok',castA,40);
+  o+=badge(860,1400,'ok',plA,40);
+  o+=pill(540,1600,'too much movement slows healing',P(t,c[2]+0.2,c[2]+0.7),{bg:WHITE,fg:NAVY,size:28,w:800});
+  o+=refText('Claes et al., Nat Rev Rheumatol 2012',P(t,s,s+0.5));
+  return o;
+}
+function miniBone(x,y,ok,a){ if(a<=0)return ''; const col=ok?BONE:BONE;
+  return `<g opacity="${a}" transform="translate(${x},${y})"><path d="M-30 -110 C-30 -128 30 -128 30 -110 C30 -96 16 -90 14 -80 L14 80 C16 90 30 96 30 110 C30 128 -30 128 -30 110 C-30 96 -16 90 -14 80 L-14 -80 C-16 -90 -30 -96 -30 -110 Z" fill="${col}" stroke="${NAVY}" stroke-width="5"/>
+   ${ok?`<path d="M-14 4 L14 -4" stroke="${GREEN}" stroke-width="6" opacity=".9"/>`:`<path d="M-22 -6 L22 -14 M-22 10 L22 2" stroke="${CORAL}" stroke-width="7"/>`}</g>`;}
+function sceneNotAll(t){
+  let o=bg(); const s=ST[8], c=CL(8), a=P(t,s-0.3,s+0.3);
+  o+=pill(540,600,'NOT EVERY FRACTURE',a,{bg:NAVY,size:42,w:900});
+  o+=`<g opacity="${a}"><rect x="90" y="690" width="900" height="760" rx="44" fill="${WHITE}"/></g>`;
+  for(let k=0;k<10;k++){const x=210+(k%5)*165, y=k<5?870:1250, bad=k===7&&t>c[1];
+    o+=miniBone(x,y,!bad,P(t,s+k*0.06,s+0.3+k*0.06));
+    if(bad) o+=`<circle cx="${x}" cy="${y}" r="80" fill="none" stroke="${CORAL}" stroke-width="8" opacity="${P(t,c[1],c[1]+0.4)}"/>`;}
+  o+=pill(540,1530,'about 1 in 10',P(t,c[1],c[1]+0.5),{bg:CORAL,size:40,w:900});
+  o+=pill(540,1615,'does not heal normally',P(t,c[1]+0.3,c[1]+0.8),{bg:WHITE,fg:NAVY,size:28,w:800});
+  o+=refText('Einhorn & Gerstenfeld, Nat Rev Rheumatol 2015',a);
+  return o;
+}
+function cigarette(x,y,a,t){ if(a<=0)return '';
+  let o=`<g opacity="${a}" transform="translate(${x},${y}) rotate(-12)"><rect x="-260" y="-28" width="400" height="56" rx="10" fill="${CIG}" stroke="${NAVY}" stroke-width="5"/>
+   <rect x="-260" y="-28" width="120" height="56" rx="10" fill="${FILT}" stroke="${NAVY}" stroke-width="5"/><rect x="130" y="-28" width="30" height="56" rx="6" fill="#9AA3AD"/><rect x="152" y="-24" width="14" height="48" rx="6" fill="${CORAL}"/></g>`;
+  for(let i=0;i<3;i++){const ph=(t*0.6+i/3)%1; o+=`<path d="M${x+170} ${y-70-ph*120} q30 -30 0 -60 q-30 -30 0 -60" stroke="#9AA3AD" stroke-width="10" fill="none" stroke-linecap="round" opacity="${a*(1-ph)*0.7}"/>`;}
+  return o;}
+function statCard(x,y,big,small,col,a){ if(a<=0)return ''; const s=lerp(.9,1,eout(a));
+  return `<g opacity="${a}" transform="translate(${x},${y}) scale(${s})"><rect x="-200" y="-140" width="400" height="280" rx="36" fill="${WHITE}" stroke="${col}" stroke-width="7"/>
+   <text y="10" text-anchor="middle" font-family="Mont" font-weight="900" font-size="96" fill="${col}">${big}</text>
+   ${small.map((l,i)=>`<text y="${66+i*36}" text-anchor="middle" font-family="Mont" font-weight="700" font-size="28" fill="${NAVY}">${l}</text>`).join('')}</g>`;}
+function sceneSmoke(t){
+  let o=bg(); const s=ST[9], c=CL(9);
+  o+=pill(540,600,'SMOKING',P(t,s-0.3,s+0.3),{bg:CORAL,size:42,w:900});
+  o+=cigarette(520,900,P(t,s,s+0.5),t);
+  o+=statCard(300,1250,'×2',['risk of delayed','or failed healing'],CORAL,P(t,s+0.6,s+1.1));
+  o+=statCard(780,1250,'≈+4',['weeks longer','to heal'],NAVY,P(t,c[1],c[1]+0.5));
+  o+=pill(780,1420,'on average',P(t,c[1]+0.3,c[1]+0.7),{bg:WHITE,fg:NAVY,size:26,w:800});
+  o+=refText('Pearson et al., BMJ Open 2016',P(t,s,s+0.5));
+  return o;
+}
+function row(y,txt,ap,icon,col,h=160,size=42){ if(ap<=0)return ''; const s=lerp(.9,1,eout(ap));
+  const ic=icon==='x'?`<path d="M-18 -18 L18 18 M18 -18 L-18 18" stroke="${WHITE}" stroke-width="11" stroke-linecap="round"/>`:
+          icon==='ok'?`<path d="M-24 0 L-8 18 L24 -16" stroke="${WHITE}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:
+          icon==='dot'?`<circle r="16" fill="${WHITE}"/>`:icon==='warn'?`<path d="M0 -26 V6" stroke="${WHITE}" stroke-width="11" stroke-linecap="round"/><circle cy="22" r="7" fill="${WHITE}"/>`:`<path d="M-8 -24 H8 V-8 H24 V8 H8 V24 H-8 V8 H-24 V-8 H-8 Z" fill="${WHITE}"/>`;
+  const lines=Array.isArray(txt)?txt:[txt];
+  const tl=lines.map((l,i)=>`<text x="270" y="${y+size*0.36+(i-(lines.length-1)/2)*size*1.15}" font-family="Mont" font-weight="800" font-size="${size}" fill="${NAVY}">${l}</text>`).join('');
+  return `<g opacity="${clamp(ap)}" transform="translate(540,${y}) scale(${s}) translate(-540,${-y})"><rect x="90" y="${y-h/2}" width="900" height="${h}" rx="34" fill="${WHITE}"/>
+   <g transform="translate(185,${y})"><circle r="50" fill="${col}"/>${ic}</g>${tl}</g>`;}
+function sceneOther(t){
+  let o=bg(); const s=ST[10], c=CL(10);
+  o+=pill(540,600,'ALSO',P(t,s-0.3,s+0.3),{bg:NAVY,size:42,w:900});
+  o+=row(900,'Diabetes',P(t,s+0.1,s+0.5),'dot',SKYD,150,46);
+  o+=row(1090,['Open fractures','(skin broken over the fracture)'],P(t,s+0.9,s+1.3),'dot',SKYD,180,38);
+  o+=pill(540,1290,'may slow healing',P(t,c[1],c[1]+0.4),{bg:CORAL,size:34,w:900});
+  o+=refText('Tian et al., J Orthop Surg Res 2020 · Claes et al. 2012',P(t,s,s+0.5));
+  return o;
+}
+function sceneWarn(t){
+  let o=bg(); const s=ST[11], c=CL(11);
+  o+=pill(540,600,'SEE YOUR DOCTOR IF',P(t,s-0.3,s+0.3),{bg:CORAL,size:42,w:900});
+  o+=row(880,['Pain getting worse','→ see a doctor NOW'],P(t,s+0.3,s+0.7),'warn',CORAL,180,40);
+  o+=row(1090,['Still moving or painful','after the expected time'],P(t,c[1],c[1]+0.4),'warn',CORAL,180,40);
+  o+=refText('Goodman et al., Front Bioeng Biotechnol 2020',P(t,s,s+0.5));
+  return o;
+}
+function sceneLesson(t){
+  let o=bg(); const s=ST[12], c=CL(12), a=P(t,s-0.3,s+0.3);
+  o+=pill(540,640,'THE LESSON',a,{bg:NAVY,size:42,w:900});
+  o+=row(870,["Follow your","doctor's advice"],P(t,s,s+0.4),'plus',GREEN,180,42);
+  o+=row(1090,['Smoker?','Now is the best time to stop'],P(t,c[1],c[1]+0.4),'ok',SKYD,180,38);
+  o+=refText('Pearson et al., BMJ Open 2016',a);
+  return o;
+}
+function heart(c){return `<path d="M0 30 C-60 -10 -45 -60 -12 -50 C-4 -47 0 -40 0 -36 C0 -40 4 -47 12 -50 C45 -60 60 -10 0 30 Z" fill="${c}" transform="translate(0,6) scale(1.15)"/>`;}
+function person(c){return `<circle cx="-8" cy="-22" r="20" fill="${c}"/><path d="M-44 34 C-44 4 -26 -4 -8 -4 C10 -4 28 4 28 34 Z" fill="${c}"/><path d="M38 -16 V16 M22 0 H54" stroke="${c}" stroke-width="10" stroke-linecap="round"/>`;}
+function share(c){return `<path d="M-40 34 C-40 -6 -6 -18 18 -18 L18 -42 L56 -4 L18 34 L18 10 C-6 10 -26 16 -40 34 Z" fill="${c}" transform="translate(-6,4)"/>`;}
+function sceneCTA(t){
+  const s0=ST[13], cl=TL.segs[13].clauses.map(c=>c.start);
+  let o=bg();
+  const a=P(t,s0-0.2,s0+0.4);
+  o+=`<g opacity="${a}"><text x="540" y="760" text-anchor="middle" font-family="Mont" font-weight="800" font-size="110" letter-spacing="2"><tspan fill="${NAVY}">ortho</tspan><tspan fill="${SKYD}">jets</tspan></text>
+     <text x="540" y="830" text-anchor="middle" font-family="Mont" font-weight="600" font-size="38" fill="${NAVY}" opacity=".8">Ortho pearls at jet speed</text></g>`;
+  const items=[[heart,'LIKE',CORAL,cl[1]],[person,'FOLLOW',SKYD,cl[2]],[share,'SHARE',NAVY,cl[3]]];
+  items.forEach(([f,lab,col,ts],i)=>{const p=P(t,ts,ts+0.45); if(p<=0)return; const x=220+i*320,y=1150;
+    const bump=1+0.12*Math.sin(clamp((t-ts)/0.6)*Math.PI);
+    o+=`<g opacity="${p}" transform="translate(${x},${y}) scale(${lerp(.6,1,eout(p))*bump})"><circle r="110" fill="${WHITE}"/><circle r="110" fill="none" stroke="${col}" stroke-width="8"/>${f(col)}</g>`;
+    o+=pill(x,y+175,lab,p,{bg:col,size:34,w:800});});
+  return o;
+}
+// ---------- captions ----------
+let WORDS=null;
+function buildWords(){
+  WORDS=[];
+  for(const s of TL.segs) for(const c of s.clauses){
+    const clean=c.text.replace(/[ً-ْٰـ]/g,'').replace(/[؟?.!:،,]/g,'').trim();
+    const ws=clean.split(/\s+/).filter(Boolean).reduce((r,w)=>{if(r.length&&r[r.length-1]==='لا')r[r.length-1]+=' '+w;else r.push(w);return r;},[]);
+    const wt=ws.map(w=>w.length+1.6), tot=wt.reduce((a,b)=>a+b,0);
+    let t0=c.start+0.05; const dur=c.end-c.start-0.05;
+    ws.forEach((w,i)=>{const d=dur*wt[i]/tot; WORDS.push({w,a:t0,b:t0+d}); t0+=d;});
+  }
+}
+function caption(t){
+  if(!WORDS)buildWords();
+  let cur=null; for(const w of WORDS){ if(t>=w.a && t<w.b+0.25){cur=w;} }
+  if(!cur) return '';
+  const p=eout((t-cur.a)/0.12), s=lerp(0.8,1,p);
+  return `<g transform="translate(540,445) scale(${s})" opacity="${clamp(p*1.5)}"><text x="0" y="0" text-anchor="middle" direction="rtl" font-family="Cairo" font-weight="900" font-size="104"
+     fill="${WHITE}" stroke="${NAVY}" stroke-width="14" stroke-linejoin="round" paint-order="stroke">${cur.w}</text></g>`;
+}
+
+// ---------- master ----------
+let SC=[], OB=[];
+function buildSC(){
+  ST=TL.segs.map(s=>s.start);
+  OB=ST.concat([TL.segs[TL.segs.length-1].end,TL.total]);
+  SC=[[0,ST[1],sceneHook],[ST[1],ST[2],sceneRegen],[ST[2],ST[3],sceneClot],[ST[3],ST[4],sceneInflam],[ST[4],ST[5],sceneSoft],[ST[5],ST[6],sceneHard],[ST[6],ST[7],sceneRemodel],[ST[7],ST[8],sceneCast],[ST[8],ST[9],sceneNotAll],[ST[9],ST[10],sceneSmoke],[ST[10],ST[11],sceneOther],[ST[11],ST[12],sceneWarn],[ST[12],ST[13],sceneLesson],[ST[13],999,sceneCTA]];
+}
+function render(tr){
+  const t=warp(tr);
+  const F=0.35;
+  let idx=0; for(let i=0;i<SC.length;i++){ if(t>=SC[i][0]-F) idx=i; }
+  const cur=SC[idx], prev=idx>0?SC[idx-1]:null;
+  let out='';
+  const fa=clamp((t-(cur[0]-F))/(2*F));
+  if(prev && fa<1){ out+=prev[2](t)+`<g opacity="${fa}">${cur[2](t)}</g>`; } else out+=cur[2](t);
+  out+=watermark()+caption(tr);
+  document.getElementById('v').innerHTML=out;
+}
+function warp(t){ if(!TL)return t; const NB=TL.segs.map(s=>s.start).concat([TL.segs[TL.segs.length-1].end,TL.total]);
+  if(t<=NB[0]) return t*OB[0]/NB[0];
+  for(let i=0;i<NB.length-1;i++){ if(t<NB[i+1]) return OB[i]+(t-NB[i])*(OB[i+1]-OB[i])/(NB[i+1]-NB[i]); }
+  return OB[OB.length-1]+(t-NB[NB.length-1]); }
+window.render=render;
+window.setTL=x=>{TL=x;WORDS=null;buildSC();};
+</script></body></html>
