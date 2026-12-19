@@ -2131,10 +2131,53 @@
   {
    "n": 51,
    "slug": "ep51_galeazzi",
-   "title": "Distal radius shaft fracture: is the DRUJ out? Galeazzi",
-   "status": "todo",
+   "title": "Radial shaft fracture near the wrist: is the DRUJ out too? Galeazzi (7.5 cm rule)",
+   "status": "published",
    "source_hint": "Rettig ME, Raskin KB. J Hand Surg Am 2001 (Galeazzi, fracture within 7.5 cm of the joint and DRUJ instability)",
-   "series": "dontmiss"
+   "series": "dontmiss",
+   "part": "13",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "published": "scheduled 2026-12-21 10:00 Africa/Tripoli (Monday; TikTok + Instagram; Sun Dec 20 taken by EP42)",
+   "release": "media branch: ep51_galeazzi.mp4",
+   "metricool": {
+    "id": 476107983,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=4807370336757303029"
+   },
+   "metricool_month_count": "15 of 20 (December 2026)",
+   "cover_ms": "2400",
+   "music": "track01_the-mountain-study-music.mp3 (from music/vault; private repo not reachable)",
+   "source": "Rettig ME, Raskin KB. J Hand Surg Am 2001;26(2):228-35; Korompilias AV et al. J Hand Surg Am 2011;36(5):847-52; Tsismenakis T, Tornetta P. Injury 2016;47(7):1472-7; Ding BTK et al. J Hand Surg Eur Vol 2018;43(7):732-8; Ring D et al. J Hand Surg Am 2006;31(1):17-21; Moore TM et al. JBJS Am 1985;67(7):1015-21; Garg R, Mudgal C. Hand Clin 2020;36(4):455-62",
+   "pmids": [
+    "11279568",
+    "21435802",
+    "27138839",
+    "29466912",
+    "16443098",
+    "4030820",
+    "33040957"
+   ],
+   "dois": [
+    "10.1053/jhsu.2001.21523",
+    "10.1016/j.jhsa.2010.12.020",
+    "10.1016/j.injury.2016.04.003",
+    "10.1177/1753193418756591",
+    "10.1016/j.jhsa.2005.09.003",
+    "10.1016/j.hcl.2020.07.006"
+   ],
+   "checks": "design review: round 1 FAIL (safe zone s5/s6, pointer targets s4, pill overlap s3, green on 'radius short', plated forearm), round 2 one FAIL (label over plate), round 3 all 8 stills PASS; independent PubMed fact check 11/11 PASS (wording 'stress it' per abstract); body ebur128 10-40 s -33.1 LUFS, 63.1 s",
+   "carousel": {
+    "headline": "DRUJ OUT?",
+    "sub": "Radial shaft fracture near the wrist",
+    "points": [
+     "Within 7.5 cm of the joint: 12 of 22 DRUJ unstable (55%)",
+     "Beyond 7.5 cm: 1 of 18 (6%)",
+     "X-ray red flags only moderately accurate: test the DRUJ after plating"
+    ],
+    "ref": "Rettig & Raskin, J Hand Surg Am 2001"
+   }
   },
   {
    "n": 34,
