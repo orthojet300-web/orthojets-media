@@ -2183,9 +2183,49 @@
    "n": 34,
    "slug": "ep34_sins",
    "title": "SINS: spinal instability neoplastic score, when to call the spine surgeon",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Fisher CG et al. Spine 2010; Fourney DR et al. J Clin Oncol 2011",
-   "series": "rules"
+   "series": "rules",
+   "part": "11",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "published": "scheduled 2026-12-22 10:00 Africa/Tripoli (Tuesday; TikTok + Instagram; Mon Dec 21 taken by EP51)",
+   "release": "media branch: ep34_sins.mp4",
+   "metricool": {
+    "id": 477264758,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=8506118971758691688"
+   },
+   "metricool_month_count": "16 of 20 (December 2026)",
+   "cover_ms": "2400",
+   "music": "user_track2_calm_tiktok.mp3 (from music/vault; private repo not reachable)",
+   "source": "Fisher CG et al. Spine 2010;35(22):E1221-9; Fourney DR et al. J Clin Oncol 2011;29(22):3072-7; Fisher CG et al. AJR 2014;203(4):869-74; Fisher CG et al. Radiat Oncol 2014;9:69; Ivanishvili Z, Fourney DR. Global Spine J 2014;4(2):129-36",
+   "pmids": [
+    "20562730",
+    "21709187",
+    "25247954",
+    "24594004",
+    "25054100"
+   ],
+   "dois": [
+    "10.1097/BRS.0b013e3181e16ae2",
+    "10.1200/JCO.2010.34.3897",
+    "10.2214/AJR.13.12269",
+    "10.1186/1748-717X-9-69",
+    "10.1055/s-0034-1375560"
+   ],
+   "checks": "design review: round 1 FAILs (sacrum over footer, close-up stair-stepping/markers/lytic not visible, chips over card borders, title/subtitle past x 960, coral pill for neutral info, incomplete range/ref) fixed -> round 2 all 8 stills PASS; independent PubMed fact check 17/17 PASS (wording 'assess them separately' adopted); body ebur128 10-40 s -32.5 LUFS, 62.3 s",
+   "carousel": {
+    "headline": "SINS 7+",
+    "sub": "Spine metastasis: call the spine surgeon",
+    "points": [
+     "6 items, 0-18: 0-6 stable, 7-12 potentially unstable, 13-18 unstable",
+     "7 or more: surgical consultation recommended",
+     "Sensitivity 95.7%, specificity 79.5% (30 tumour cases)"
+    ],
+    "ref": "Fisher et al., Spine 2010; Fourney et al., J Clin Oncol 2011"
+   }
   },
   {
    "n": 52,
