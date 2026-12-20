@@ -2260,20 +2260,20 @@
    "series": "classified"
   },
   {
-   "n": 47,
-   "slug": "ep47_monteggia",
-   "title": "Ulna fracture in a child: check the radial head (Monteggia and the radiocapitellar line)",
-   "status": "todo",
-   "source_hint": "Bado JL. Clin Orthop 1967; Ring D et al. J Bone Joint Surg Am 1998 (Monteggia fractures)",
-   "series": "dontmiss"
-  },
-  {
    "n": 53,
    "slug": "ep53_humeral_shaft",
    "title": "Humeral shaft fracture: brace or fix? FISH trial",
    "status": "todo",
    "source_hint": "Ramo L et al. JAMA 2020 (FISH RCT, surgery vs functional bracing); Sarmiento A et al. J Bone Joint Surg Am 2000",
    "series": "classified"
+  },
+  {
+   "n": 47,
+   "slug": "ep47_monteggia",
+   "title": "Ulna fracture in a child: check the radial head (Monteggia and the radiocapitellar line)",
+   "status": "todo",
+   "source_hint": "Bado JL. Clin Orthop 1967; Ring D et al. J Bone Joint Surg Am 1998 (Monteggia fractures)",
+   "series": "dontmiss"
   },
   {
    "n": 55,

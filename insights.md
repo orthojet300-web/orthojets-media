@@ -1,86 +1,83 @@
 # Orthojets — performance insights
 
 Updated weekly (Sunday) by the "Orthojets weekly report" scheduled task, from Metricool analytics.
-The episode autopilot reads this before choosing topics. **Last update: 2026-12-13 (week 8, Dec 6 – 12).**
+The episode autopilot reads this before choosing topics. **Last update: 2026-12-20 (week 9, Dec 13 – 19).**
 Platforms: TikTok @ortho_jet + Instagram @orthojets only (YouTube dropped 2026-11-01, not analysed).
 
-## Headline of week 8: Instagram recovering across the board, TikTok still flat
-- **Instagram: all 5 reels 473–1,273 views (median ~1,000; week 7 median ~350).** Week reel views 4,297 (week 7 ≈ 2,500).
-  IG account views Dec 6–12 ≈ 4,590 (week 7 ≈ 2,580). Followers **397 → 448 (+51, best since week 5)**, 0 lost.
-- **TikTok still ~90–120 per video** (88–117 this week, 532 total) since Nov 19. Occult hip grew to 172. Metricool still
-  gives no For You / search share, full-watch rate, avg watch time, saves or country data for TikTok. Followers 61 → 66.
-- Arabic series (عظامك ببساطة, hand-posted, AR07 on Sat Dec 12) and the Sunday carousels do not show up in Metricool
-  TikTok/IG post data, so they cannot be compared here.
+## Headline of week 9: Instagram dropped back, TikTok still flat; the binary-decision hook won again
+- **Instagram reels 171–822 views (median 226; week 8 median ~1,000).** Week reel views 1,674 (week 8 4,297). IG account
+  views Dec 13–19 ≈ 1,940 (week 8 ≈ 4,590). Followers **448 → 468 (+20**, week 8 +51), 1 lost.
+  Avg watch held up or improved (Hb 8.8 s, 5th MT 10.4 s), so the drop is reach/distribution (pre-holiday week, two hip
+  "score/threshold" topics in a row), not people leaving early. Reels 3–7 days old: Dec 16–17 may still grow.
+- **TikTok 103–125 per video (585 this week)**, flat since Nov 19. Followers 66 → 70. Metricool still gives no For You /
+  search share, full-watch rate, avg watch time, impression sources or country data for TikTok.
+- EP42 clavicle (Dec 20 10:00) not yet in the data. Arabic series (hand-posted, AR08 Dec 19) and the Sunday carousels do not
+  appear in Metricool TikTok/IG post data (IG feed-post metrics empty), so they cannot be compared.
 
-## Data (all-time, per video; Metricool, 2026-12-13)
-| Ep | Topic (series) | TikTok views / likes / shares | IG reel views / reach / likes / saves / shares / avg watch |
+## Data (all-time, per video; Metricool, 2026-12-20)
+| Ep | Topic (series) | TikTok views / likes | IG reel views / reach / likes / saves / shares / avg watch |
 |---|---|---|---|
-| 18 | Lisfranc "X-ray looks normal" (dontmiss) | 382 / 8 / 3 | 3,621 / 3,147 / 86 / 86 / 32 / 12.0 s |
-| 21 | **Weber "fix or cast?" (classified)** | 357 / 8 / 1 | **5,214 / 4,551 / 83 / 76 / 31 / 11.6 s** (best ever) |
-| 15 / 11 / 30 / 24 | Schatzker / Klein's line / Amsterdam / Neer | 369 / 488 / 411 / 108 | 1,967 / 2,096 / 1,684 / 1,881 |
-| 35 | Hip fracture 48 h "operate or wait?" (numbers) | 124 / 6 / 1 | 1,208 / 1,054 / 6 / 15 / 4 / 7.7 s |
-| 25 / 37 | DDH newborn (dontmiss) / occult hip (dontmiss) | 95 / 172 | 249 (3.9 s) / 280 (5.3 s) |
-| 44 | Low-risk ankle rule in children (rules), Dec 6 | 117 / 8 / 0 | 473 / 418 / 6 / 3 / 1 / 4.8 s — **weakest of week 8** |
-| 41 | Open fracture "antibiotics within 1 h? 66 min" (numbers), Dec 7 | 104 / 2 / 1 | 1,051 / 890 / 14 / 11 / 5 / 6.5 s |
-| 39 | **Scaphoid waist "cast or screw? 2 mm decides" (classified), Dec 8** | 108 / 5 / 1 | **1,273 / 1,145 / 14 / 13 / 4 / 7.6 s — best of week 8** |
-| 40 | Maisonneuve "no fibula fracture: just a sprain?" (dontmiss), Dec 9 | 88 / 7 / 1 | 504 / 444 / 5 / 4 / **18** / 5.8 s |
-| 38 | Pittsburgh knee "X-ray or not?" (rules), Dec 10 | 115 / 4 / 0 | 996 / 901 / 10 / 12 / 0 / 5.4 s (3 days) |
+| 21 / 18 | Weber "fix or cast?" (classified) / Lisfranc (dontmiss) | 357 / 382 | 5,214 / 3,621 — still the two best ever |
+| 24 / 30 / 39 / 35 / 41 / 38 | Neer / Amsterdam / scaphoid "cast or screw?" / hip 48 h / open fracture 1 h / Pittsburgh | ~105–410 | 1,881 / 1,684 / 1,297 / 1,212 / 1,071 / 1,016 |
+| 23 | Cobb 30° age 12 "brace or watch?" (numbers), Dec 13 | 103 / 5 | 183 / 151 / 3 / 2 / 0 / 4.7 s |
+| 45 | **5th metatarsal base "wrap or screw?" (classified), Dec 14** | **125** / 6 | **822 / 697 / 9 / 8 / 0 / 10.4 s — best of week 9** |
+| 43 | Perilunate "sprain or perilunate?" (dontmiss), Dec 15 | 115 / 6 | 226 / 169 / 3 / 1 / 5 / 6.4 s |
+| 49 | Nottingham hip score "high risk before theatre?" (rules), Dec 16 | 119 / 2 | 171 / 136 / 1 / 2 / 0 / 4.1 s — **weakest of week 9** |
+| 46 | Hip Hb 9 "transfuse or wait?" (numbers), Dec 17 | 123 / 4 | 272 / 236 / 1 / 4 / 1 / 8.8 s |
 
-- **Totals all-time:** TikTok **7,955 views (+603 this week, was +649)**. Instagram reels **29,508 views (+4,516, was
-  +2,523)**, 399 likes, 414 saves, 138 shares.
-- Comments stay ~0–1 per video on both platforms.
+- **Totals all-time:** TikTok **8,596 views (+641)**, 320 likes. Instagram reels **31,381 views (+1,873)**, 417 likes,
+  433 saves, 145 shares, 40 comments. Comments stay ~0–1 per video.
 
 ## What works / what doesn't
-- **Best format (6 hits now): a common adult patient + a binary management decision in line 1.** Weber "fix or cast?" 5,214,
-  Lisfranc 3,615, Neer 1,881, scaphoid "cast or screw?" 1,273, hip fracture "operate or wait?" 1,208, open fracture
-  "antibiotics within 1 h?" 1,051. Saves ≈ 1–2.4% of views on the hits; avg watch ≥ 6.5 s.
-- **A concrete number in the hook helps** ("2 mm decides", "the 66-minute number", "48 hours").
-- Adult clinical rules can work (Pittsburgh knee 996 in 3 days, Amsterdam 1,684). The same rule for children did not
-  (low-risk ankle rule 473, 4.8 s).
-- **Paediatric / neonatal and niche topics underperform** with this clinician audience (ankle rule children 473, DDH 249,
-  Vancouver, knee ABI, posterior shoulder). Avg watch under ~5 s = the hook did not hold.
-- Maisonneuve: modest views but 18 shares (most since Lisfranc): "looks like a sprain" topics get forwarded.
+- **Best format (7 hits): a common adult injury + a binary treatment decision in line 1** ("fix or cast?", "cast or
+  screw?", "wrap or screw?", "operate or wait?"). Weber 5,214, Lisfranc 3,621, Neer 1,881, scaphoid 1,297, hip 48 h 1,212,
+  open fracture 1,071, 5th MT 822 (in a weak week). Saves 1–2.4% of views on hits; avg watch at least 6.5 s.
+- **A concrete number in the hook helps** ("2 mm decides", "66 minutes", "48 hours").
+- **Scores / risk stratification with no decision for the viewer underperform** (Nottingham 171, 4.1 s; Mirels, MESS).
+  Frame a score as a decision ("SINS 7: call the spine surgeon?").
+- **Paediatric and niche topics underperform** with this clinician audience (Cobb 183, child ankle rule 476, DDH 251).
+- Don't-miss "looks like a sprain / almost normal X-ray" topics get shares (Maisonneuve 18, perilunate 5) even when views
+  are modest.
+- Avoid two topics on the same region back to back (Nottingham + hip Hb, Dec 16–17, both under 300).
 - TikTok is ~90–170 per video whatever the topic: topic choice cannot fix it.
-- Music and visual theme: still no visible effect (calm95 loop, calm_tiktok, mountain, leberch all appear in hits and
-  misses). Keep rotation.
+- Music and visual theme: no visible effect (calm95 loop on the best of week 9, calm_tiktok on the weakest; leberch, mountain
+  in both hits and misses). Keep rotation.
 
 ## Guidance for the next episodes
-- Line 1 (= caption line 1 + TikTok title + hook card): common adult patient + a binary decision + one number if possible
-  ("Scaphoid waist: cast or screw? 2 mm decides"). Name the classification after that.
-- Prefer the commonest ED / fracture-clinic problems (hip, wrist, ankle, shoulder, clavicle, elbow, foot), adults/older
-  adults; lead with RCT or large-cohort numbers; 2–3 hard cut-offs on the image; end "Save it & share it with a colleague".
-- First 1–2 s: movement + the key image, no title card. First caption paragraph 1–2 short sentences.
-- Avoid children-only and niche topics while the audience is growing; if one is needed, frame it from the adult ED view.
-- **Queue reordered 2026-12-13 (rotation rules → numbers → classified → dontmiss kept, no topic removed):**
-  Nottingham hip score (rules; frame as "hip fracture: who is high risk before theatre?") → hip fracture Hb 9
-  "transfuse or wait?" (numbers) → clavicle "fix or sling?" (classified) → Galeazzi (dontmiss, adult) → SINS (rules) →
-  tourniquet time (numbers) → radial head "sling or fix?" (classified) → Chance/seatbelt sign (dontmiss) → olecranon 75+ →
-  Monteggia → humeral shaft → calcaneus → TLICS.
-- When topping up (fewer than 5 todo): adult "fix or cast?" Classified (tibial shaft, ankle bimalleolar in 70+, AC joint,
-  patella), "missed on X-ray" Don't Miss (scapholunate, tibial plateau on normal film, posterior hip dislocation fragment),
-  adult Clinical Rules (Wells for DVT after a lower-limb fracture, Canadian C-spine in the elderly), Numbers tied to a
-  common decision (VTE prophylaxis after hip fracture, weight-bearing after ankle ORIF).
+- Line 1 (= caption line 1 + TikTok title + hook card): common adult patient + a binary decision + one number if possible.
+  Name the classification/score after that.
+- Prefer the commonest ED / fracture-clinic problems (wrist, ankle, foot, elbow, shoulder, clavicle, hip), adults/older
+  adults; lead with RCT numbers; 2–3 hard cut-offs on the image; end "Save it & share it with a colleague".
+- First 1–2 s: movement + the key image, no title card. Rotate body regions between consecutive days.
+- Avoid children-only topics while the audience is growing; if one is needed (Monteggia), frame it from the adult ED view.
+- **Queue reordered 2026-12-20 (rotation kept, no topic removed):** tourniquet time (numbers; hook as a decision, e.g.
+  "Tourniquet at 2 hours: deflate or carry on?") → radial head "sling or fix?" (classified) → Chance/seatbelt sign
+  (dontmiss) → olecranon 75+ "fix or sling?" → humeral shaft "brace or fix? FISH" (moved ahead) → Monteggia (child) →
+  calcaneus "fix or not?" → TLICS.
+- Queue has no `rules` and only one `numbers` topic left: when topping up, add adult Clinical Rules (Wells for DVT after a
+  lower-limb fracture, Canadian C-spine in the elderly) and decision-linked Numbers (VTE prophylaxis after hip fracture,
+  weight-bearing after ankle ORIF), plus "fix or cast?" Classified (tibial shaft, bimalleolar ankle 70+, AC joint, patella)
+  and "missed on X-ray" Don't Miss (scapholunate, tibial plateau on a normal film).
 
-## Audience location (Instagram followers, 2026-12-13; TikTok country data still empty)
-- India 23.6%, Egypt 5.7%, Indonesia / Mexico / Pakistan 4.2% each, Germany / Turkey 4.0%, Italy / Malaysia / USA 3.2%,
-  Iraq / Saudi Arabia 3.0%, Iran 2.7%, Brazil 2.5%, Spain 2.2%, Algeria / Morocco / UK 1.7%; Libya 1.0%.
-  **Libya + North Africa + Middle East ≈ 28% (32% with Turkey), outside ≈ 68–72%.**
+## Audience location (Instagram followers, 2026-12-20; TikTok country data still empty)
+- India 23.6%, Egypt 5.5%, Pakistan / Turkey 4.3%, Germany / Indonesia / Mexico 4.1%, USA 3.3%, Iraq / Italy / Malaysia
+  3.1%, Saudi Arabia 2.9%, Iran 2.6%, Brazil 2.4%, Spain 2.2%, Algeria / Morocco / UK 1.7%; Libya 0.9%.
+  **Libya + North Africa + Middle East ≈ 28% (33% with Turkey), outside ≈ 67–72%.**
 
 ## Posting time (10:00 Africa/Tripoli)
-- Outside-MENA share above 40% for the 5th week → still recommended to the owner: **test 18:00 for one Sun–Thu week,
-  now Dec 20–24** (Dec 13–15 already scheduled at 10:00). **No test has run yet** (every English post so far at 10:00).
-  Not changed automatically.
-- Baseline to compare against (10:00): TikTok ~105 per video (Dec 6–10); IG median of the last 10 reels ≈ 490
-  (week 8 alone ≈ 1,000).
+- Outside-MENA share above 40% for the 6th week → still recommended: **test 18:00 for one Sun–Thu block, now the 5 posts
+  Dec 23 – 29** (Dec 20–22 were already scheduled at 10:00). **No test has run yet.** Not changed automatically; the episode
+  autopilot keeps 10:00 until the owner changes PIPELINE.md.
+- Baseline (10:00): TikTok ~115 per video (Dec 13–17); IG median of the last 10 reels ≈ 500 (week 9 alone 226).
 - Metricool curve: 18:00 = 95% of 10:00 on TikTok, 82% on IG (generic curve, not account-specific; unchanged).
-- Caveat: TikTok is flat since Nov 19, so judge the test mainly on Instagram views per reel after 3 days.
+- Judge the test on IG views per reel at day 3 vs the 10:00 reels of the previous 2 weeks; TikTok is flat anyway.
 
-## Saturday — final answer (8 weeks of data): **NO extra English Saturday post**
+## Saturday — final answer (9 weeks of data): **NO extra English Saturday post**
 - Metricool activity, Saturday vs Sun–Thu average: TikTok 71% (10:00 slot 72%), Instagram 59% (10:00 slot 66%): below
   the 80% bar (unchanged). Account-level audience-activity data is not available in Metricool.
-- Metricool Free plan = 20 posts/month: 11 of 20 used by Dec 15; 12 Sun–Thu slots remain in December (Dec 16–31), so
-  3 must go by hand.
-- Friday is the strongest day in the curve (TikTok 113%, IG 118%); Sunday the weakest (67% / 52%).
+- Metricool Free plan = 20 posts/month: 16 of 20 used for December (to Dec 22). 7 Sun–Thu slots remain (Dec 23, 24, 27–31):
+  4 via Metricool, 3 by hand.
+- Wednesday/Thursday are the strongest days in the curve (TikTok 122/120%, IG 122/120%); Sunday the weakest (67% / 52%).
 
 ## History
 - 2026-10-19: Metricool returned no TikTok data (brand connected 2026-10-19). No recommendations.
@@ -103,4 +100,8 @@ Platforms: TikTok @ortho_jet + Instagram @orthojets only (YouTube dropped 2026-1
   (all 5 reels 473–1,273). Best: scaphoid "cast or screw? 2 mm decides" (IG 1,273, 13 saves, 7.6 s). Weakest: paediatric
   low-risk ankle rule (IG 473, 4.8 s). TikTok still ~90–120. 68–72% outside MENA → 18:00 test re-proposed for Dec 20–24
   (not run). Saturday NO. Queue: rotation restored, Nottingham hip score + hip fracture Hb first; Monteggia/TLICS back.
+- 2026-12-20: week 9 — TikTok 8,596 (+641), IG reels 31,381 (+1,873), followers TK 70 / IG 468. IG fell back (reels
+  171–822, account views ~1,940 vs ~4,590). Best: 5th metatarsal "wrap or screw?" (IG 822, 10.4 s, best watch since Weber).
+  Weakest: Nottingham hip score (IG 171, 4.1 s); Cobb (paediatric) 183. 67–72% outside MENA → 18:00 test re-proposed for
+  Dec 23–29 (not run; Dec 20–22 already at 10:00). Saturday NO. Queue: humeral shaft "brace or fix?" ahead of Monteggia.
 
