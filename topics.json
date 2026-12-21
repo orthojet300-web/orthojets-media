@@ -2231,9 +2231,45 @@
    "n": 52,
    "slug": "ep52_tourniquet_time",
    "title": "Tourniquet time: how long is safe?",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Odinsson A, Finsen V. J Bone Joint Surg Br 2006 (tourniquet complications in Norway)",
-   "series": "numbers"
+   "series": "numbers",
+   "part": "12",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "published": "scheduled 2026-12-23 10:00 Africa/Tripoli (Wednesday; TikTok + Instagram; Tue Dec 22 taken by EP34)",
+   "release": "media branch: ep52_tourniquet_time.mp4",
+   "metricool": {
+    "id": 479015703,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=8425025588537803600"
+   },
+   "metricool_month_count": "17 of 20 (December 2026)",
+   "cover_ms": "2400",
+   "music": "track04_sigmamusicart-emotional-piano.mp3 (from music/vault; private repo not reachable)",
+   "source": "Odinsson A, Finsen V. J Bone Joint Surg Br 2006;88(8):1090-2; Sapega AA et al. J Bone Joint Surg Am 1985;67(2):303-14; Noordin S et al. J Bone Joint Surg Am 2009;91(12):2958-67",
+   "pmids": [
+    "16877612",
+    "3968122",
+    "19952261"
+   ],
+   "dois": [
+    "10.1302/0301-620X.88B8.17668",
+    null,
+    "10.2106/JBJS.I.00634"
+   ],
+   "checks": "design review: round 1 FAILs (lateral septum position, missing ADDUCTORS label, 'little damage' overstated) fixed -> round 2 all PASS; independent PubMed fact check: 15/16 PASS, 1 FAIL ('practice' -> 'opinion in a survey') fixed, wording hedged (canine model, association, survey opinion); body ebur128 10-40 s -33.1 LUFS",
+   "carousel": {
+    "headline": "2 HOURS",
+    "sub": "Tourniquet: deflate or carry on?",
+    "points": [
+     "Most surgeons set 2 h, re-apply after 15 min (63,484 ops)",
+     "26 possible complications: 1 in 2,442; 15 were nerve injuries",
+     "Canine model: 5-min breaks reduced muscle cell injury"
+    ],
+    "ref": "Odinsson & Finsen, J Bone Joint Surg Br 2006"
+   }
   },
   {
    "n": 48,
