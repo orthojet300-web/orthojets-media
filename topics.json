@@ -2309,10 +2309,36 @@
   {
    "n": 54,
    "slug": "ep54_chance_fracture",
-   "title": "Seatbelt sign after a crash: Chance fracture and the bowel",
-   "status": "todo",
+   "title": "Seatbelt sign after a crash: just a bruise? Chance fracture and the bowel",
+   "status": "published",
    "source_hint": "Anderson PA et al. J Orthop Trauma 1991 (flexion-distraction injuries, intra-abdominal injury)",
-   "series": "dontmiss"
+   "series": "dontmiss",
+   "part": "14",
+   "published": "scheduled 2026-12-27 10:00 Africa/Tripoli (Sunday; TikTok + Instagram; Dec 24 taken by EP48, Dec 25-26 off)",
+   "release": "media branch: ep54_chance_fracture.mp4",
+   "metricool": {
+    "id": 482816343,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=-4756955829864149214"
+   },
+   "music": "user_track2_calm_tiktok.mp3 (from music/vault; private repo not reachable)",
+   "pmids": [
+    "1861190",
+    "35830194",
+    "11476415",
+    "32826121",
+    "16305094",
+    "18878306"
+   ],
+   "carousel": {
+    "headline": "65%",
+    "sub": "Seatbelt sign: just a bruise?",
+    "points": [
+     "Chance fracture: 13 of 20 had life-threatening abdominal injury",
+     "Chance fracture: CT the abdomen; belt bowel injury: image the spine",
+     "Belt sign + free fluid on CT: OR 42.7 for hollow viscus injury"
+    ],
+    "ref": "Anderson et al., J Orthop Trauma 1991"
+   }
   },
   {
    "n": 50,
