@@ -1,0 +1,323 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;src:url(../../fonts/Cairo.ttf);font-weight:200 1000;}
+@font-face{font-family:Mont;src:url(../../fonts/Montserrat.ttf);font-weight:100 900;}
+html,body{margin:0;padding:0;background:#E3F0F8;}
+svg{display:block}
+</style></head>
+<body>
+<svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const NAVY="#223F61", SKY="#78AFD8", SKYD="#4E8BBF", SKYL="#CFE5F5", WHITE="#FFFFFF",
+ BONE="#F4EAD3", BONED="#E2CFA6", CANAL="#EFDDB8", CORAL="#EC7068", GREEN="#5FBF94", SKIN="#F3D2B8", PHY="#8FC0E6";
+let TL=null;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const eout=x=>{x=clamp(x);return 1-Math.pow(1-x,3);};
+const P=(t,a,b)=>ease((t-a)/(b-a));
+const lerp=(a,b,p)=>a+(b-a)*p;
+let ctx2=document.createElement('canvas').getContext('2d');
+function tw(s,size,w=700,fam='Mont'){ctx2.font=`${w} ${size}px ${fam}`;return ctx2.measureText(s).width;}
+
+// ---------- shared UI ----------
+function pill(x,y,text,o,{bg=NAVY,fg=WHITE,size=32,w=700,anchor='middle'}={}){
+  if(o<=0)return '';
+  const W=tw(text,size,w)+44,H=size+26;
+  let x0=anchor==='middle'?x-W/2:anchor==='start'?x:x-W;
+  const s=lerp(.85,1,eout(o));
+  return `<g opacity="${clamp(o)}" transform="translate(${x0+W/2},${y}) scale(${s}) translate(${-W/2},${-H/2})">
+   <rect width="${W}" height="${H}" rx="${H/2}" fill="${bg}"/>
+   <text x="${W/2}" y="${H/2+size*0.36}" text-anchor="middle" font-family="Mont" font-weight="${w}" font-size="${size}" fill="${fg}">${text}</text></g>`;
+}
+function callout(tx,ty,lx,ly,text,o,opt={}){
+  if(o<=0)return '';
+  const p=eout(o*1.4);
+  const ex=lerp(tx,lx,p),ey=lerp(ty,ly,p);
+  return `<g opacity="${clamp(o*2)}"><line x1="${tx}" y1="${ty}" x2="${ex}" y2="${ey}" stroke="${opt.bg||NAVY}" stroke-width="4"/>
+   <circle cx="${tx}" cy="${ty}" r="10" fill="${WHITE}" stroke="${opt.bg||NAVY}" stroke-width="5"/></g>`+pill(lx,ly,text,clamp((o-0.25)*1.6),opt);
+}
+function refText(s,o){ if(o<=0)return '';
+  return `<text x="540" y="1735" text-anchor="middle" font-family="Mont" font-weight="600" font-size="28" fill="${NAVY}" opacity="${0.75*clamp(o)}">${s}</text>`;}
+function bg(){
+  return `<defs><linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9E2F2"/><stop offset="1" stop-color="#F3F8FC"/></linearGradient>
+  <pattern id="dots" width="34" height="30" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="4" fill="${BONED}"/><circle cx="25" cy="22" r="3" fill="${BONED}"/></pattern>
+  <pattern id="cols" width="22" height="20" patternUnits="userSpaceOnUse"><ellipse cx="11" cy="10" rx="8" ry="3.2" fill="${SKYD}" opacity=".55"/></pattern>
+  <radialGradient id="glow"><stop offset="0" stop-color="${SKY}" stop-opacity=".55"/><stop offset="1" stop-color="${SKY}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cglow"><stop offset="0" stop-color="${CORAL}" stop-opacity=".55"/><stop offset="1" stop-color="${CORAL}" stop-opacity="0"/></radialGradient>
+  </defs><rect width="1080" height="1920" fill="url(#bgg)"/>
+  <circle cx="900" cy="300" r="380" fill="url(#glow)" opacity=".5"/><circle cx="120" cy="1500" r="420" fill="url(#glow)" opacity=".35"/>`;
+}
+function watermark(){
+  return `<text x="540" y="1850" text-anchor="middle" font-family="Mont" font-weight="800" font-size="36" letter-spacing="1"><tspan fill="${NAVY}">ortho</tspan><tspan fill="${SKYD}">jets</tspan></text>`;
+}
+
+
+
+// ================= ar09: knee osteoarthritis (general public) =================
+let ST=[];
+const CART="#A9D8F2", CARTD="#4E9BCB", MUS="#E39A8F", MUSD="#B9645A", TEND="#F1E7D2", BONEO="#E8D9B4";
+const CL=i=>TL.segs[i].clauses.map(c=>c.start);
+const CE=i=>TL.segs[i].clauses.map(c=>c.end);
+// ---- knee, side (sagittal) view: front of the leg = right. femur above, tibia below, patella in front, fibula behind tibia
+const FEM="M470 150 L470 930 C470 985 420 1000 425 1060 C430 1120 500 1140 560 1138 C620 1136 660 1110 668 1060 C674 1020 640 1000 625 960 L612 930 L612 150 Z";
+const FEMC="M428 1045 C432 1120 500 1140 560 1138 C620 1136 660 1110 668 1060 C674 1022 648 998 632 975";
+const TIB="M415 1185 C418 1166 470 1170 560 1172 C640 1172 688 1166 690 1182 C700 1215 708 1245 692 1272 C670 1300 630 1330 612 1380 L606 1860 L506 1860 L500 1380 C482 1330 420 1270 415 1185 Z";
+const TIBC="M432 1176 C480 1168 630 1168 674 1174";
+function knee({th=14,osteo=0,narrow=0,flex=0,mf=1,mhi=0,capsule=0,dots=0,pain=0,hiCart=0,t=0,load=0}={}){
+  let o='';
+  const fy=narrow*12; // femur moves down as the joint space narrows
+  // capsule + joint fluid (behind)
+  if(capsule>0) o+=`<g opacity="${capsule}"><ellipse cx="560" cy="1150" rx="205" ry="125" fill="${SKYL}" opacity=".75"/><ellipse cx="560" cy="1150" rx="205" ry="125" fill="none" stroke="${SKYD}" stroke-width="5" stroke-dasharray="14 10"/></g>`;
+  // pain glow
+  if(pain>0) o+=`<circle cx="560" cy="1150" r="${300+12*Math.sin(t*6)}" fill="url(#cglow)" opacity="${pain}"/>`;
+  // lower leg group (rotates with flexion about the femoral condyle)
+  let L='';
+  L+=`<ellipse cx="452" cy="1262" rx="30" ry="26" fill="${BONEO}" stroke="${NAVY}" stroke-width="6"/><rect x="438" y="1270" width="30" height="600" rx="14" fill="${BONEO}" stroke="${NAVY}" stroke-width="6"/>`;
+  L+=`<path d="${TIBC}" stroke="${CARTD}" stroke-width="${2*th+5}" fill="none" stroke-linecap="round" opacity="${th>0?1:0}"/><path d="${TIBC}" stroke="${CART}" stroke-width="${2*th}" fill="none" stroke-linecap="round"/>`;
+  L+=`<path d="${TIB}" fill="${BONE}" stroke="${NAVY}" stroke-width="7" stroke-linejoin="round"/><ellipse cx="560" cy="1240" rx="95" ry="34" fill="url(#dots)" opacity=".7"/><rect x="530" y="1360" width="50" height="470" rx="22" fill="${CANAL}"/>`;
+  if(osteo>0){const s=osteo; L+=`<path d="M422 1164 L${422-40*s} ${1166-10*s} L${410-14*s} ${1196} L428 1214 Z M688 1170 L${688+36*s} ${1156-4*s} L694 1206 Z" fill="${BONE}" stroke="${NAVY}" stroke-width="5" stroke-linejoin="round"/>`;}
+  // patellar tendon (patella -> tibial tuberosity), drawn in the rotating group at the bottom end
+  o+=`<path d="M560 1080 ${''}" />`;
+  const a=flex*Math.PI/180, tx=560+(692-560)*Math.cos(a)-(1268-1080)*Math.sin(a), ty=1080+(692-560)*Math.sin(a)+(1268-1080)*Math.cos(a);
+  o+=`<g transform="rotate(${flex} 560 1080)">${L}</g>`;
+  o+=`<path d="M714 1062 L${tx} ${ty}" stroke="${NAVY}" stroke-width="30" stroke-linecap="round"/><path d="M714 1062 L${tx} ${ty}" stroke="${TEND}" stroke-width="20" stroke-linecap="round"/>`;
+  // femur group
+  let F='';
+  F+=`<path d="${FEMC}" stroke="${CARTD}" stroke-width="${2*th+5}" fill="none" stroke-linecap="round"/><path d="${FEMC}" stroke="${CART}" stroke-width="${2*th}" fill="none" stroke-linecap="round"/>`;
+  F+=`<path d="${FEM}" fill="${BONE}" stroke="${NAVY}" stroke-width="7" stroke-linejoin="round"/><ellipse cx="548" cy="1060" rx="95" ry="55" fill="url(#dots)" opacity=".7"/><rect x="516" y="200" width="50" height="700" rx="22" fill="${CANAL}"/>`;
+  if(osteo>0){const s=osteo; F+=`<path d="M430 1030 L${428-28*s} ${1052+8*s} L436 1066 Z M664 1080 L${672+24*s} ${1092+12*s} L654 1100 Z" fill="${BONE}" stroke="${NAVY}" stroke-width="5" stroke-linejoin="round"/>`;}
+  o+=`<g transform="translate(0,${fy})">${F}</g>`;
+  if(hiCart>0) o+=`<g transform="translate(0,${fy})"><path d="${FEMC}" stroke="${WHITE}" stroke-width="5" fill="none" stroke-linecap="round" opacity="${hiCart*(0.5+0.5*Math.sin(t*5))}"/></g><g transform="rotate(${flex} 560 1080)"><path d="${TIBC}" stroke="${WHITE}" stroke-width="5" fill="none" stroke-linecap="round" opacity="${hiCart*(0.5+0.5*Math.sin(t*5))}"/></g>`;
+  // quadriceps (front of the thigh) + quadriceps tendon
+  o+=`<g transform="translate(612,0) scale(${mf},1) translate(-612,0)"><path d="M612 440 C700 480 740 640 716 820 C708 880 690 915 676 935 L612 935 Z" fill="${MUS}" stroke="${mhi>0?CORAL:MUSD}" stroke-width="${6+4*mhi}"/>
+     ${[520,600,680,760,840].map(y=>`<path d="M622 ${y} C650 ${y+20} 680 ${y+30} ${612+(y<800?95:70)} ${y+40}" stroke="${MUSD}" stroke-width="4" fill="none" opacity=".6"/>`).join('')}</g>`;
+  o+=`<path d="M${612+64*mf} 925 L708 950" stroke="${NAVY}" stroke-width="30" stroke-linecap="round"/><path d="M${612+64*mf} 925 L708 950" stroke="${TEND}" stroke-width="20" stroke-linecap="round"/>`;
+  // patella with its cartilage on the back
+  o+=`<path d="M690 948 C672 978 672 1024 690 1054" stroke="${CARTD}" stroke-width="${2*th+5}" fill="none" stroke-linecap="round"/><path d="M690 948 C672 978 672 1024 690 1054" stroke="${CART}" stroke-width="${2*th}" fill="none" stroke-linecap="round"/>
+     <ellipse cx="714" cy="1000" rx="36" ry="70" fill="${BONE}" stroke="${NAVY}" stroke-width="7"/>`;
+  // nutrient dots: joint fluid -> cartilage
+  if(dots>0) for(let k=0;k<12;k++){const ph=(t*0.5+k/12)%1, side=k%2?1:-1, ang=k*0.52;
+    const sx=560+side*(170+20*Math.sin(ang)), sy=1150+80*Math.cos(k*1.3), ex=560+side*(40+60*Math.sin(k)), ey=1152+fy/2;
+    o+=`<circle cx="${lerp(sx,ex,eout(ph))}" cy="${lerp(sy,ey,eout(ph))}" r="9" fill="${SKYD}" stroke="${WHITE}" stroke-width="3" opacity="${dots*(1-ph*ph)}"/>`;}
+  // load arrow on top of the femur
+  if(load>0) o+=`<g opacity="${clamp(load*3)}"><path d="M541 ${160} V${300}" stroke="${NAVY}" stroke-width="${14+30*load}" stroke-linecap="round"/><path d="M${541-30-40*load} ${290} L541 ${360} L${541+30+40*load} ${290} Z" fill="${NAVY}"/></g>`;
+  return o;
+}
+const CAMF={z:.78,fx:560,fy:1120,cx:540,cy:1180}, CAMS={z:1.45,fx:560,fy:1140,cx:540,cy:1160}, CAMT={z:.72,fx:560,fy:960,cx:540,cy:1150};
+function camWrap(c,inner){return `<defs><linearGradient id="fdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".07" stop-color="#fff" stop-opacity="1"/><stop offset=".93" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <mask id="cw" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect x="0" y="650" width="1080" height="1050" fill="url(#fdg)"/></mask></defs><g mask="url(#cw)"><g transform="translate(${c.cx},${c.cy}) scale(${c.z}) translate(${-c.fx},${-c.fy})">${inner}</g></g>`;}
+const Mp=(c,p)=>[c.cx+(p[0]-c.fx)*c.z, c.cy+(p[1]-c.fy)*c.z];
+const camL=(a,b,p)=>({z:lerp(a.z,b.z,p),fx:lerp(a.fx,b.fx,p),fy:lerp(a.fy,b.fy,p),cx:lerp(a.cx,b.cx,p),cy:lerp(a.cy,b.cy,p)});
+function viewTag(a,txt='Knee · side view'){return pill(540,1665,txt,a,{bg:WHITE,fg:NAVY,size:24,w:700});}
+function badge(x,y,kind,a,r=58){ if(a<=0)return ''; const col=kind==='x'?CORAL:GREEN, s=lerp(.6,1,eout(a));
+  const ic=kind==='x'?`<path d="M-22 -22 L22 22 M22 -22 L-22 22" stroke="${WHITE}" stroke-width="13" stroke-linecap="round"/>`:`<path d="M-28 0 L-9 20 L28 -18" stroke="${WHITE}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<g opacity="${clamp(a)}" transform="translate(${x},${y}) scale(${s*r/58})"><circle r="58" fill="${col}" stroke="${WHITE}" stroke-width="8"/>${ic}</g>`;}
+function statCard(x,y,big,small,col,a,w=400){ if(a<=0)return ''; const s=lerp(.9,1,eout(a));
+  return `<g opacity="${a}" transform="translate(${x},${y}) scale(${s})"><rect x="${-w/2}" y="-140" width="${w}" height="280" rx="36" fill="${WHITE}" stroke="${col}" stroke-width="7"/>
+   <text y="10" text-anchor="middle" font-family="Mont" font-weight="900" font-size="96" fill="${col}">${big}</text>
+   ${small.map((l,i)=>`<text y="${66+i*36}" text-anchor="middle" font-family="Mont" font-weight="700" font-size="28" fill="${NAVY}">${l}</text>`).join('')}</g>`;}
+function row(y,txt,ap,icon,col,h=160,size=42){ if(ap<=0)return ''; const s=lerp(.9,1,eout(ap));
+  const ic=icon==='x'?`<path d="M-18 -18 L18 18 M18 -18 L-18 18" stroke="${WHITE}" stroke-width="11" stroke-linecap="round"/>`:
+          icon==='ok'?`<path d="M-24 0 L-8 18 L24 -16" stroke="${WHITE}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:
+          icon==='dot'?`<circle r="16" fill="${WHITE}"/>`:icon==='warn'?`<path d="M0 -26 V6" stroke="${WHITE}" stroke-width="11" stroke-linecap="round"/><circle cy="22" r="7" fill="${WHITE}"/>`:`<path d="M-8 -24 H8 V-8 H24 V8 H8 V24 H-8 V8 H-24 V-8 H-8 Z" fill="${WHITE}"/>`;
+  const lines=Array.isArray(txt)?txt:[txt];
+  const tl=lines.map((l,i)=>`<text x="270" y="${y+size*0.36+(i-(lines.length-1)/2)*size*1.15}" font-family="Mont" font-weight="800" font-size="${size}" fill="${NAVY}">${l}</text>`).join('');
+  return `<g opacity="${clamp(ap)}" transform="translate(540,${y}) scale(${s}) translate(-540,${-y})"><rect x="90" y="${y-h/2}" width="900" height="${h}" rx="34" fill="${WHITE}"/>
+   <g transform="translate(185,${y})"><circle r="50" fill="${col}"/>${ic}</g>${tl}</g>`;}
+const walk=(t,amp=14)=>amp*(0.5-0.5*Math.cos(t*4.2));
+// ---------- scenes ----------
+function sceneHook(t){
+  let o=bg(); const e=CE(0)[0];
+  o+=pill(540,600,'KNEE OSTEOARTHRITIS',P(t,0.1,0.6),{bg:NAVY,size:42,w:900});
+  o+=camWrap(CAMF,knee({flex:walk(t),t,th:lerp(14,9,P(t,1.2,2.4)),hiCart:P(t,1.0,1.6)}));
+  o+=pill(540,1520,'WALKING = WEAR AND TEAR?',P(t,0.6,1.1)*(1-P(t,e-1.7,e-1.3)),{bg:CORAL,size:38,w:900});
+  o+=badge(830,1520,'x',P(t,e-1.6,e-1.2)*0,50);
+  o+=pill(540,1520,'RESEARCH: THE OPPOSITE',P(t,e-1.5,e-1.0),{bg:GREEN,size:38,w:900});
+  return o;
+}
+function sceneKnee(t){
+  let o=bg(); const s=ST[1], c=CL(1), C=CAMF;
+  o+=pill(540,600,'THE KNEE JOINT',P(t,s-0.3,s+0.3),{bg:NAVY,size:42,w:900});
+  o+=camWrap(C,knee({t}));
+  let p=Mp(C,[480,700]); o+=callout(p[0],p[1],230,800,'Femur (thigh bone)',P(t,c[1]+0.2,c[1]+0.8),{size:28,w:800});
+  p=Mp(C,[540,1500]); o+=callout(p[0],p[1],240,1560,'Tibia (shin bone)',P(t,c[1]+1.2,c[1]+1.8),{size:28,w:800});
+  p=Mp(C,[740,1000]); o+=callout(p[0],p[1],820,860,'Patella (kneecap)',P(t,c[2],c[2]+0.6),{bg:SKYD,size:28,w:900});
+  p=Mp(C,[450,1420]); o+=callout(p[0],p[1],220,1380,'Fibula',P(t,c[2]+0.8,c[2]+1.3),{bg:WHITE,fg:NAVY,size:24,w:800});
+  o+=viewTag(P(t,s,s+0.5),'Knee · side view (front = right)');
+  return o;
+}
+function sceneCart(t){
+  let o=bg(); const s=ST[2], c=CL(2), C=camL(CAMF,CAMS,P(t,s-0.1,s+0.9));
+  o+=pill(540,600,'CARTILAGE',P(t,s-0.3,s+0.3),{bg:CARTD,size:42,w:900});
+  o+=camWrap(C,knee({t,hiCart:P(t,s+0.3,s+0.8),flex:walk(t,10)*P(t,c[1],c[1]+0.4)}));
+  let p=Mp(C,[440,1150]); o+=callout(p[0],p[1],230,860,'Cartilage',P(t,s+0.6,s+1.2),{bg:CARTD,size:32,w:900});
+  o+=pill(800,760,'smooth & slippery',P(t,c[1],c[1]+0.5),{bg:WHITE,fg:NAVY,size:28,w:800});
+  o+=viewTag(1,'Knee · side view (front = right)');
+  return o;
+}
+function sceneOA(t){
+  let o=bg(); const s=ST[3], c=CL(3), C=CAMS;
+  o+=pill(540,600,'OSTEOARTHRITIS',P(t,s-0.3,s+0.3),{bg:NAVY,size:42,w:900});
+  const th=lerp(14,5,P(t,s+0.3,c[1])), nar=P(t,c[1]+0.2,c[1]+1.2), os=P(t,c[2]+0.3,c[2]+1.3);
+  o+=camWrap(C,knee({t,th,narrow:nar,osteo:os}));
+  let p=Mp(C,[470,1132+12*nar]); o+=callout(p[0],p[1],250,960,'Thinner cartilage',P(t,s+0.6,s+1.2),{bg:CARTD,size:28,w:900});
+  p=Mp(C,[590,1160]); o+=callout(p[0],p[1],800,780,'joint space narrows',P(t,c[1]+0.3,c[1]+0.9),{bg:NAVY,size:28,w:800});
+  p=Mp(C,[392,1162]); o+=callout(p[0],p[1],250,1530,'Bone spurs',P(t,c[2]+0.8,c[2]+1.4),{bg:CORAL,size:30,w:900});
+  o+=pill(250,1610,'(osteophytes)',P(t,c[2]+1.0,c[2]+1.5),{bg:WHITE,fg:NAVY,size:24,w:800});
+  o+=refText('Katz et al., JAMA 2021',P(t,s,s+0.5));
+  return o;
+}
+const OAK={th:5,narrow:1,osteo:1};
+function sceneSymp(t){
+  let o=bg(); const s=ST[4], c=CL(4);
+  o+=pill(540,600,'THE SIGNS',P(t,s-0.3,s+0.3),{bg:CORAL,size:42,w:900});
+  o+=camWrap(CAMF,knee({...OAK,t,pain:P(t,c[1],c[1]+0.4)}));
+  o+=pill(230,900,'Pain',P(t,c[1],c[1]+0.35),{bg:CORAL,size:36,w:900});
+  o+=pill(230,1010,'Stiffness',P(t,c[2],c[2]+0.35),{bg:NAVY,size:36,w:900});
+  o+=pill(230,1120,'Hard to move',P(t,c[3],c[3]+0.35),{bg:SKYD,size:32,w:900});
+  o+=refText('Katz et al., JAMA 2021',P(t,s,s+0.5));
+  return o;
+}
+function sceneFeed(t){
+  let o=bg(); const s=ST[5], c=CL(5), C=CAMS;
+  o+=pill(540,600,'NO BLOOD VESSELS IN CARTILAGE',P(t,s-0.3,s+0.3),{bg:NAVY,size:34,w:900});
+  const mv=P(t,c[2],c[2]+0.4);
+  o+=camWrap(C,knee({th:10,t,capsule:P(t,c[1]-0.2,c[1]+0.4),dots:P(t,c[1]+0.2,c[1]+0.7)*(0.45+0.55*mv),hiCart:P(t,s+0.2,s+0.7)*(1-P(t,c[1],c[1]+0.4)),flex:walk(t,12)*mv}));
+  let p=Mp(C,[740,1180]); o+=callout(p[0],p[1],800,1560,'Joint fluid',P(t,c[1],c[1]+0.6),{bg:SKYD,size:30,w:900});
+  o+=pill(240,1610,'movement helps',P(t,c[2],c[2]+0.5),{bg:GREEN,size:30,w:900});
+  o+=refText('Zhang et al. 2007 · Del Río, Biomedicines 2025',P(t,s,s+0.5));
+  return o;
+}
+function sceneMuscle(t){
+  let o=bg(); const s=ST[6], c=CL(6), C=camL(CAMS,CAMT,P(t,s-0.2,s+0.8));
+  o+=pill(540,600,'INACTIVITY',P(t,s-0.3,s+0.3),{bg:CORAL,size:42,w:900});
+  const mf=lerp(1,0.55,P(t,s+0.8,c[1]));
+  o+=camWrap(C,knee({...OAK,t,mf,mhi:P(t,s+0.4,s+0.9)}));
+  let p=Mp(C,[690,700]); o+=callout(p[0],p[1],830,800,'Thigh muscle',P(t,s+0.4,s+1.0),{bg:MUSD,size:28,w:900});
+  o+=pill(830,720,'weaker',P(t,s+1.2,s+1.7),{bg:CORAL,size:28,w:900});
+  o+=statCard(250,1480,'1.65×',['odds of knee','osteoarthritis'],CORAL,P(t,c[1]+0.3,c[1]+0.8),340);
+  o+=refText('Oiestad et al., Osteoarthritis Cartilage 2015',P(t,s,s+0.5));
+  return o;
+}
+function sceneExercise(t){
+  let o=bg(); const s=ST[7], c=CL(7), C=CAMT;
+  o+=pill(540,600,'EXERCISE',P(t,s-0.3,s+0.3),{bg:GREEN,size:42,w:900});
+  const mf=lerp(0.55,1.1,P(t,s+0.2,c[1]+0.5));
+  o+=camWrap(C,knee({...OAK,t,mf,flex:walk(t,14)*P(t,s,s+0.4)}));
+  o+=pill(270,820,'139 trials',P(t,s+0.4,s+0.9),{bg:NAVY,size:34,w:900});
+  o+=pill(270,890,'12,468 people',P(t,s+0.7,s+1.2),{bg:WHITE,fg:NAVY,size:26,w:800});
+  o+=row(1430,['139 trials:','less pain'],P(t,c[1]+0.2,c[1]+0.6),'ok',GREEN,130,36);
+  o+=row(1580,['MRI studies (9 trials):','no cartilage harm seen'],P(t,c[3]+0.2,c[3]+0.6),'ok',GREEN,130,34);
+  o+=refText('Lawford et al., Cochrane 2024 · Bricca et al., BJSM 2019',P(t,s,s+0.5));
+  return o;
+}
+function bar(x,h,col,lab,val,a){ if(a<=0)return ''; const H=h*eout(a), base=1450;
+  return `<g opacity="${clamp(a*2)}"><rect x="${x-90}" y="${base-H}" width="180" height="${H}" rx="22" fill="${col}"/>
+   <text x="${x}" y="${base-H-24}" text-anchor="middle" font-family="Mont" font-weight="900" font-size="54" fill="${col}">${val}</text>
+   ${lab.map((l,i)=>`<text x="${x}" y="${base+48+i*36}" text-anchor="middle" font-family="Mont" font-weight="800" font-size="30" fill="${NAVY}">${l}</text>`).join('')}</g>`;}
+function sceneRun(t){
+  let o=bg(); const s=ST[8], c=CL(8), a=P(t,s-0.3,s+0.3);
+  o+=pill(540,600,'RUNNING FOR FUN',a,{bg:GREEN,size:42,w:900});
+  o+=pill(540,690,'hip or knee osteoarthritis',P(t,s+0.2,s+0.7),{bg:WHITE,fg:NAVY,size:28,w:800});
+  o+=`<g opacity="${a}"><rect x="90" y="760" width="900" height="840" rx="44" fill="${WHITE}"/><path d="M140 1450 H940" stroke="${NAVY}" stroke-width="5"/></g>`;
+  o+=bar(260,3.5*42,GREEN,['Recreational','runners'],'3.5%',P(t,c[1],c[1]+0.6));
+  o+=bar(540,10.2*42,CORAL,['Inactive','people'],'10.2%',P(t,c[2],c[2]+0.6));
+  o+=bar(820,13.3*42,'#9DB0C4',['Elite','runners'],'13.3%',P(t,c[2]+1.2,c[2]+1.8));
+  o+=pill(540,805,'association, not proof',P(t,c[2]+1.6,c[2]+2.1),{bg:NAVY,size:24,w:800});
+  o+=pill(540,1650,'17 studies · 114,829 people',P(t,s+0.4,s+0.9),{bg:WHITE,fg:NAVY,size:24,w:800});
+  o+=refText('Alentorn-Geli et al., JOSPT 2017',a);
+  return o;
+}
+function scale(x,y,a){ if(a<=0)return '';
+  return `<g opacity="${a}" transform="translate(${x},${y})"><rect x="-120" y="-40" width="240" height="90" rx="26" fill="${NAVY}"/><rect x="-80" y="-22" width="160" height="40" rx="10" fill="${SKYL}"/>
+   <text y="10" text-anchor="middle" font-family="Mont" font-weight="900" font-size="30" fill="${NAVY}">kg</text></g>`;}
+function sceneWeight(t){
+  let o=bg(); const s=ST[9], c=CL(9), a=P(t,s-0.3,s+0.3);
+  o+=pill(540,600,'BODY WEIGHT',a,{bg:NAVY,size:42,w:900});
+  o+=statCard(540,880,'−1 kg',['body weight'],SKYD,P(t,s+0.3,s+0.8),520);
+  const ar=P(t,c[1]-0.2,c[1]+0.3);
+  o+=`<g opacity="${ar}"><path d="M540 1040 V1150" stroke="${NAVY}" stroke-width="16" stroke-linecap="round"/><path d="M505 1135 L540 1185 L575 1135 Z" fill="${NAVY}"/></g>`;
+  o+=statCard(540,1340,'≈ −4 kg',['load on the knee'],GREEN,P(t,c[1],c[1]+0.5),520);
+  o+=pill(540,1550,'with every step',P(t,c[2],c[2]+0.4),{bg:GREEN,size:34,w:900});
+  o+=refText('Messier et al., Arthritis Rheum 2005',a);
+  return o;
+}
+function sceneWarn(t){
+  let o=bg(); const s=ST[10], c=CL(10);
+  o+=pill(540,600,'SEE A DOCTOR NOW IF',P(t,s-0.3,s+0.3),{bg:CORAL,size:42,w:900});
+  o+=row(880,['The knee is swollen','and hot'],P(t,c[1],c[1]+0.4),'warn',CORAL,180,42);
+  o+=row(1100,'Or you have a fever',P(t,c[2],c[2]+0.4),'warn',CORAL,160,42);
+  o+=refText('Margaretten et al., JAMA 2007',P(t,s,s+0.5));
+  return o;
+}
+function sceneLesson(t){
+  let o=bg(); const s=ST[11], c=CL(11), a=P(t,s-0.3,s+0.3);
+  o+=pill(540,640,'THE LESSON',a,{bg:NAVY,size:42,w:900});
+  o+=row(870,['Movement','protects your knee'],P(t,c[1],c[1]+0.4),'ok',GREEN,180,42);
+  o+=row(1090,['Ask your doctor','which exercises suit you'],P(t,c[2],c[2]+0.4),'plus',SKYD,180,38);
+  o+=refText('Katz et al., JAMA 2021',a);
+  return o;
+}
+function heart(c){return `<path d="M0 30 C-60 -10 -45 -60 -12 -50 C-4 -47 0 -40 0 -36 C0 -40 4 -47 12 -50 C45 -60 60 -10 0 30 Z" fill="${c}" transform="translate(0,6) scale(1.15)"/>`;}
+function person(c){return `<circle cx="-8" cy="-22" r="20" fill="${c}"/><path d="M-44 34 C-44 4 -26 -4 -8 -4 C10 -4 28 4 28 34 Z" fill="${c}"/><path d="M38 -16 V16 M22 0 H54" stroke="${c}" stroke-width="10" stroke-linecap="round"/>`;}
+function share(c){return `<path d="M-40 34 C-40 -6 -6 -18 18 -18 L18 -42 L56 -4 L18 34 L18 10 C-6 10 -26 16 -40 34 Z" fill="${c}" transform="translate(-6,4)"/>`;}
+function sceneCTA(t){
+  const s0=ST[12], cl=CL(12);
+  let o=bg();
+  const a=P(t,s0-0.2,s0+0.4);
+  o+=`<g opacity="${a}"><text x="540" y="760" text-anchor="middle" font-family="Mont" font-weight="800" font-size="110" letter-spacing="2"><tspan fill="${NAVY}">ortho</tspan><tspan fill="${SKYD}">jets</tspan></text>
+     <text x="540" y="830" text-anchor="middle" font-family="Mont" font-weight="600" font-size="38" fill="${NAVY}" opacity=".8">Ortho pearls at jet speed</text></g>`;
+  const items=[[heart,'LIKE',CORAL,cl[1]],[person,'FOLLOW',SKYD,cl[2]],[share,'SHARE',NAVY,cl[3]]];
+  items.forEach(([f,lab,col,ts],i)=>{const p=P(t,ts,ts+0.45); if(p<=0)return; const x=220+i*320,y=1150;
+    const bump=1+0.12*Math.sin(clamp((t-ts)/0.6)*Math.PI);
+    o+=`<g opacity="${p}" transform="translate(${x},${y}) scale(${lerp(.6,1,eout(p))*bump})"><circle r="110" fill="${WHITE}"/><circle r="110" fill="none" stroke="${col}" stroke-width="8"/>${f(col)}</g>`;
+    o+=pill(x,y+175,lab,p,{bg:col,size:34,w:800});});
+  return o;
+}
+// ---------- captions ----------
+let WORDS=null;
+function buildWords(){
+  WORDS=[];
+  for(const s of TL.segs) for(const c of s.clauses){
+    const clean=c.text.replace(/[ً-ْٰـ]/g,'').replace(/[؟?.!:،,]/g,'').trim();
+    const ws=clean.split(/\s+/).filter(Boolean).reduce((r,w)=>{if(r.length&&r[r.length-1]==='لا')r[r.length-1]+=' '+w;else r.push(w);return r;},[]);
+    const wt=ws.map(w=>w.length+1.6), tot=wt.reduce((a,b)=>a+b,0);
+    let t0=c.start+0.05; const dur=c.end-c.start-0.05;
+    ws.forEach((w,i)=>{const d=dur*wt[i]/tot; WORDS.push({w,a:t0,b:t0+d}); t0+=d;});
+  }
+}
+function caption(t){
+  if(!WORDS)buildWords();
+  let cur=null; for(const w of WORDS){ if(t>=w.a && t<w.b+0.25){cur=w;} }
+  if(!cur) return '';
+  const p=eout((t-cur.a)/0.12), s=lerp(0.8,1,p);
+  return `<g transform="translate(540,445) scale(${s})" opacity="${clamp(p*1.5)}"><text x="0" y="0" text-anchor="middle" direction="rtl" font-family="Cairo" font-weight="900" font-size="104"
+     fill="${WHITE}" stroke="${NAVY}" stroke-width="14" stroke-linejoin="round" paint-order="stroke">${cur.w}</text></g>`;
+}
+
+// ---------- master ----------
+let SC=[], OB=[];
+function buildSC(){
+  ST=TL.segs.map(s=>s.start);
+  OB=ST.concat([TL.segs[TL.segs.length-1].end,TL.total]);
+  SC=[[0,ST[1],sceneHook],[ST[1],ST[2],sceneKnee],[ST[2],ST[3],sceneCart],[ST[3],ST[4],sceneOA],[ST[4],ST[5],sceneSymp],[ST[5],ST[6],sceneFeed],[ST[6],ST[7],sceneMuscle],[ST[7],ST[8],sceneExercise],[ST[8],ST[9],sceneRun],[ST[9],ST[10],sceneWeight],[ST[10],ST[11],sceneWarn],[ST[11],ST[12],sceneLesson],[ST[12],999,sceneCTA]];
+}
+function render(tr){
+  const t=warp(tr);
+  const F=0.35;
+  let idx=0; for(let i=0;i<SC.length;i++){ if(t>=SC[i][0]-F) idx=i; }
+  const cur=SC[idx], prev=idx>0?SC[idx-1]:null;
+  let out='';
+  const fa=clamp((t-(cur[0]-F))/(2*F));
+  if(prev && fa<1){ out+=prev[2](t)+`<g opacity="${fa}">${cur[2](t)}</g>`; } else out+=cur[2](t);
+  out+=watermark()+caption(tr);
+  document.getElementById('v').innerHTML=out;
+}
+function warp(t){ if(!TL)return t; const NB=TL.segs.map(s=>s.start).concat([TL.segs[TL.segs.length-1].end,TL.total]);
+  if(t<=NB[0]) return t*OB[0]/NB[0];
+  for(let i=0;i<NB.length-1;i++){ if(t<NB[i+1]) return OB[i]+(t-NB[i])*(OB[i+1]-OB[i])/(NB[i+1]-NB[i]); }
+  return OB[OB.length-1]+(t-NB[NB.length-1]); }
+window.render=render;
+window.setTL=x=>{TL=x;WORDS=null;buildSC();};
+</script></body></html>

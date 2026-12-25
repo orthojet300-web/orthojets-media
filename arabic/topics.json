@@ -195,8 +195,27 @@
       "n": 9,
       "slug": "ar09_knee_osteoarthritis",
       "title_ar": "خشونة الركبة: هل الحركة تؤذيها أم تحميها؟",
-      "status": "todo",
-      "source_hint": "knee osteoarthritis; exercise therapy reduces pain; weight loss; walking is safe"
+      "status": "published",
+      "source_hint": "knee osteoarthritis; exercise therapy reduces pain; weight loss; walking is safe",
+      "manual": true,
+      "publish": "manual post by owner 2026-12-26 10:00 Africa/Tripoli (TikTok + Instagram Reel)",
+      "series_name": "عظامك ببساطة",
+      "dois": [
+        "10.1002/14651858.CD004376.pub4",
+        "10.1136/bjsports-2017-098661",
+        "10.1002/acr.23786",
+        "10.2519/jospt.2017.7137",
+        "10.1002/art.21139",
+        "10.1016/j.joca.2014.10.008",
+        "10.1001/jama.2020.22171",
+        "10.1016/j.abb.2006.10.007",
+        "10.3390/biomedicines13071650",
+        "10.1001/jama.297.13.1478"
+      ],
+      "pmids_extra": [
+        "25569281"
+      ],
+      "review": "design review PASS (2nd round) + PubMed fact-check PASS (2nd round: MRI attribution for cartilage claim) 2026-12-25"
     },
     {
       "n": 10,
