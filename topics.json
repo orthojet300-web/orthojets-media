@@ -2344,9 +2344,35 @@
    "n": 50,
    "slug": "ep50_olecranon_elderly",
    "title": "Displaced olecranon fracture, age 75+: fix or sling?",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Duckworth AD et al. Bone Joint J 2017 (RCT, tension band vs non-operative in older patients)",
-   "series": "classified"
+   "series": "classified",
+   "part": "14",
+   "published": "scheduled 2026-12-28 10:00 Africa/Tripoli (Monday; TikTok + Instagram; Sun Dec 27 taken by EP54)",
+   "release": "media branch: ep50_olecranon_elderly.mp4",
+   "metricool": {
+    "id": 487049380,
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=7507086&openWithPostUuid=6409577328523364648"
+   },
+   "music": "user_track_calm95_loop.mp3 (from music/vault; private repo not reachable)",
+   "pmids": [
+    "28663405",
+    "39787259",
+    "22077988",
+    "26711473",
+    "41833786",
+    "28050809"
+   ],
+   "carousel": {
+    "headline": "FIX OR SLING?",
+    "sub": "Displaced olecranon fracture, age 75+",
+    "points": [
+     "2 RCTs in patients 75+: no significant DASH difference at 1 year",
+     "SOFIE: surgery gave better active elbow extension at 12 months",
+     "2017 RCT stopped early: complications in 9 of 11 operated"
+    ],
+    "ref": "Joshi et al., JBJS Am 2025 (SOFIE)"
+   }
   },
   {
    "n": 53,
