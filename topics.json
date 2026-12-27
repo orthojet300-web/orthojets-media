@@ -2378,9 +2378,32 @@
    "n": 53,
    "slug": "ep53_humeral_shaft",
    "title": "Humeral shaft fracture: brace or fix? FISH trial",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Ramo L et al. JAMA 2020 (FISH RCT, surgery vs functional bracing); Sarmiento A et al. J Bone Joint Surg Am 2000",
-   "series": "classified"
+   "series": "classified",
+   "part": "15",
+   "published": "manual post 2026-12-29 10:00 Africa/Tripoli (Tuesday; TikTok + Instagram by hand: Metricool December quota 20/20 full; Mon Dec 28 taken by EP50)",
+   "manual": true,
+   "release": "media branch: ep53_humeral_shaft.mp4",
+   "music": "track05_leberch-inspirational-calm-piano.mp3 (from music/vault; private repo not reachable)",
+   "pmids": [
+    "32396179",
+    "33851991",
+    "16326879",
+    "28708781",
+    "19523625",
+    "37588079"
+   ],
+   "carousel": {
+    "headline": "BRACE OR FIX?",
+    "sub": "Displaced humeral shaft fracture",
+    "points": [
+     "FISH RCT: no significant DASH difference at 1 year (8.9 vs 12.0)",
+     "Brace: 11 of 44 nonunion (25%), 13 (30%) had surgery",
+     "Mobile at 6 weeks predicts nonunion: sens 82%, spec 99%"
+    ],
+    "ref": "Rämö et al., JAMA 2020 (FISH)"
+   }
   },
   {
    "n": 47,
@@ -2404,6 +2427,86 @@
    "title": "TLICS: thoracolumbar injury classification and severity score, brace or fix",
    "status": "todo",
    "source_hint": "Vaccaro AR et al. Spine 2005 (TLICS)",
+   "series": "classified"
+  },
+  {
+   "n": 56,
+   "slug": "ep56_wells_dvt_fracture",
+   "title": "Lower-limb fracture, swollen calf: scan or not? Wells score for DVT",
+   "status": "todo",
+   "source_hint": "Wells PS et al. Lancet 1997 (clinical model for DVT); Wells PS et al. N Engl J Med 2003 (D-dimer + Wells)",
+   "series": "rules"
+  },
+  {
+   "n": 57,
+   "slug": "ep57_tibial_shaft_nail",
+   "title": "Tibial shaft fracture: cast or nail?",
+   "status": "todo",
+   "source_hint": "SPRINT investigators J Bone Joint Surg Am 2008 (reamed vs unreamed nailing); Sarmiento A et al. J Bone Joint Surg Br 1989 (functional bracing of tibial fractures)",
+   "series": "classified"
+  },
+  {
+   "n": 58,
+   "slug": "ep58_scapholunate_gap",
+   "title": "Wrist sprain with a 3 mm gap: scapholunate injury?",
+   "status": "todo",
+   "source_hint": "Kitay A, Wolfe SW. J Hand Surg Am 2012 (scapholunate instability review); Cassidy C, Ruby LK. J Am Acad Orthop Surg 2003 (carpal instability)",
+   "series": "dontmiss"
+  },
+  {
+   "n": 59,
+   "slug": "ep59_vte_hip_fracture",
+   "title": "Hip fracture: start VTE prophylaxis when, and for how long?",
+   "status": "todo",
+   "source_hint": "Eriksson BI et al. N Engl J Med 2001 (fondaparinux vs enoxaparin after hip fracture surgery); PEP Trial Lancet 2000 (aspirin)",
+   "series": "numbers"
+  },
+  {
+   "n": 60,
+   "slug": "ep60_ankle_70_cast",
+   "title": "Unstable ankle fracture, age 60+: fix or close-contact cast? AIM trial",
+   "status": "todo",
+   "source_hint": "Willett K et al. JAMA 2016 (AIM trial, close contact casting vs surgery in adults 60+)",
+   "series": "classified"
+  },
+  {
+   "n": 61,
+   "slug": "ep61_canadian_cspine_elderly",
+   "title": "Older adult, neck pain after a fall: image the C-spine? Canadian C-spine rule",
+   "status": "todo",
+   "source_hint": "Stiell IG et al. JAMA 2001 (Canadian C-spine rule derivation); Stiell IG et al. N Engl J Med 2003 (CCR vs NEXUS)",
+   "series": "rules"
+  },
+  {
+   "n": 62,
+   "slug": "ep62_ankle_orif_weightbearing",
+   "title": "After ankle ORIF: weight-bear at 2 weeks or 6?",
+   "status": "todo",
+   "source_hint": "Smeeing DPJ et al. J Bone Joint Surg Am 2018 (weight-bearing after ankle fracture surgery, meta-analysis); Bretherton CP et al. Lancet 2024 (WAX trial)",
+   "series": "numbers"
+  },
+  {
+   "n": 63,
+   "slug": "ep63_ac_joint_rockwood",
+   "title": "AC joint dislocation, Rockwood III: sling or fix?",
+   "status": "todo",
+   "source_hint": "Canadian Orthopaedic Trauma Society J Bone Joint Surg Am 2015 (RCT, hook plate vs non-op); Joukainen A et al. Orthop J Sports Med 2014",
+   "series": "classified"
+  },
+  {
+   "n": 64,
+   "slug": "ep64_tibial_plateau_occult",
+   "title": "Knee trauma, normal X-ray, cannot weight-bear: occult tibial plateau fracture?",
+   "status": "todo",
+   "source_hint": "Mustonen AO et al. Acta Radiol 2008 (MDCT/MRI of tibial plateau fractures); Gray SD et al. Clin Radiol 1997",
+   "series": "dontmiss"
+  },
+  {
+   "n": 65,
+   "slug": "ep65_patella_fracture",
+   "title": "Displaced patella fracture, age 65+: fix or not?",
+   "status": "todo",
+   "source_hint": "Shabat S et al. Gerontology 2003 (non-operative patella fractures in elderly); Melvin JS, Mehta S. J Am Acad Orthop Surg 2011 (patella fractures review)",
    "series": "classified"
   }
  ],
