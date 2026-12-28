@@ -2409,9 +2409,42 @@
    "n": 62,
    "slug": "ep62_ankle_orif_weightbearing",
    "title": "After ankle ORIF: weight-bear at 2 weeks or 6?",
-   "status": "todo",
+   "status": "published",
    "source_hint": "Smeeing DPJ et al. J Bone Joint Surg Am 2018 (weight-bearing after ankle fracture surgery, meta-analysis); Bretherton CP et al. Lancet 2024 (WAX trial)",
-   "series": "numbers"
+   "series": "numbers",
+   "part": "13",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "published": "manual post 2026-12-30 10:00 Africa/Tripoli (Wednesday; TikTok + Instagram by hand: Metricool December quota 20/20 full; Tue Dec 29 taken by EP53)",
+   "manual": true,
+   "release": "media branch: ep62_ankle_orif_weightbearing.mp4",
+   "metricool_month_count": "20 of 20 (December 2026) - not scheduled in Metricool",
+   "cover_ms": "2400",
+   "music": "track04_sigmamusicart-emotional-piano.mp3 (from music/vault; private repo not reachable)",
+   "source": "Bretherton CP et al. Lancet 2024;403(10446):2787-97 (WAX); Bretherton CP et al. BMC Musculoskelet Disord 2021;22:672 (WAX protocol); Smeeing DPJ et al. PLoS One 2015;10(2):e0118320",
+   "pmids": [
+    "38848738",
+    "34372803",
+    "25695796"
+   ],
+   "dois": [
+    "10.1016/S0140-6736(24)00710-4",
+    "10.1186/s12891-021-04560-7",
+    "10.1371/journal.pone.0118320"
+   ],
+   "checks": "design review: 1 FAIL (cover subtitle past x 960) fixed, labels enlarged, fracture line thickened -> PASS; independent PubMed fact check: 15/15 PASS, wording hedged ('even better' -> 'slightly better', cost difference not significant); body ebur128 10-40 s -33.1 LUFS; duration 62.6 s",
+   "carousel": {
+    "headline": "2 WEEKS",
+    "sub": "After ankle ORIF: weight-bear when?",
+    "points": [
+     "WAX RCT, 561 adults: OMAS 65.9 vs 61.2 at 4 months",
+     "Non-inferior, slightly better: +4.47 (95% CI 0.58 to 8.37)",
+     "Complications similar: 16% vs 14% (OR 1.18, p = 0.40)"
+    ],
+    "ref": "Bretherton et al., Lancet 2024 (WAX)"
+   }
   },
   {
    "n": 58,
