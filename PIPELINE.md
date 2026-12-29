@@ -163,6 +163,11 @@ computed at build time. Series let viewers binge and follow "for the next part".
      already 20 or more, do NOT schedule: this episode is posted by hand: `SendUserFile` `out/<slug>_1080p.mp4` (status proactive)
      and `SendUserMessage` the caption + TikTok title ready to copy, and say so in the report. The owner keeps 5 episodes per week
      and posts the last days of each month by hand.
+     - **Also, for every manual episode (owner request 2026-12-29: video and caption must reach his MAIN chat on the posting day):**
+       run `tools/publish_manual.sh <slug> out/<slug>_1080p.mp4 <YYYY-MM of the posting date>` (keeps the month's manual videos
+       on the `manual` branch) and store in the episode's topics.json entry: `"caption"` (the full caption text, exactly as it
+       would have gone to Metricool), `"tiktok_title"`, `"cover_ms"`, `"manual_video"` (the printed URL) and `"post_date"`
+       (`YYYY-MM-DD`). The owner's main chat reads these fields at 09:00 on the posting day and sends him the video + caption.
    - Host `out/<slug>_1080p.mp4` (with music) with publish_github.sh and create ONE post for **tiktok + instagram**.
      `build_episode.py` also writes `out/<slug>_youtube_1080p.mp4`; ignore it (not used any more).
      NEVER use the `youtube_safe/` ensemble themes (yt1..yt4) on TikTok or Instagram (owner rule 2026-10-20). The original Steinway
