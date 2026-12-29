@@ -2449,10 +2449,45 @@
   {
    "n": 58,
    "slug": "ep58_scapholunate_gap",
-   "title": "Wrist sprain with a 3 mm gap: scapholunate injury?",
-   "status": "todo",
+   "title": "Wrist sprain with a 2.5 mm SL gap: scapholunate tear?",
+   "status": "published",
    "source_hint": "Kitay A, Wolfe SW. J Hand Surg Am 2012 (scapholunate instability review); Cassidy C, Ruby LK. J Am Acad Orthop Surg 2003 (carpal instability)",
-   "series": "dontmiss"
+   "series": "dontmiss",
+   "part": "15",
+   "networks": [
+    "tiktok",
+    "instagram"
+   ],
+   "published": "manual post 2026-12-31 10:00 Africa/Tripoli (Thursday; TikTok + Instagram by hand: Metricool December quota 20/20 full; Wed Dec 30 taken by EP62)",
+   "manual": true,
+   "release": "media branch: ep58_scapholunate_gap.mp4",
+   "metricool_month_count": "20 of 20 (December 2026) - not scheduled in Metricool",
+   "cover_ms": "2400",
+   "music": "track05_leberch-inspirational-calm-piano.mp3 (from music/vault; private repo not reachable)",
+   "source": "Megerle K et al. Eur Radiol 2011;21(1):176-81; Dornberger JE et al. Eur Radiol 2015;25(12):3488-98; Kitay A, Wolfe SW. J Hand Surg Am 2012;37(10):2175-96; Watson HK, Ballet FL. J Hand Surg Am 1984;9(3):358-65",
+   "pmids": [
+    "20683598",
+    "25981221",
+    "23021178",
+    "6725894"
+   ],
+   "dois": [
+    "10.1007/s00330-010-1910-8",
+    "10.1007/s00330-015-3776-2",
+    "10.1016/j.jhsa.2012.07.035",
+    "10.1016/s0363-5023(84)80223-3"
+   ],
+   "checks": "design review: round 1 FAIL (tip overflow, title past x 960, wording 'wrists'/'real', lateral lunate hidden, PA capitate small, text sizes) fixed; round 2 only SLAC scene empty, chart brought forward -> PASS; independent PubMed fact check 15/15 PASS (DISI label not addressed by sources, schematic); body ebur128 10-40 s -33.2 LUFS; duration 61.1 s",
+   "carousel": {
+    "headline": "2.5 mm",
+    "sub": "Wrist sprain? Measure the SL gap",
+    "points": [
+     "SL gap 2.5 mm, SL angle 62.5° (spec 0.93): 849 scoped patients",
+     "72 acute wrists: 38% significant SL tears (Geissler III+)",
+     "SL distance on Stecher's view: most accurate, rules in and out"
+    ],
+    "ref": "Megerle et al., Eur Radiol 2011"
+   }
   },
   {
    "n": 57,
